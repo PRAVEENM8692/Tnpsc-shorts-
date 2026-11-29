@@ -9,7 +9,7 @@ import pipeline as P
 
 NAME = os.environ.get("NAME") or "delhi1"
 PLAYLIST = ("தமிழ்நாட்டு வரலாறு கதைகள் | Long Videos" if os.environ.get("NAME", "").startswith("tn")
-            else "இந்திய அரசியலமைப்பு கதைகள் | Long Videos" if os.environ.get("NAME", "").startswith("con") else "TNPSC வரலாறு கதைகள் | Long Videos")   # every Long story video goes into this one playlist (made when missing)
+            else "இந்திய அரசியலமைப்பு கதைகள் | Long Videos" if os.environ.get("NAME", "").startswith("con") else "இந்திய தேசிய இயக்கம் கதைகள் | Long Videos" if os.environ.get("NAME", "").startswith("nm") else "TNPSC வரலாறு கதைகள் | Long Videos")   # every Long story video goes into this one playlist (made when missing)
 if os.environ.get("DELETE_IDS"):   # remove the listed videos from the channel (owner asked)
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
@@ -121,6 +121,10 @@ elif NAME == "con5":   # con5: the owner supplies the thumbnail (ChatGPT); this 
     import json as _json
     _t = _json.loads(Path("tools/story/con5.json").read_text(encoding="utf-8"))["thumb"]
     LEFT, MID, RIGHT, BIG, SUB = pic(_t[0]), pic(_t[1]), pic(_t[2]), "அரசியலமைப்பை மாற்ற முடியுமா?", "இந்திய அரசியலமைப்பு | பகுதி 5 | இறுதிப் பகுதி"
+elif NAME == "nm1":   # nm1: the owner supplies the thumbnail (ChatGPT); this simple layout is only the fallback preview
+    import json as _json
+    _t = _json.loads(Path("tools/story/nm1.json").read_text(encoding="utf-8"))["thumb"]
+    LEFT, MID, RIGHT, BIG, SUB = pic(_t[0]), pic(_t[1]), pic(_t[2]), "1857-க்கு 51 வருஷம் முன்பே!", "இந்திய தேசிய இயக்கம் | பகுதி 1 | வேலூர் கலகம்"
 else:   # delhi2: the gentle old king (left, grey) and the man who killed him (right)
     LEFT, RIGHT, BIG, SUB = pic(11), pic(6), "மாமனாரையே கொன்றான்!", "டெல்லி சுல்தானியம் | பகுதி 2"
 BOY, KING = LEFT, RIGHT
@@ -313,7 +317,7 @@ body{{margin:0;width:1280px;height:720px;position:relative;overflow:hidden;font-
 </style><body><div class="p" style="background-image:url({MID})"></div><div class="b">TNPSC</div><div class="h"></div><div class="t">{BIG}</div><div class="s">{SUB}</div></body></html>"""
 if NAME == "con3":
     HTML = HTML11
-if NAME in ("con4", "con5"):
+if NAME in ("con4", "con5", "nm1"):
     HTML = HTML12
 if NAME == "con1":
     HTML = HTML9
@@ -647,7 +651,24 @@ TNPSC Group 1, 2, 4 தேர்வுக்கும் பயனுள்ள�
 
 #TNPSC #இந்தியஅரசியலமைப்பு #கேசவானந்தாவழக்கு #அடிப்படைக்கட்டமைப்பு #IndianConstitution #TNPSCBites"""
 TAGSCON5 = ["TNPSC", "இந்திய அரசியலமைப்பு", "கேசவானந்த பாரதி வழக்கு", "அடிப்படைக் கட்டமைப்பு", "போம்மை வழக்கு", "சரத்து 356", "குடியரசுத் தலைவர்", "Kesavananda Bharati case", "Basic Structure doctrine", "Bommai case", "Article 356", "TNPSC Polity", "Indian Polity in Tamil", "TNPSC Group 4", "TNPSC Group 2", "TNPSC Bites"]
-TITLE, DESC, TAGS = {"con5": (TITLECON5, DESCCON5, TAGSCON5), "con4": (TITLECON4, DESCCON4, TAGSCON4), "con3": (TITLECON3, DESCCON3, TAGSCON3), "con2": (TITLECON2, DESCCON2, TAGSCON2), "con1": (TITLECON1, DESCCON1, TAGSCON1), "tn6": (TITLETN6, DESCTN6, TAGSTN6), "tn5": (TITLETN5, DESCTN5, TAGSTN5), "tn4": (TITLETN4, DESCTN4, TAGSTN4), "tn3": (TITLETN3, DESCTN3, TAGSTN3), "tn2": (TITLETN2, DESCTN2, TAGSTN2), "tn1": (TITLETN1, DESCTN1, TAGSTN1), "delhi1": (TITLE1, DESC1, TAGS1), "delhi3": (TITLE3, DESC3, TAGS3),
+TITLENM1 = "தலைப்பாகைக்காக நடந்த புரட்சி! வேலூர் கலகம் 1806 | தேசிய இயக்கம் பகுதி 1 | TNPSC"
+DESCNM1 = """இந்திய தேசிய இயக்கம், பகுதி 1: 1857-க்கு 51 வருஷம் முன்பே நடந்த வேலூர் கலகம் (10 ஜூலை 1806). ஒரு தலைப்பாகைக்காக சிப்பாய்கள் எப்படி வெடிச்சாங்க என்ற கதை, சுருக்கமா.
+
+இந்த வீடியோவில்:
+• பூலித்தேவன் (1755), கட்டபொம்மன் (1799), கர்னாடக ஒப்பந்தம் (1801)
+• நவம்பர் 1805 உடை விதிகள்: வேலூர் கலகத்தின் காரணம்
+• 9, 10 ஜூலை 1806: திருமண இரவு, கலகம், மைசூர் கொடி
+• கேப்டன் கில்லெஸ்பி, கலகம் அடக்கம், உடை உத்தரவு ரத்து
+
+TNPSC Group 1, 2, 4 தேர்வுக்கும் பயனுள்ளது (அலகு 7: இந்திய தேசிய இயக்கம்). வீடியோவின் இறுதியில் 5 முக்கியத் தேர்வுக் குறிப்புகள் உள்ளன.
+
+இது 6 பகுதித் தொடரின் முதல் பகுதி. அடுத்த பகுதி: 1857 புரட்சி. தவறவிடாமல் இருக்க TNPSC Bites சேனலை SUBSCRIBE செய்யுங்கள், LIKE செய்யுங்கள்.
+
+குறிப்பு: இந்த வீடியோவில் உள்ள படங்களும் குரலும் AI மூலம் உருவாக்கப்பட்டவை. படங்கள் கற்பனை ஓவியங்கள், உண்மையான முகங்கள் அல்ல. தேர்வுக்குப் படிக்கும்போது உங்கள் பாடநூலையும் சரிபார்த்துக் கொள்ளுங்கள்.
+
+#TNPSC #வேலூர்கலகம் #இந்தியதேசியஇயக்கம் #IndianNationalMovement #TNPSCBites"""
+TAGSNM1 = ["TNPSC", "வேலூர் கலகம்", "வேலூர் கலகம் 1806", "இந்திய தேசிய இயக்கம்", "பூலித்தேவன்", "கட்டபொம்மன்", "Vellore Mutiny", "Vellore Mutiny 1806", "Indian National Movement", "TNPSC History", "TNPSC Group 4", "TNPSC Group 2", "TNPSC Group 1", "TNPSC Bites"]
+TITLE, DESC, TAGS = {"nm1": (TITLENM1, DESCNM1, TAGSNM1), "con5": (TITLECON5, DESCCON5, TAGSCON5), "con4": (TITLECON4, DESCCON4, TAGSCON4), "con3": (TITLECON3, DESCCON3, TAGSCON3), "con2": (TITLECON2, DESCCON2, TAGSCON2), "con1": (TITLECON1, DESCCON1, TAGSCON1), "tn6": (TITLETN6, DESCTN6, TAGSTN6), "tn5": (TITLETN5, DESCTN5, TAGSTN5), "tn4": (TITLETN4, DESCTN4, TAGSTN4), "tn3": (TITLETN3, DESCTN3, TAGSTN3), "tn2": (TITLETN2, DESCTN2, TAGSTN2), "tn1": (TITLETN1, DESCTN1, TAGSTN1), "delhi1": (TITLE1, DESC1, TAGS1), "delhi3": (TITLE3, DESC3, TAGS3),
                      "delhi4": (TITLE4, DESC4, TAGS4)}.get(NAME, (TITLE2, DESC2, TAGS2))
 
 if os.environ.get("THUMB_ONLY_ID"):   # video already on YouTube: only replace its thumbnail with the one just made
