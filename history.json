@@ -120,7 +120,6 @@
   "https://timesofindia.indiatimes.com/education/news/aissms-ioit-organises-international-conference-on-sdg-driven-innovation-and-excellence-awards-2026/articleshow/135454796.cms"
  ],
  "titles": [
-  "Aptitude B: கம்பவுண்ட் இண்டரஸ்ட் ஷார்ட்கட் – 12,000-ன் 6%",
   "Syllabus lesson A: TNPSC வரலாறு: டெல்லி அடிமை வம்சம் 5 முக்கிய குறிப்புகள்",
   "Syllabus lesson B: TNPSC: சோழர் நிர்வாகம் மற்றும் கோவில்கள்",
   "Tamil Nadu: TNPSC: தமிழ்நாடு அரசு கொடியும் நீதிமன்றமும்",
@@ -199,7 +198,8 @@
   "Aptitude A: சராசரி ஷார்ட்கட்: ஆசிரியர் வயது கண்டுபிடி",
   "Aptitude C: Reasoning: Number Analogy Shortcut (a:b::c:?)",
   "Tamil Nadu: TNPSC: தமிழ்நாடு அரசு வீட்டு-சமூக நல திட்டங்கள்",
-  "Aptitude A: HCF & LCM ஷார்ட்கட் – 2:5 ரேஷியோ"
+  "Aptitude A: HCF & LCM ஷார்ட்கட் – 2:5 ரேஷியோ",
+  "Aptitude C: Reasoning: Alphabet Series – 5th left of 12th from right"
  ],
  "done": {
   "20261128": [
@@ -214,7 +214,8 @@
   ],
   "20261130": [
    1,
-   3
+   3,
+   4
   ]
  },
  "tries": {
@@ -560,7 +561,8 @@
   "PHH கார்டு இலவச அரிசி: ஒவ்வொரு PHH குடும்பத்துக்கும் 5 kg இலவச அரிசி கிடைக்கும்.",
   "AAY கார்டு இலவச அரிசி: ஒவ்வொரு AAY குடும்பத்துக்கும் 35 kg இலவச அரிசி வழங்கப்படும்.",
   "PHH நீக்க விதிகள்: கட்டிட வீடு, 3+ அறைகள், ஏசி, அல்லது ஆண்டு வருமானம் 1 லட்சம் மேல் உள்ள குடும்பங்கள் PHH பட்டியலில் இருந்து நீக்கப்படுவார்கள்.",
-  "ரேஷியோ 2:5, HCF=3 என்றால் LCM?"
+  "ரேஷியோ 2:5, HCF=3 என்றால் LCM?",
+  "12வது எழுத்து வலப்புறம், 5 இடம் இடதுபுறம்?"
  ],
  "lessons": [
   "Harappan civilisation",
