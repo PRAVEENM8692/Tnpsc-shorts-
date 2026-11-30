@@ -121,10 +121,12 @@ elif NAME == "con5":   # con5: the owner supplies the thumbnail (ChatGPT); this 
     import json as _json
     _t = _json.loads(Path("tools/story/con5.json").read_text(encoding="utf-8"))["thumb"]
     LEFT, MID, RIGHT, BIG, SUB = pic(_t[0]), pic(_t[1]), pic(_t[2]), "அரசியலமைப்பை மாற்ற முடியுமா?", "இந்திய அரசியலமைப்பு | பகுதி 5 | இறுதிப் பகுதி"
-elif NAME == "nm1":   # nm1: the owner supplies the thumbnail (ChatGPT); this simple layout is only the fallback preview
+elif NAME in ("nm1", "nm2"):   # owner supplies the thumbnail (ChatGPT); this simple layout is only the fallback preview
     import json as _json
-    _t = _json.loads(Path("tools/story/nm1.json").read_text(encoding="utf-8"))["thumb"]
-    LEFT, MID, RIGHT, BIG, SUB = pic(_t[0]), pic(_t[1]), pic(_t[2]), "1857-க்கு 51 வருஷம் முன்பே!", "இந்திய தேசிய இயக்கம் | பகுதி 1 | வேலூர் கலகம்"
+    _t = _json.loads(Path(f"tools/story/{NAME}.json").read_text(encoding="utf-8"))["thumb"]
+    LEFT, MID, RIGHT = pic(_t[0]), pic(_t[1]), pic(_t[2])
+    BIG, SUB = (("1857-க்கு 51 வருஷம் முன்பே!", "இந்திய தேசிய இயக்கம் | பகுதி 1 | வேலூர் கலகம்") if NAME == "nm1"
+                else ("ஒரு தோட்டா, ஒரு பேரரசு!", "இந்திய தேசிய இயக்கம் | பகுதி 2 | 1857 புரட்சி"))
 else:   # delhi2: the gentle old king (left, grey) and the man who killed him (right)
     LEFT, RIGHT, BIG, SUB = pic(11), pic(6), "மாமனாரையே கொன்றான்!", "டெல்லி சுல்தானியம் | பகுதி 2"
 BOY, KING = LEFT, RIGHT
@@ -317,7 +319,7 @@ body{{margin:0;width:1280px;height:720px;position:relative;overflow:hidden;font-
 </style><body><div class="p" style="background-image:url({MID})"></div><div class="b">TNPSC</div><div class="h"></div><div class="t">{BIG}</div><div class="s">{SUB}</div></body></html>"""
 if NAME == "con3":
     HTML = HTML11
-if NAME in ("con4", "con5", "nm1"):
+if NAME in ("con4", "con5", "nm1", "nm2"):
     HTML = HTML12
 if NAME == "con1":
     HTML = HTML9
@@ -668,7 +670,25 @@ TNPSC Group 1, 2, 4 தேர்வுக்கும் பயனுள்ள�
 
 #TNPSC #வேலூர்கலகம் #இந்தியதேசியஇயக்கம் #IndianNationalMovement #TNPSCBites"""
 TAGSNM1 = ["TNPSC", "வேலூர் கலகம்", "வேலூர் கலகம் 1806", "இந்திய தேசிய இயக்கம்", "பூலித்தேவன்", "கட்டபொம்மன்", "Vellore Mutiny", "Vellore Mutiny 1806", "Indian National Movement", "TNPSC History", "TNPSC Group 4", "TNPSC Group 2", "TNPSC Group 1", "TNPSC Bites"]
-TITLE, DESC, TAGS = {"nm1": (TITLENM1, DESCNM1, TAGSNM1), "con5": (TITLECON5, DESCCON5, TAGSCON5), "con4": (TITLECON4, DESCCON4, TAGSCON4), "con3": (TITLECON3, DESCCON3, TAGSCON3), "con2": (TITLECON2, DESCCON2, TAGSCON2), "con1": (TITLECON1, DESCCON1, TAGSCON1), "tn6": (TITLETN6, DESCTN6, TAGSTN6), "tn5": (TITLETN5, DESCTN5, TAGSTN5), "tn4": (TITLETN4, DESCTN4, TAGSTN4), "tn3": (TITLETN3, DESCTN3, TAGSTN3), "tn2": (TITLETN2, DESCTN2, TAGSTN2), "tn1": (TITLETN1, DESCTN1, TAGSTN1), "delhi1": (TITLE1, DESC1, TAGS1), "delhi3": (TITLE3, DESC3, TAGS3),
+TITLENM2 = "ஒரு வதந்தியால் வெடிச்ச புரட்சி! 1857 | தேசிய இயக்கம் பகுதி 2 | TNPSC"
+DESCNM2 = """இந்திய தேசிய இயக்கம், பகுதி 2: 1857 புரட்சி. ஒரு தோட்டாவின் வதந்தி எப்படி ஒரு பேரரசையே உலுக்கிச்சு என்ற கதை, சுருக்கமா.
+
+இந்த வீடியோவில்:
+• என்ஃபீல்டு தோட்டா வதந்தி, மங்கள் பாண்டே (29 மார்ச் 1857)
+• மீரட் 10 மே, டெல்லி 11 மே, பகதூர் ஷா ஜஃபர்
+• வாரிசு இழப்புக் கொள்கை: ஜான்சி, அவத்; ராணி லட்சுமிபாய், நானா சாகிப், தாந்தியா தோப்பே
+• டெல்லி முற்றுகை, குவாலியர் போர் (1858)
+• இந்திய அரசாங்கச் சட்டம் 1858, விக்டோரியா ராணி அறிக்கை (1 நவம்பர் 1858)
+
+TNPSC Group 1, 2, 4 தேர்வுக்கும் பயனுள்ளது (அலகு 7: இந்திய தேசிய இயக்கம்). வீடியோவின் இறுதியில் 5 முக்கியத் தேர்வுக் குறிப்புகள் உள்ளன.
+
+இது 6 பகுதித் தொடரின் 2-ம் பகுதி. முந்தைய பகுதி: வேலூர் கலகம் 1806 https://youtube.com/watch?v=pGhqbUHWSGY . அடுத்த பகுதி: காங்கிரஸ் உருவான கதை. TNPSC Bites சேனலை SUBSCRIBE செய்யுங்கள், LIKE செய்யுங்கள்.
+
+குறிப்பு: இந்த வீடியோவில் உள்ள படங்களும் குரலும் AI மூலம் உருவாக்கப்பட்டவை. படங்கள் கற்பனை ஓவியங்கள், உண்மையான முகங்கள் அல்ல. தேர்வுக்குப் படிக்கும்போது உங்கள் பாடநூலையும் சரிபார்த்துக் கொள்ளுங்கள்.
+
+#TNPSC #1857புரட்சி #இந்தியதேசியஇயக்கம் #IndianNationalMovement #TNPSCBites"""
+TAGSNM2 = ["TNPSC", "1857 புரட்சி", "சிப்பாய் கலகம்", "இந்திய தேசிய இயக்கம்", "மங்கள் பாண்டே", "ராணி லட்சுமிபாய்", "Revolt of 1857", "Sepoy Mutiny", "Mangal Pandey", "Indian National Movement", "TNPSC History", "TNPSC Group 4", "TNPSC Group 2", "TNPSC Group 1", "TNPSC Bites"]
+TITLE, DESC, TAGS = {"nm2": (TITLENM2, DESCNM2, TAGSNM2), "nm1": (TITLENM1, DESCNM1, TAGSNM1), "con5": (TITLECON5, DESCCON5, TAGSCON5), "con4": (TITLECON4, DESCCON4, TAGSCON4), "con3": (TITLECON3, DESCCON3, TAGSCON3), "con2": (TITLECON2, DESCCON2, TAGSCON2), "con1": (TITLECON1, DESCCON1, TAGSCON1), "tn6": (TITLETN6, DESCTN6, TAGSTN6), "tn5": (TITLETN5, DESCTN5, TAGSTN5), "tn4": (TITLETN4, DESCTN4, TAGSTN4), "tn3": (TITLETN3, DESCTN3, TAGSTN3), "tn2": (TITLETN2, DESCTN2, TAGSTN2), "tn1": (TITLETN1, DESCTN1, TAGSTN1), "delhi1": (TITLE1, DESC1, TAGS1), "delhi3": (TITLE3, DESC3, TAGS3),
                      "delhi4": (TITLE4, DESC4, TAGS4)}.get(NAME, (TITLE2, DESC2, TAGS2))
 
 if os.environ.get("THUMB_ONLY_ID"):   # video already on YouTube: only replace its thumbnail with the one just made
