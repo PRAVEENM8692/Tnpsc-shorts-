@@ -120,7 +120,6 @@
   "https://timesofindia.indiatimes.com/education/news/aissms-ioit-organises-international-conference-on-sdg-driven-innovation-and-excellence-awards-2026/articleshow/135454796.cms"
  ],
  "titles": [
-  "Tamil Nadu: TNPSC: தமிழ்நாடு அரசு கொடியும் நீதிமன்றமும்",
   "India & economy: TNPSC: இந்திய அரசு திட்டங்கள் & நடப்பு நிகழ்வுகள்",
   "Aptitude A: சராசரி ஷார்ட்கட் – ஆசிரியரின் வயது எப்படி கண்டுபிடிப்பது?",
   "Aptitude C: Reasoning: Number Analogy ஷார்ட்கட் – 5 : 26 :: 9 : ?",
@@ -199,7 +198,8 @@
   "Aptitude A: HCF & LCM ஷார்ட்கட் – 2:5 ரேஷியோ",
   "Aptitude C: Reasoning: Alphabet Series – 5th left of 12th from right",
   "India government schemes: TNPSC: மத்திய அரசு திட்டங்கள் – மாணவர்களுக்கு முக்கியம்",
-  "Aptitude A: எண் தொடரில் ஷார்ட்கட் – n×(n+4) முறையுடன்"
+  "Aptitude A: எண் தொடரில் ஷார்ட்கட் – n×(n+4) முறையுடன்",
+  "Aptitude C: Reasoning: Seating Arrangement – இடது/வலது நிலை ஷார்ட்கட்"
  ],
  "done": {
   "20261129": [
@@ -214,7 +214,8 @@
   ],
   "20261201": [
    2,
-   3
+   3,
+   4
   ]
  },
  "tries": {
@@ -567,7 +568,8 @@
   "அஞ்சல் திட்டம் – Estates Management: அமலுக்கு ₹1,491 கோடி outlay, 190 புதிய அஞ்சல் அலுவலகங்கள் கட்டும்.",
   "அஞ்சல் திட்டம் – Postal Operations: அமலுக்கு ₹1,141 கோடி outlay, 2026‑31 வரை தொடரும்.",
   "CIE உற்பத்தி ஊக்கத் திட்டம்: ₹11,000 கோடி scheme, sales‑linked incentives 13%‑8% மற்றும் ₹375 கோடி grants.",
-  "5,12,21,32,45,? (Chennai‑Madurai பயணம்)"
+  "5,12,21,32,45,? (Chennai‑Madurai பயணம்)",
+  "30 பேர் வரிசையில் ராமு 11‑வது இடது பக்கம், வலது பக்கம் எது?"
  ],
  "lessons": [
   "Harappan civilisation",
