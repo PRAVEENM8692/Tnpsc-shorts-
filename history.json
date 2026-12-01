@@ -120,7 +120,6 @@
   "https://timesofindia.indiatimes.com/education/news/aissms-ioit-organises-international-conference-on-sdg-driven-innovation-and-excellence-awards-2026/articleshow/135454796.cms"
  ],
  "titles": [
-  "Syllabus lesson A: TNPSC வரலாறு: டெல்லி அடிமை வம்சம் 5 முக்கிய குறிப்புகள்",
   "Syllabus lesson B: TNPSC: சோழர் நிர்வாகம் மற்றும் கோவில்கள்",
   "Tamil Nadu: TNPSC: தமிழ்நாடு அரசு கொடியும் நீதிமன்றமும்",
   "India & economy: TNPSC: இந்திய அரசு திட்டங்கள் & நடப்பு நிகழ்வுகள்",
@@ -199,14 +198,10 @@
   "Aptitude C: Reasoning: Number Analogy Shortcut (a:b::c:?)",
   "Tamil Nadu: TNPSC: தமிழ்நாடு அரசு வீட்டு-சமூக நல திட்டங்கள்",
   "Aptitude A: HCF & LCM ஷார்ட்கட் – 2:5 ரேஷியோ",
-  "Aptitude C: Reasoning: Alphabet Series – 5th left of 12th from right"
+  "Aptitude C: Reasoning: Alphabet Series – 5th left of 12th from right",
+  "India government schemes: TNPSC: மத்திய அரசு திட்டங்கள் – மாணவர்களுக்கு முக்கியம்"
  ],
  "done": {
-  "20261128": [
-   7,
-   3,
-   4
-  ],
   "20261129": [
    6,
    3,
@@ -216,6 +211,9 @@
    1,
    3,
    4
+  ],
+  "20261201": [
+   2
   ]
  },
  "tries": {
@@ -562,7 +560,12 @@
   "AAY கார்டு இலவச அரிசி: ஒவ்வொரு AAY குடும்பத்துக்கும் 35 kg இலவச அரிசி வழங்கப்படும்.",
   "PHH நீக்க விதிகள்: கட்டிட வீடு, 3+ அறைகள், ஏசி, அல்லது ஆண்டு வருமானம் 1 லட்சம் மேல் உள்ள குடும்பங்கள் PHH பட்டியலில் இருந்து நீக்கப்படுவார்கள்.",
   "ரேஷியோ 2:5, HCF=3 என்றால் LCM?",
-  "12வது எழுத்து வலப்புறம், 5 இடம் இடதுபுறம்?"
+  "12வது எழுத்து வலப்புறம், 5 இடம் இடதுபுறம்?",
+  "CRR குறைவு: ரிசர்வ் வங்கி 1 டிசம்பர் 2026 முதல் CRR 99% இருந்து 90% ஆகக் குறைத்தது.",
+  "பேங்க் NPA விகிதம்: பொது பேங்க் கள் 30 செப் 2026 வரை 0.33% NPA விகிதம் கொண்டன.",
+  "அஞ்சல் திட்டம் – Estates Management: அமலுக்கு ₹1,491 கோடி outlay, 190 புதிய அஞ்சல் அலுவலகங்கள் கட்டும்.",
+  "அஞ்சல் திட்டம் – Postal Operations: அமலுக்கு ₹1,141 கோடி outlay, 2026‑31 வரை தொடரும்.",
+  "CIE உற்பத்தி ஊக்கத் திட்டம்: ₹11,000 கோடி scheme, sales‑linked incentives 13%‑8% மற்றும் ₹375 கோடி grants."
  ],
  "lessons": [
   "Harappan civilisation",
