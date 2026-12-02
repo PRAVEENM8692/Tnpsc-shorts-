@@ -120,7 +120,6 @@
   "https://timesofindia.indiatimes.com/education/news/aissms-ioit-organises-international-conference-on-sdg-driven-innovation-and-excellence-awards-2026/articleshow/135454796.cms"
  ],
  "titles": [
-  "India & economy: TNPSC: இந்திய அரசு திட்டங்கள் & நடப்பு நிகழ்வுகள்",
   "Aptitude A: சராசரி ஷார்ட்கட் – ஆசிரியரின் வயது எப்படி கண்டுபிடிப்பது?",
   "Aptitude C: Reasoning: Number Analogy ஷார்ட்கட் – 5 : 26 :: 9 : ?",
   "Aptitude C: Reasoning: Number Analogy ஷார்ட்கட் – 8 : ? :: 6 : ?",
@@ -199,14 +198,10 @@
   "Aptitude C: Reasoning: Alphabet Series – 5th left of 12th from right",
   "India government schemes: TNPSC: மத்திய அரசு திட்டங்கள் – மாணவர்களுக்கு முக்கியம்",
   "Aptitude A: எண் தொடரில் ஷார்ட்கட் – n×(n+4) முறையுடன்",
-  "Aptitude C: Reasoning: Seating Arrangement – இடது/வலது நிலை ஷார்ட்கட்"
+  "Aptitude C: Reasoning: Seating Arrangement – இடது/வலது நிலை ஷார்ட்கட்",
+  "Syllabus lesson A: TNPSC: பாக்தி & சுஃபி இயக்கங்கள் முக்கியம்"
  ],
  "done": {
-  "20261129": [
-   6,
-   3,
-   4
-  ],
   "20261130": [
    1,
    3,
@@ -216,6 +211,9 @@
    2,
    3,
    4
+  ],
+  "20261202": [
+   6
   ]
  },
  "tries": {
@@ -569,7 +567,12 @@
   "அஞ்சல் திட்டம் – Postal Operations: அமலுக்கு ₹1,141 கோடி outlay, 2026‑31 வரை தொடரும்.",
   "CIE உற்பத்தி ஊக்கத் திட்டம்: ₹11,000 கோடி scheme, sales‑linked incentives 13%‑8% மற்றும் ₹375 கோடி grants.",
   "5,12,21,32,45,? (Chennai‑Madurai பயணம்)",
-  "30 பேர் வரிசையில் ராமு 11‑வது இடது பக்கம், வலது பக்கம் எது?"
+  "30 பேர் வரிசையில் ராமு 11‑வது இடது பக்கம், வலது பக்கம் எது?",
+  "தெற்கு பாக்தி தோற்றம்: 6‑9ஆம் நூற்றாண்டில் தென் இந்தியாவில் 63 நாயன்மார் மற்றும் 12 ஆல்வார் பாக்தி இயக்கத்தைத் தொடங்கினர்.",
+  "அடி ஷங்கராவின் அட்வைதா: 8ஆம் நூற்றாண்டில் அடி ஷங்கரா Advaita (non‑dualism) போதித்தார்.",
+  "ராமானுஜர் விஸிஷ்டாத்வைதா: ராமானுஜர் 1017‑1137‑இல் விஸிஷ்டாத்வைதா (qualified non‑dualism) சிரங்காமில் போதித்தார்.",
+  "வட பாக்தி பிரிவு: நிர்குணா (கபீர், ) மற்றும் சாகுணா (செய்ந்தயா, துல்சிடாஸ்) என இரண்டு பிரிவாகப் பிரிந்தது.",
+  "மகாராஷ்டிரா வார்கரி பந்த்: விதோபா/வித்தல் பந்த் பந்தர்புரில், ஞானேஸ்வர், நம்மதேவ், எக்நாத், துகராம் வழிநடத்தினர்."
  ],
  "lessons": [
   "Harappan civilisation",
@@ -593,6 +596,7 @@
   "Shah Jahan and Aurangzeb",
   "Fundamental Rights",
   "Directive Principles and Fundamental Duties",
-  "Vijayanagara Empire"
+  "Vijayanagara Empire",
+  "Bhakti and Sufi movements"
  ]
 }
