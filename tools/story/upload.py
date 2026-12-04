@@ -121,13 +121,14 @@ elif NAME == "con5":   # con5: the owner supplies the thumbnail (ChatGPT); this 
     import json as _json
     _t = _json.loads(Path("tools/story/con5.json").read_text(encoding="utf-8"))["thumb"]
     LEFT, MID, RIGHT, BIG, SUB = pic(_t[0]), pic(_t[1]), pic(_t[2]), "அரசியலமைப்பை மாற்ற முடியுமா?", "இந்திய அரசியலமைப்பு | பகுதி 5 | இறுதிப் பகுதி"
-elif NAME in ("nm1", "nm2", "nm3", "nm4"):   # owner supplies the thumbnail (ChatGPT); this simple layout is only the fallback preview
+elif NAME in ("nm1", "nm2", "nm3", "nm4", "nm5"):   # owner supplies the thumbnail (ChatGPT); this simple layout is only the fallback preview
     import json as _json
     _t = _json.loads(Path(f"tools/story/{NAME}.json").read_text(encoding="utf-8"))["thumb"]
     LEFT, MID, RIGHT = pic(_t[0]), pic(_t[1]), pic(_t[2])
     BIG, SUB = (("1857-க்கு 51 வருஷம் முன்பே!", "இந்திய தேசிய இயக்கம் | பகுதி 1 | வேலூர் கலகம்") if NAME == "nm1"
                 else ("ஒரு தோட்டா, ஒரு பேரரசு!", "இந்திய தேசிய இயக்கம் | பகுதி 2 | 1857 புரட்சி") if NAME == "nm2"
                 else ("கப்பலோட்டிய தமிழன்!", "இந்திய தேசிய இயக்கம் | பகுதி 3 | வ.உ.சி.") if NAME == "nm3"
+                else ("ஒரு சிட்டிகை உப்பு!", "இந்திய தேசிய இயக்கம் | பகுதி 5 | உப்புச் சத்தியாகிரகம்") if NAME == "nm5"
                 else ("மதுரையில் மாறிய காந்தி!", "இந்திய தேசிய இயக்கம் | பகுதி 4 | காந்தி காலம்"))
 else:   # delhi2: the gentle old king (left, grey) and the man who killed him (right)
     LEFT, RIGHT, BIG, SUB = pic(11), pic(6), "மாமனாரையே கொன்றான்!", "டெல்லி சுல்தானியம் | பகுதி 2"
@@ -321,7 +322,7 @@ body{{margin:0;width:1280px;height:720px;position:relative;overflow:hidden;font-
 </style><body><div class="p" style="background-image:url({MID})"></div><div class="b">TNPSC</div><div class="h"></div><div class="t">{BIG}</div><div class="s">{SUB}</div></body></html>"""
 if NAME == "con3":
     HTML = HTML11
-if NAME in ("con4", "con5", "nm1", "nm2"):
+if NAME in ("con4", "con5", "nm1", "nm2", "nm5"):
     HTML = HTML12
 if NAME == "con1":
     HTML = HTML9
@@ -726,7 +727,25 @@ TNPSC Group 1, 2, 4 தேர்வுக்கும் பயனுள்ள�
 
 #TNPSC #காந்தி #இந்தியதேசியஇயக்கம் #IndianNationalMovement #TNPSCBites"""
 TAGSNM4 = ["TNPSC", "காந்தி", "மகாத்மா காந்தி", "சம்பாரண் சத்தியாகிரகம்", "ஜாலியன்வாலா பாக்", "ஒத்துழையாமை இயக்கம்", "சௌரி சௌரா", "Gandhi", "Champaran Satyagraha", "Jallianwala Bagh", "Non-Cooperation Movement", "Indian National Movement", "TNPSC History", "TNPSC Group 4", "TNPSC Group 2", "TNPSC Group 1", "TNPSC Bites"]
-TITLE, DESC, TAGS = {"nm4": (TITLENM4, DESCNM4, TAGSNM4), "nm3": (TITLENM3, DESCNM3, TAGSNM3), "nm2": (TITLENM2, DESCNM2, TAGSNM2), "nm1": (TITLENM1, DESCNM1, TAGSNM1), "con5": (TITLECON5, DESCCON5, TAGSCON5), "con4": (TITLECON4, DESCCON4, TAGSCON4), "con3": (TITLECON3, DESCCON3, TAGSCON3), "con2": (TITLECON2, DESCCON2, TAGSCON2), "con1": (TITLECON1, DESCCON1, TAGSCON1), "tn6": (TITLETN6, DESCTN6, TAGSTN6), "tn5": (TITLETN5, DESCTN5, TAGSTN5), "tn4": (TITLETN4, DESCTN4, TAGSTN4), "tn3": (TITLETN3, DESCTN3, TAGSTN3), "tn2": (TITLETN2, DESCTN2, TAGSTN2), "tn1": (TITLETN1, DESCTN1, TAGSTN1), "delhi1": (TITLE1, DESC1, TAGS1), "delhi3": (TITLE3, DESC3, TAGS3),
+TITLENM5 = "ஒரு சிட்டிகை உப்பு, ஒரு பேரரசு! | தேசிய இயக்கம் பகுதி 5 | உப்புச் சத்தியாகிரகம் | TNPSC"
+DESCNM5 = """இந்திய தேசிய இயக்கம், பகுதி 5: தண்டி உப்பு யாத்திரையும் ராஜாஜியின் வேதாரண்யம் யாத்திரையும். சுருக்கமா, எளிமையா.
+
+இந்த வீடியோவில்:
+• உப்புச் சட்டம் 1882, உப்பு வரி (அரசு வருமானத்தில் 8.2%)
+• இர்வினுக்கு காந்தியின் கடிதம் (2 மார்ச் 1930, 11 கோரிக்கைகள்)
+• தண்டி யாத்திரை (12 மார்ச் 1930, 78 தொண்டர்கள், சுமார் 387 கி.மீ.), சட்ட மீறல் 6 ஏப்ரல் 1930
+• ராஜாஜியின் வேதாரண்யம் யாத்திரை (13 ஏப்ரல் முதல் 28 ஏப்ரல் 1930)
+• தரசனா, சரோஜினி நாயுடு, வெப் மில்லர்; காந்தி-இர்வின் ஒப்பந்தம் 1931
+
+TNPSC Group 1, 2, 4 தேர்வுக்கும் பயனுள்ளது (அலகு 7: இந்திய தேசிய இயக்கம்). வீடியோவின் இறுதியில் 5 முக்கியத் தேர்வுக் குறிப்புகள் உள்ளன.
+
+இது 6 பகுதித் தொடரின் 5-ம் பகுதி. பகுதி 1: வேலூர் கலகம் https://youtube.com/watch?v=pGhqbUHWSGY . பகுதி 2: 1857 புரட்சி https://youtube.com/watch?v=ruRFcvAT5x8 . பகுதி 3: காங்கிரஸ் மற்றும் வ.உ.சி. https://youtube.com/watch?v=97zIf4xbyAw . பகுதி 4: காந்தி காலம் https://youtube.com/watch?v=9ZTUjCeiAcg . அடுத்த, இறுதிப் பகுதி: வெள்ளையனே வெளியேறு மற்றும் சுதந்திரம். TNPSC Bites சேனலை சப்ஸ்கிரைப் பண்ணுங்க.
+
+குறிப்பு: இந்த வீடியோவில் உள்ள படங்களும் குரலும் AI மூலம் உருவாக்கப்பட்டவை. படங்கள் கற்பனை ஓவியங்கள், உண்மையான முகங்கள் அல்ல. தேர்வுக்குப் படிக்கும்போது உங்கள் பாடநூலையும் சரிபார்த்துக் கொள்ளுங்கள்.
+
+#TNPSC #உப்புசத்தியாகிரகம் #இந்தியதேசியஇயக்கம் #IndianNationalMovement #TNPSCBites"""
+TAGSNM5 = ["TNPSC", "உப்புச் சத்தியாகிரகம்", "தண்டி யாத்திரை", "வேதாரண்யம் உப்புச் சத்தியாகிரகம்", "ராஜாஜி", "காந்தி-இர்வின் ஒப்பந்தம்", "Salt March", "Dandi March", "Vedaranyam March", "Gandhi Irwin Pact", "Indian National Movement", "TNPSC History", "TNPSC Group 4", "TNPSC Group 2", "TNPSC Group 1", "TNPSC Bites"]
+TITLE, DESC, TAGS = {"nm5": (TITLENM5, DESCNM5, TAGSNM5), "nm4": (TITLENM4, DESCNM4, TAGSNM4), "nm3": (TITLENM3, DESCNM3, TAGSNM3), "nm2": (TITLENM2, DESCNM2, TAGSNM2), "nm1": (TITLENM1, DESCNM1, TAGSNM1), "con5": (TITLECON5, DESCCON5, TAGSCON5), "con4": (TITLECON4, DESCCON4, TAGSCON4), "con3": (TITLECON3, DESCCON3, TAGSCON3), "con2": (TITLECON2, DESCCON2, TAGSCON2), "con1": (TITLECON1, DESCCON1, TAGSCON1), "tn6": (TITLETN6, DESCTN6, TAGSTN6), "tn5": (TITLETN5, DESCTN5, TAGSTN5), "tn4": (TITLETN4, DESCTN4, TAGSTN4), "tn3": (TITLETN3, DESCTN3, TAGSTN3), "tn2": (TITLETN2, DESCTN2, TAGSTN2), "tn1": (TITLETN1, DESCTN1, TAGSTN1), "delhi1": (TITLE1, DESC1, TAGS1), "delhi3": (TITLE3, DESC3, TAGS3),
                      "delhi4": (TITLE4, DESC4, TAGS4)}.get(NAME, (TITLE2, DESC2, TAGS2))
 
 if os.environ.get("THUMB_ONLY_ID"):   # video already on YouTube: only replace its thumbnail with the one just made
