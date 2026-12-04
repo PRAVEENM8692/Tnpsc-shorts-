@@ -13,9 +13,13 @@ video, name, a, b, hook, out = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(s
 data = json.loads(Path(f"tools/story/{name}.json").read_text(encoding="utf-8"))
 shots = data["shots"]
 total = len(shots) + len(data.get("exam_cards") or []) + 2   # script shots + intro card + exam cards + outro card
-p = subprocess.run(["ffmpeg", "-hide_banner", "-i", video, "-vf", "select='gt(scene,0.1)',showinfo", "-an", "-f", "null", "-"],
-                   capture_output=True, text=True)
-cuts = [float(x) for x in re.findall(r"pts_time:([0-9.]+)", p.stderr)]
+cuts = []
+for thr in (0.1, 0.07, 0.05):   # a soft boundary between two similar pictures can fall under 0.1: retry lower until the count is exact
+    p = subprocess.run(["ffmpeg", "-hide_banner", "-i", video, "-vf", f"select='gt(scene,{thr})',showinfo", "-an", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    cuts = [float(x) for x in re.findall(r"pts_time:([0-9.]+)", p.stderr)]
+    if len(cuts) == total - 1:
+        break
 if len(cuts) != total - 1:
     sys.exit(f"found {len(cuts)} cuts but expected {total - 1}: refusing to cut")
 dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video],
