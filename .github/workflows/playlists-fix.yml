@@ -1,0 +1,27 @@
+name: playlists-fix
+# Puts the Long story videos into their series playlists in part order and builds one master playlist. dry=1 only prints.
+on:
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "1 = only show what would change"
+        default: "0"
+permissions:
+  contents: read
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python tools/playlists_fix.py
+        env:
+          DRY: ${{ github.event.inputs.dry }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
