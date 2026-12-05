@@ -59,17 +59,19 @@ def part(v):
     m = re.search(r"(?:பகுதி|Part)\s*(\d+)", v["snippet"]["title"], re.I)
     return int(m.group(1)) if m else 999
 
+mine = {p["snippet"]["title"]: p for p in pages(lambda t: yt.playlists().list(part="snippet", mine=True, maxResults=50, pageToken=t))}
+def members(pid): return {i["snippet"]["resourceId"]["videoId"] for i in pages(lambda t: yt.playlistItems().list(part="snippet", playlistId=pid, maxResults=50, pageToken=t))}
+in_series_pl = {k: (members(mine[name]["id"]) if name in mine else set()) for k, _, name, _ in SERIES}
 series = {k: [] for k, *_ in SERIES}
 other = []
 for v in longs:
     t = v["snippet"]["title"]
-    key = next((k for k, words, *_ in SERIES if any(w in t for w in words)), None)
+    key = next((k for k, words, *_ in SERIES if any(w in t for w in words)), None) or next((k for k in series if v["id"] in in_series_pl[k]), None)
     (series[key] if key else other).append(v)
 for k in series: series[k].sort(key=lambda v: (part(v), v["snippet"]["publishedAt"]))
 for v in other: print(f"  long video in no series (left as is): {v['id']}  {v['snippet']['title'][:70]}")
 
 # ---- playlists
-mine = {p["snippet"]["title"]: p for p in pages(lambda t: yt.playlists().list(part="snippet", mine=True, maxResults=50, pageToken=t))}
 def playlist(name, desc):
     if name in mine:
         p = mine[name]
@@ -111,6 +113,13 @@ put_in_order(*MASTER, [v for k, *_ in SERIES for v in series[k]])
 inpl = set()
 for p in pages(lambda t: yt.playlists().list(part="snippet", mine=True, maxResults=50, pageToken=t)):
     inpl |= {i["snippet"]["resourceId"]["videoId"] for i in pages(lambda t: yt.playlistItems().list(part="snippet", playlistId=p["id"], maxResults=50, pageToken=t))}
-loose = [v for v in shorts if v["id"] not in inpl]
+loose = sorted((v for v in shorts if v["id"] not in inpl), key=lambda v: v["snippet"]["publishedAt"])
 print(f"public Shorts in no playlist: {len(loose)} of {len(shorts)}")
-for v in loose[:30]: print(f"  {v['id']}  {v['snippet']['title'][:70]}")
+# these are the Shorts cut from the Long story videos: one playlist for them, oldest first, so one Short leads to the next
+if loose:
+    name, desc = "TNPSC வரலாற்றுக் கதைகள் | Shorts", "தமிழ்நாட்டு வரலாறு, தேசிய இயக்கம், அரசியலமைப்பு – கதை Shorts ஒன்றன் பின் ஒன்றாக. முழு கதைக்கு Long Videos playlist-ஐப் பாருங்கள்."
+    pid = playlist(name, desc)
+    for v in loose:
+        print(f"  {name}: add {v['snippet']['title'][:60]}")
+        if not DRY and pid:
+            retry(yt.playlistItems().insert(part="snippet", body={"snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": v["id"]}}})); time.sleep(1)
