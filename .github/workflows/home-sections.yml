@@ -2,6 +2,10 @@ name: home-sections
 # Puts the master story playlist as the first section of the channel home tab.
 on:
   workflow_dispatch:
+    inputs:
+      script:
+        description: "tools/home_sections.py or tools/desc_playlist_link.py"
+        default: "tools/home_sections.py"
 permissions:
   contents: read
 jobs:
@@ -15,7 +19,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python tools/home_sections.py
+      - run: python ${{ github.event.inputs.script }}
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
