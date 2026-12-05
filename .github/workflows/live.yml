@@ -1,0 +1,36 @@
+name: TNPSC Live Marathon
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: "story videos in play order (names of tools/story/<name>.json)"
+        default: "tn1,tn2,tn3,tn4,tn5,tn6,delhi1,delhi2,delhi3,delhi4,nm1,nm2,nm3,nm4,nm5,con1,con2,con3,con4,con5"
+      minutes:
+        description: "target length in minutes (stops adding videos once reached; max about 300)"
+        default: "60"
+      privacy:
+        description: "private | unlisted | public"
+        default: "private"
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      CASES: ${{ github.event.inputs.cases }}
+      MINUTES: ${{ github.event.inputs.minutes }}
+      PRIVACY: ${{ github.event.inputs.privacy }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg fonts-noto-core libass9
+          pip install requests
+      - name: Fetch and encode the videos
+        run: python3 tools/live.py prepare
+      - name: Go live
+        run: python3 tools/live.py stream
