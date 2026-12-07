@@ -120,7 +120,6 @@
   "https://timesofindia.indiatimes.com/education/news/aissms-ioit-organises-international-conference-on-sdg-driven-innovation-and-excellence-awards-2026/articleshow/135454796.cms"
  ],
  "titles": [
-  "Aptitude C: Reasoning Seating Arrangement: இடது/வலது நிலை ஷார்ட்கட்",
   "Aptitude B: Square Shortcut: 47² ஐ ரொம்ப எளிதாக கணக்கிடு!",
   "Syllabus lesson A: TNPSC: ஆளுநரின் அதிகாரங்கள் மற்றும் பொறுப்புகள்",
   "Tamil Nadu: TNPSC: தமிழ்நாடு அரசு நிறுவிய TN ICC & TNCC திட்டங்கள்",
@@ -199,7 +198,8 @@
   "Aptitude A: சர்க்கரை விலை 25% உயர்ந்தால் எவ்வளவு குறைக்கலாம்?",
   "Aptitude C: Reasoning: Ranking & Order – மொத்த மாணவர்கள் எத்தனை?",
   "Tamil Nadu: TNPSC: தமிழ்நாடு சமூக நல திட்டங்கள்",
-  "Aptitude A: Time & Work ஷார்ட்கட் – 12 & 18 நாட்கள்"
+  "Aptitude A: Time & Work ஷார்ட்கட் – 12 & 18 நாட்கள்",
+  "Aptitude C: Reasoning: திசை உணர்வு – குறைந்த தூரம் ஷார்ட்கட்"
  ],
  "done": {
   "20261205": [
@@ -214,7 +214,8 @@
   ],
   "20261207": [
    1,
-   3
+   3,
+   4
   ]
  },
  "tries": {
@@ -609,7 +610,8 @@
   "குழந்தை ஊட்டச்சத்து நிலை: NFHS‑6 படி 23.2% குழந்தைகள் குறைநிறைவு, 20.7% குறைநீளம், 17.4% குறைஎடை.",
   "132வது மசோதா: Constitution (132nd Amendment) Bill 2026 புதிய மக்கள் தொகை தரவுகளை பயன்படுத்தும், பாதி மாநிலங்களின் ஒப்புதல் தேவை.",
   "டோடா எம்ப்ராய்டரி கிளஸ்டர்: நிலாகிரியில் முதல் டோடா எம்ப்ராய்டரி கிளஸ்டர் தொடங்கப்பட்டது, மந்திரி (Tribal Affairs) மூலம் ₹1.12 crore ஒதுக்கீடு செய்யப்பட்டது.",
-  "A 12 நாட்களில், B 18 நாட்களில் வேலை முடிக்கலாம். கூட்டாக எத்தனை நாட்கள்?"
+  "A 12 நாட்களில், B 18 நாட்களில் வேலை முடிக்கலாம். கூட்டாக எத்தனை நாட்கள்?",
+  "6 km கிழக்கு → 9 km தெற்கு → 3 km மேற்கு → 5 km வட, குறைந்த தூரம்?"
  ],
  "lessons": [
   "Harappan civilisation",
