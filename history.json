@@ -120,7 +120,6 @@
   "https://timesofindia.indiatimes.com/education/news/aissms-ioit-organises-international-conference-on-sdg-driven-innovation-and-excellence-awards-2026/articleshow/135454796.cms"
  ],
  "titles": [
-  "Tamil Nadu: TNPSC: தமிழ்நாடு அரசு நிறுவிய TN ICC & TNCC திட்டங்கள்",
   "Aptitude A: மிக்ஸ்சர் ஷார்ட்கட் – Alligation ரெசிபி",
   "Aptitude C: Reasoning: எண் ஜோடி Odd One Out – ஷார்ட்கட்",
   "India government schemes: TNPSC: இந்தியா மத்திய திட்டங்கள் – வேலை & திறன்",
@@ -199,7 +198,8 @@
   "Aptitude A: Time & Work ஷார்ட்கட் – 12 & 18 நாட்கள்",
   "Aptitude C: Reasoning: திசை உணர்வு – குறைந்த தூரம் ஷார்ட்கட்",
   "India government schemes: TNPSC: இந்தியா மத்திய அரசு முக்கிய மசோதாக்கள்",
-  "Aptitude A: Simple Interest ஷார்ட்கட் – 5 மடங்கு எப்போது?"
+  "Aptitude A: Simple Interest ஷார்ட்கட் – 5 மடங்கு எப்போது?",
+  "Aptitude C: Reasoning: Coding‑Decoding ஷார்ட்கட் – SUN எண்"
  ],
  "done": {
   "20261206": [
@@ -214,7 +214,8 @@
   ],
   "20261208": [
    2,
-   3
+   3,
+   4
   ]
  },
  "tries": {
@@ -616,7 +617,8 @@
   "Section 7(1) மீது சட்ட சவால்: Petitions Section 7(1)‑ஐ சவால் செய்து, மத்திய அரசு தேர்வுகளில் அதிக கட்டுப்பாடு பெறுவதை எதிர்க்கிறது.",
   "33 % பெண்கள் ஒதுக்கீடு மசோதா: Rajya Sabha Secretariat அனைத்து மாநிலங்களையும் 132வது Amendment Bill 2026‑ஐ ஒப்புதலுக்கு கேட்கிறது.",
   "மக்களவை உறுப்பினர்கள் அதிகரிப்பு: Bill மக்களவை அதிகபட்சம் 850 உறுப்பினர்களாக, 815 மாநிலங்களிலிருந்து, 35 யூனியன் டெரிட்டரியிலிருந்து செய்யும் என்று முன்வைக்கிறது.",
-  "6 வருடங்களில் 2 மடங்கு, 5 மடங்கு எப்போது?"
+  "6 வருடங்களில் 2 மடங்கு, 5 மடங்கு எப்போது?",
+  "DOG=26, CAT=24, SUN=?"
  ],
  "lessons": [
   "Harappan civilisation",
