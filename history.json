@@ -120,7 +120,6 @@
   "https://timesofindia.indiatimes.com/education/news/aissms-ioit-organises-international-conference-on-sdg-driven-innovation-and-excellence-awards-2026/articleshow/135454796.cms"
  ],
  "titles": [
-  "Syllabus lesson B: TNPSC: பிரதமர் மற்றும் அமைச்சரவை முக்கியம்",
   "Aptitude A: மென்சுரேஷன் ஷார்ட்கட்: சுற்றளவு‑ரேடியஸ் வித்தியாசம்",
   "Aptitude C: Reasoning: குடும்ப உறுப்புகள் எண்ணிக்கை – ஷார்ட்கட்",
   "Syllabus lesson A: TNPSC: முஸ்லிம் பேரரசு – பாபுர் & ஹுமாயூன்",
@@ -199,7 +198,8 @@
   "Aptitude A: சராசரி ஷார்ட்கட் – ஆசிரியரின் வயதை கண்டுபிடி",
   "Aptitude C: Reasoning: Number Analogy ஷார்ட்கட் – 4:15 :: 6:?",
   "Tamil Nadu: TNPSC: தமிழ்நாடு வேளாண்மை & கிராம திட்டங்கள்",
-  "Aptitude A: HCF‑LCM ஷார்ட்கட் – 2:5 ரேஷியோ"
+  "Aptitude A: HCF‑LCM ஷார்ட்கட் – 2:5 ரேஷியோ",
+  "Aptitude C: Reasoning: Alphabet series – 6th left of 9th right ஷார்ட்கட்"
  ],
  "done": {
   "20261208": [
@@ -214,7 +214,8 @@
   ],
   "20261210": [
    1,
-   3
+   3,
+   4
   ]
  },
  "tries": {
@@ -630,7 +631,8 @@
   "புதிய ஊட்டச்சத்து மையங்கள்: நான்கு அரசு மருத்துவக் கல்லூரி மற்றும் இரண்டு மாவட்ட தலைமையகங்களில் 6 புதிய மையங்கள் சேர்க்கப்பட்டு மொத்தம் 18 ஆகும்.",
   "குழந்தை எடை சாதனை: 2025‑26ல் 5,609 குழந்தைகள் 12 மையங்களில் சேர்ந்து, 79% இலக்கு எடை உயர்வு பெற்றனர்.",
   "சட்டமன்ற இடவசதி மாற்றம்: SC இடங்கள் 44‑இல் இருந்து 70, ST இடங்கள் 2‑இல் இருந்து 4 ஆக அதிகரித்து, மொத்தம் 351 இடங்கள் ஆகும்.",
-  "ரேஷியோ 2:5, HCF=3 → LCM?"
+  "ரேஷியோ 2:5, HCF=3 → LCM?",
+  "9‑வது எழுத்து வலது முனையில், 6‑வது இடது பக்கம்?"
  ],
  "lessons": [
   "Harappan civilisation",
