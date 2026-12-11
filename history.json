@@ -120,7 +120,6 @@
   "https://timesofindia.indiatimes.com/education/news/aissms-ioit-organises-international-conference-on-sdg-driven-innovation-and-excellence-awards-2026/articleshow/135454796.cms"
  ],
  "titles": [
-  "Aptitude C: Reasoning: குடும்ப உறுப்புகள் எண்ணிக்கை – ஷார்ட்கட்",
   "Syllabus lesson A: TNPSC: முஸ்லிம் பேரரசு – பாபுர் & ஹுமாயூன்",
   "Aptitude A: BODMAS ஷார்ட்கட் – 45 விநாடிகளில் எளிதாக",
   "Aptitude C: Reasoning: Handshakes & Matches – ஷார்ட்கட்",
@@ -199,7 +198,8 @@
   "Tamil Nadu: TNPSC: தமிழ்நாடு வேளாண்மை & கிராம திட்டங்கள்",
   "Aptitude A: HCF‑LCM ஷார்ட்கட் – 2:5 ரேஷியோ",
   "Aptitude C: Reasoning: Alphabet series – 6th left of 9th right ஷார்ட்கட்",
-  "India government schemes: TNPSC: மத்திய வேலை திட்டங்கள்"
+  "India government schemes: TNPSC: மத்திய வேலை திட்டங்கள்",
+  "Aptitude A: எண் தொடரில் ஷார்ட்கட் டிரிக் – அடுத்த எண் என்ன?"
  ],
  "done": {
   "20261209": [
@@ -213,7 +213,8 @@
    4
   ],
   "20261211": [
-   2
+   2,
+   3
   ]
  },
  "tries": {
@@ -635,7 +636,8 @@
   "முதலீடு ஈர்ப்பு: திட்டம் ₹21,000 crore முதலீட்டை ஈர்க்கும், உற்பத்தி வேலைகள் அதிகரிக்கும்.",
   "இறக்குமதி மாற்றம்: இது சுமார் ₹22,500 crore இறக்குமதிகளை மாற்றி, உள்ளூர் உற்பத்தியை மேம்படுத்தும்.",
   "நடைமுறை காலம்: இத்திட்டம் FY2026‑27 முதல் FY2033‑34 வரை எட்டு ஆண்டுகள் நடைபெறும்.",
-  "PM‑DevINE 2.0 நிதி: PM‑DevINE 2.0 ஆரம்பம் ₹20,000 crore, மூன்று வடக்கு கிழக்கு திட்டங்களை ஒன்றாக இணைக்கும்."
+  "PM‑DevINE 2.0 நிதி: PM‑DevINE 2.0 ஆரம்பம் ₹20,000 crore, மூன்று வடக்கு கிழக்கு திட்டங்களை ஒன்றாக இணைக்கும்.",
+  "2,5,10,17,26, ?"
  ],
  "lessons": [
   "Harappan civilisation",
