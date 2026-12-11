@@ -1645,7 +1645,24 @@ class UploadLimit(Exception):
     """YouTube refused the upload because the channel reached its upload limit (it resets by itself later)."""
 
 
-def upload(video, title, description, tags, thumb=None):
+# Scheduled publishing (owner's request 2026-12-11): each daily Short goes up Private with a publish time, so it turns Public by itself.
+# Three daily times (IST) chosen from vidIQ's subscriber-activity data and TNPSC aspirants' routine: 09:30, 12:30, 21:30.
+PUBLISH_TIMES_IST = {1: (12, 30), 2: (12, 30), 3: (21, 30), 4: (9, 30), 5: (12, 30), 6: (12, 30), 7: (12, 30)}
+
+
+def publish_at(slot):
+    """RFC 3339 UTC time of the next publish time for this slot (at least 40 minutes from now), or None when scheduling is off."""
+    if (os.environ.get("YT_SCHEDULE") or "1") == "0" or env("YT_PRIVACY", "private") != "private":
+        return None
+    hh, mm = PUBLISH_TIMES_IST.get(int(slot), (12, 30)) if str(slot).isdigit() else (12, 30)
+    now = dt.datetime.now(IST)
+    t = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
+    while t < now + dt.timedelta(minutes=40):
+        t += dt.timedelta(days=1)
+    return t.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+
+
+def upload(video, title, description, tags, thumb=None, when=None):
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
     from googleapiclient.http import MediaFileUpload
@@ -1665,6 +1682,8 @@ def upload(video, title, description, tags, thumb=None):
         "status": {"privacyStatus": env("YT_PRIVACY", "private"), "selfDeclaredMadeForKids": False,
                    "containsSyntheticMedia": True},
     }
+    if when:
+        body["status"]["publishAt"] = when   # the video stays Private until this time, then YouTube makes it Public
     req = yt.videos().insert(part="snippet,status", body=body,
                              media_body=MediaFileUpload(str(video), chunksize=-1, resumable=True))
     resp = None
@@ -1675,7 +1694,8 @@ def upload(video, title, description, tags, thumb=None):
         if "uploadLimitExceeded" in str(e):
             raise UploadLimit(str(e)[:200]) from e
         raise
-    log(f"uploaded: https://youtube.com/watch?v={resp['id']} (privacy: {body['status']['privacyStatus']})")
+    log(f"uploaded: https://youtube.com/watch?v={resp['id']} (privacy: {body['status']['privacyStatus']}"
+        + (f", goes public at {when}" if when else "") + ")")
     if thumb:
         try:
             import seo_meta
@@ -2001,13 +2021,17 @@ def make_one(slot, today, stamp, upload_it, hist):
             except Exception as e:
                 log(f"[slot {slot}] thumbnail not made: {e}")
         try:
-            vid = upload(final, yt_title, desc, yt_tags, thumb)
+            when = publish_at(slot)
+            vid = upload(final, yt_title, desc, yt_tags, thumb, when)
             if vid and (os.environ.get("YT_PLAYLISTS") or "1") != "0":
                 add_to_playlists(vid, playlists_for(kind, slot, focus, topic if kind == "aptitude" else ""))
             if vid:
                 ask = s.get("headline") or s.get("screen_question") or s.get("quiz") or ""
-                post_question_comment(vid, ((s.get("quiz") or s.get("screen_question") or ask) + "\n\nஉங்கள் பதிலை கமெண்ட்டில் சொல்லுங்கள் 👇").strip())
-                telegram_post(final, vid, yt_title, ask)
+                if when:   # a scheduled video is not public yet: a comment and a Telegram link would not work until it is
+                    log(f"[slot {slot}] scheduled for {when}: question comment and Telegram post skipped")
+                else:
+                  post_question_comment(vid, ((s.get("quiz") or s.get("screen_question") or ask) + "\n\nஉங்கள் பதிலை கமெண்ட்டில் சொல்லுங்கள் 👇").strip())
+                  telegram_post(final, vid, yt_title, ask)
         except UploadLimit as e:
             # not a failure of the video: keep the file (it is in the run's output), do not count a try, and pause the
             # automatic runs for a few hours instead of building the same video again and again
