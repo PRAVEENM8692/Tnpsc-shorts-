@@ -120,7 +120,6 @@
   "https://timesofindia.indiatimes.com/education/news/aissms-ioit-organises-international-conference-on-sdg-driven-innovation-and-excellence-awards-2026/articleshow/135454796.cms"
  ],
  "titles": [
-  "Aptitude A: BODMAS ஷார்ட்கட் – 45 விநாடிகளில் எளிதாக",
   "Aptitude C: Reasoning: Handshakes & Matches – ஷார்ட்கட்",
   "Tamil Nadu: TNPSC: தமிழ்நாடு அரசு சமூக பாதுகாப்பு & நிலப் பதிவுகள்",
   "Aptitude A: 40% விலை உயர்வு – செலவு நிலைநிறுத்த ஷார்ட்கட்",
@@ -199,14 +198,10 @@
   "Aptitude C: Reasoning: Alphabet series – 6th left of 9th right ஷார்ட்கட்",
   "India government schemes: TNPSC: மத்திய வேலை திட்டங்கள்",
   "Aptitude A: எண் தொடரில் ஷார்ட்கட் டிரிக் – அடுத்த எண் என்ன?",
-  "Aptitude C: Reasoning: Seating Arrangement – இடம் கணக்கு ஷார்ட்கட்"
+  "Aptitude C: Reasoning: Seating Arrangement – இடம் கணக்கு ஷார்ட்கட்",
+  "Aptitude A: டிரெயின் வேகம் ஷார்ட்கட் – 45 செகண்ட்"
  ],
  "done": {
-  "20261209": [
-   6,
-   3,
-   4
-  ],
   "20261210": [
    1,
    3,
@@ -216,6 +211,9 @@
    2,
    3,
    4
+  ],
+  "20261213": [
+   3
   ]
  },
  "tries": {
@@ -639,7 +637,8 @@
   "நடைமுறை காலம்: இத்திட்டம் FY2026‑27 முதல் FY2033‑34 வரை எட்டு ஆண்டுகள் நடைபெறும்.",
   "PM‑DevINE 2.0 நிதி: PM‑DevINE 2.0 ஆரம்பம் ₹20,000 crore, மூன்று வடக்கு கிழக்கு திட்டங்களை ஒன்றாக இணைக்கும்.",
   "2,5,10,17,26, ?",
-  "48 மாணவர்களின் வரிசையில், ராமன் 17‑வது இடத்தில் இருந்து இடது பக்கம். வலது பக்கம் எது?"
+  "48 மாணவர்களின் வரிசையில், ராமன் 17‑வது இடத்தில் இருந்து இடது பக்கம். வலது பக்கம் எது?",
+  "120 m டிரெயின் 340 m பிளாட்ஃபார்மைக் 16 s‑ல் கடக்கிறது, வேகம் km/h‑ல்?"
  ],
  "lessons": [
   "Harappan civilisation",
