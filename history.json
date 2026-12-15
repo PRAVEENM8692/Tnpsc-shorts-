@@ -120,7 +120,6 @@
   "https://timesofindia.indiatimes.com/education/news/aissms-ioit-organises-international-conference-on-sdg-driven-innovation-and-excellence-awards-2026/articleshow/135454796.cms"
  ],
  "titles": [
-  "Aptitude C: Reasoning: Direction Sense – தொடக்கப் புள்ளியிலிருந்து தூரம்",
   "Syllabus lesson A: TNPSC: நாடாளுமன்றம் – மக்களவை & மாநிலங்களவை",
   "Aptitude A: Simple Interest ஷார்ட்கட் – 3 மடங்கு எப்போது?",
   "Aptitude C: Reasoning: Coding‑Decoding ஷார்ட்கட் – DOG → GOAL",
@@ -199,7 +198,8 @@
   "Aptitude A: மென்சுரேஷன் ஷார்ட்கட் – வட்டம் → சதுரம்",
   "Aptitude C: Reasoning: Blood Relations – குடும்பம் எத்தனை பேர்?",
   "India government schemes: TNPSC: மத்திய அரசு திட்டங்கள்",
-  "Aptitude A: BODMAS ஷார்ட்கட் – 45 விநாடி எளிமை"
+  "Aptitude A: BODMAS ஷார்ட்கட் – 45 விநாடி எளிமை",
+  "Aptitude C: தர்க்கம்: எண்ணிக்கை – கைஅழுத்தம் & போட்டிகள் ஷார்ட்கட்"
  ],
  "done": {
   "20261213": [
@@ -213,7 +213,8 @@
   ],
   "20261215": [
    2,
-   3
+   3,
+   4
   ]
  },
  "tries": {
@@ -652,7 +653,8 @@
   "நிலாகிரி வெளியீடு: “Nilgiris Served: A Visual Journey into Tribal Food Traditions” புத்தகம் வெளியிடப்பட்டது.",
   "தேசிய கோர் ரெப்போசிட்டரி திட்டம்: கனிம அமைச்சகம் தேசிய கோர் ரெப்போசிட்டரி திட்டம் தொடங்கியது, புவியியல் கோர் மாதிரிகளை பாதுகாக்க.",
   "ஃபோகஸ்டு எக்ஸ்ப்ளோரேஷன் இனிஷியேட்டிவ்: தேசிய கோர் ரெப்போசிட்டரி திட்டத்துடன் Focused Exploration Initiative தொடங்கப்பட்டது.",
-  "24 + 8 ÷ 2 × 3 - (14 - 9 ÷ 3) = ?"
+  "24 + 8 ÷ 2 × 3 - (14 - 9 ÷ 3) = ?",
+  "9 வீரர்கள் ரௌண்ட்‑ரோபின் பேட்மிண்டன் போட்டியில் எத்தனை போட்டிகள்?"
  ],
  "lessons": [
   "Harappan civilisation",
