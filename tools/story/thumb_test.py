@@ -6,18 +6,23 @@ from PIL import Image
 UA = {"User-Agent": "TNPSCBitesThumbTest/1.0 (https://github.com/PRAVEENM8692/Tnpsc-shorts-)"}
 out = Path("out/thumb"); out.mkdir(parents=True, exist_ok=True)
 prompt, titles = sys.argv[1], [t.strip() for t in sys.argv[2].split(",") if t.strip()]
+MODE = os.environ.get("MODE", "make")                      # fetch = only download every usable picture + a numbered contact sheet; make = draw the thumbnail
+PICKS = [x.strip() for x in os.environ.get("PICKS", "").split("|") if x.strip()]   # Wikimedia file names chosen after looking at the fetch result
 refs = []
 per_page_refs = {}
+names = []
 API = "https://en.wikipedia.org/w/api.php?"
 def api(**q):
     q["format"] = "json"
     return json.load(urllib.request.urlopen(urllib.request.Request(API + urllib.parse.urlencode(q), headers=UA), timeout=60))
-PER_PAGE = int(os.environ.get("PER_PAGE", "4"))   # every usable picture on each page, up to this many per page
+PER_PAGE = int(os.environ.get("PER_PAGE", "4" if MODE == "make" else "12"))   # every usable picture on each page, up to this many per page
 for t in titles:
     try:
         files = [f for f in api(action="parse", page=t, prop="images", redirects=1)["parse"]["images"] if f.lower().endswith((".jpg", ".jpeg", ".png"))]
         got = 0
         for f in files:
+            if PICKS and f.replace(" ", "_") not in [x.replace(" ", "_") for x in PICKS]:
+                continue
             if got >= PER_PAGE:
                 break
             info = next(iter(api(action="query", titles="File:" + f, prop="imageinfo", iiprop="url|size", iiurlwidth=1024)["query"]["pages"].values()))["imageinfo"][0]
@@ -25,11 +30,20 @@ for t in titles:
                 continue   # icons, flags, logos
             raw = urllib.request.urlopen(urllib.request.Request(info.get("thumburl") or info["url"], headers=UA), timeout=120).read()
             im = Image.open(io.BytesIO(raw)).convert("RGB"); im.thumbnail((1024, 1024))
-            p = out / f"ref_{t}_{got}.jpg"; im.save(p, quality=92); per_page_refs.setdefault(t, []).append(p); got += 1; print("ref", t, f, im.size)
+            p = out / f"ref_{t}_{got}.jpg"; im.save(p, quality=92); per_page_refs.setdefault(t, []).append(p); got += 1; names.append((p.name, t, f)); print("ref", p.name, t, f, im.size)
     except Exception as e:
         print("page failed", t, e)
 
 refs = [lst[k] for k in range(PER_PAGE) for lst in per_page_refs.values() if k < len(lst)]   # interleave: first picture of every person, then the second ...
+if MODE == "fetch":
+    from PIL import ImageDraw
+    json.dump(names, open(out / "refs.json", "w"), ensure_ascii=False, indent=1)
+    cols = 4; rows = (len(names) + cols - 1) // cols
+    sheet = Image.new("RGB", (cols * 320, max(rows, 1) * 340), "white")
+    for i, (fn, t, f) in enumerate(names):
+        im = Image.open(out / fn); im.thumbnail((300, 300)); sheet.paste(im, ((i % cols) * 320 + 10, (i // cols) * 340 + 10))
+        ImageDraw.Draw(sheet).text(((i % cols) * 320 + 10, (i // cols) * 340 + 312), f"{i+1}. {f[:40]}", fill="black")
+    sheet.save(out / "contact_sheet.jpg", quality=88); print("OK fetch", len(names), "pictures"); sys.exit(0)
 # --- Hugging Face Spaces (free, via the HF_TOKEN secret): several candidate editors, each given ALL the reference pictures ---
 def data_url_to_jpg(val, dst):
     if isinstance(val, str):

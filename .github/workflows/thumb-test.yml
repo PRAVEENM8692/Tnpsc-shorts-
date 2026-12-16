@@ -7,6 +7,12 @@ on:
       titles:
         description: "Wikipedia page titles, comma separated (e.g. Aruna_Asaf_Ali,Jawaharlal_Nehru)"
         default: "Aruna_Asaf_Ali,Jawaharlal_Nehru"
+      mode:
+        description: "fetch = only download every usable picture of the pages + a numbered contact sheet; make = draw the thumbnail"
+        default: "make"
+      picks:
+        description: "make mode: Wikimedia file names to use, separated by | (empty = first pictures of every page)"
+        default: ""
       prompt:
         description: "what the thumbnail picture should show"
         default: "Cinematic 16:9 YouTube thumbnail background: the two people from the reference pictures standing proudly together in front of a huge crowd waving the Indian tricolour at night, dramatic golden light, strong contrast, space on the left for big text"
@@ -27,6 +33,8 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          MODE: ${{ inputs.mode }}
+          PICKS: ${{ inputs.picks }}
         run: python tools/story/thumb_test.py "${{ inputs.prompt }}" "${{ inputs.titles }}" | tee out_log.txt
       - name: Keep result on side branch thumb-test
         if: always()
