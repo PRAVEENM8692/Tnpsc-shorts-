@@ -1,5 +1,5 @@
 name: thumb-test
-# Run by hand only. Takes the lead pictures of the given Wikipedia pages and draws a thumbnail picture from them (Cloudflare FLUX.2 klein, reference images).
+# Run by hand only. Takes ALL the usable pictures (up to 4 per page) of the given Wikipedia pages and draws a thumbnail picture from them (Cloudflare FLUX.2 klein, reference images).
 # Uploads NOTHING to YouTube. The result is kept on the side branch thumb-test.
 on:
   workflow_dispatch:
