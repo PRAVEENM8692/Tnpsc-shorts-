@@ -1,0 +1,39 @@
+name: thumb-test
+# Run by hand only. Takes the lead pictures of the given Wikipedia pages and draws a thumbnail picture from them (Cloudflare FLUX.2 klein, reference images).
+# Uploads NOTHING to YouTube. The result is kept on the side branch thumb-test.
+on:
+  workflow_dispatch:
+    inputs:
+      titles:
+        description: "Wikipedia page titles, comma separated (e.g. Aruna_Asaf_Ali,Jawaharlal_Nehru)"
+        default: "Aruna_Asaf_Ali,Jawaharlal_Nehru"
+      prompt:
+        description: "what the thumbnail picture should show"
+        default: "Cinematic 16:9 YouTube thumbnail background: the two people from the reference pictures standing proudly together in front of a huge crowd waving the Indian tricolour at night, dramatic golden light, strong contrast, space on the left for big text"
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Draw
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: python tools/story/thumb_test.py "${{ inputs.prompt }}" "${{ inputs.titles }}" | tee out_log.txt
+      - name: Keep result on side branch thumb-test
+        if: always()
+        run: |
+          mkdir -p keep && cp -r out/thumb/* keep/ 2>/dev/null || true; cp out_log.txt keep/ 2>/dev/null || true
+          cd keep
+          git init -q -b thumb-test
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "thumb test"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" thumb-test
