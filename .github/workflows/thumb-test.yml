@@ -33,6 +33,7 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           MODE: ${{ inputs.mode }}
           PICKS: ${{ inputs.picks }}
         run: python tools/story/thumb_test.py "${{ inputs.prompt }}" "${{ inputs.titles }}" | tee out_log.txt
