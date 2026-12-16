@@ -57,7 +57,7 @@ for feel, shots in G:
 def first(prefix):
     return next(s["n"] for s in out if s["nar"].startswith(prefix))
 META = {
- "title": "மழை சென்னைக்கு அக்டோபரில் மட்டும் ஏன்? இந்திய பருவமழை முழு கதை | TNPSC Geography",
+ "title": "சென்னைக்கு மழை எப்போது? Indian Monsoon Explained in Tamil | TNPSC Geography",
  "thumb_big": "சென்னைக்கு மழை எப்போது?", "thumb_sub": "இந்திய பருவமழை | TNPSC Geography",
  "playlist": "TNPSC புவியியல் கதைகள் | Long Videos",
  "tags": ["TNPSC Geography", "geography tamil tnpsc", "tnpsc group 1 geography", "இந்திய பருவமழை", "வடகிழக்கு பருவமழை", "தென்மேற்கு பருவமழை", "Indian Monsoon in Tamil", "Northeast Monsoon Tamil Nadu", "Southwest Monsoon", "Western Ghats rain shadow", "Mawsynram", "Chennai floods 2015", "TNPSC Group 4", "TNPSC Group 2", "TNPSC Group 1", "TNPSC Bites"],
