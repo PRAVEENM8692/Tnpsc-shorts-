@@ -59,7 +59,7 @@ if os.environ.get("HF_TOKEN") and refs:
         ("prithivMLmods/Flux.2-Klein-Edit-Ultra-Fast", dict(images_b64_json=b64, prompt=prompt, randomize_seed=True, seed=0, width=1280, height=720, steps=4, guidance_scale=1.0), "hf_flux2klein.jpg"),
     ):
         try:
-            res = Client(sp, token=os.environ["HF_TOKEN"]).predict(api_name="/infer", **kw)
+            res = Client(sp, token=os.environ["HF_TOKEN"]).predict(api_name="/edit_image", **kw)
             data_url_to_jpg(res, out / name); print("OK", sp, name)
         except Exception as e:
             print("FAILED", sp, str(e)[:300])
@@ -77,4 +77,4 @@ try:
     Image.open(io.BytesIO(base64.b64decode(r["result"]["image"]))).convert("RGB").save(out / "thumb_test.jpg", quality=92)
     print("OK cf thumb_test.jpg")
 except Exception as e:
-    print("FAILED cloudflare", str(e)[:300])
+    print("FAILED cloudflare", str(e)[:200], (e.read()[:300] if hasattr(e, "read") else ""))
