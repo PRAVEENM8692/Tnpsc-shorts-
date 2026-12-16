@@ -7,6 +7,7 @@ UA = {"User-Agent": "TNPSCBitesThumbTest/1.0 (https://github.com/PRAVEENM8692/Tn
 out = Path("out/thumb"); out.mkdir(parents=True, exist_ok=True)
 prompt, titles = sys.argv[1], [t.strip() for t in sys.argv[2].split(",") if t.strip()]
 refs = []
+per_page_refs = {}
 API = "https://en.wikipedia.org/w/api.php?"
 def api(**q):
     q["format"] = "json"
@@ -24,10 +25,11 @@ for t in titles:
                 continue   # icons, flags, logos
             raw = urllib.request.urlopen(urllib.request.Request(info.get("thumburl") or info["url"], headers=UA), timeout=120).read()
             im = Image.open(io.BytesIO(raw)).convert("RGB"); im.thumbnail((1024, 1024))
-            p = out / f"ref_{len(refs)}.jpg"; im.save(p, quality=92); refs.append(p); got += 1; print("ref", t, f, im.size)
+            p = out / f"ref_{t}_{got}.jpg"; im.save(p, quality=92); per_page_refs.setdefault(t, []).append(p); got += 1; print("ref", t, f, im.size)
     except Exception as e:
         print("page failed", t, e)
 
+refs = [lst[k] for k in range(PER_PAGE) for lst in per_page_refs.values() if k < len(lst)]   # interleave: first picture of every person, then the second ...
 # --- Hugging Face Spaces (free, via the HF_TOKEN secret): several candidate editors, each given ALL the reference pictures ---
 def data_url_to_jpg(val, dst):
     if isinstance(val, str):
@@ -43,7 +45,7 @@ if os.environ.get("HF_TOKEN") and refs:
         ("prithivMLmods/Flux.2-Klein-Edit-Ultra-Fast", dict(images_b64_json=b64, prompt=prompt, randomize_seed=True, seed=0, width=1280, height=720, steps=4, guidance_scale=1.0), "hf_flux2klein.jpg"),
     ):
         try:
-            res = Client(sp, hf_token=os.environ["HF_TOKEN"]).predict(api_name="/infer", **kw)
+            res = Client(sp, token=os.environ["HF_TOKEN"]).predict(api_name="/infer", **kw)
             data_url_to_jpg(res, out / name); print("OK", sp, name)
         except Exception as e:
             print("FAILED", sp, str(e)[:300])
