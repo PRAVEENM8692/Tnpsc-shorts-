@@ -42,6 +42,7 @@ jobs:
         if: steps.pick.outputs.skip != '1'
         run: |
           NAME=${{ steps.pick.outputs.name }}
+          if git ls-remote --exit-code --heads origin "story-$NAME" >/dev/null 2>&1; then echo "video for $NAME was already built (side branch story-$NAME exists), skipping the build"; exit 0; fi
           T0=$(date -u +%Y-%m-%dT%H:%M:%SZ)
           gh workflow run story.yml -R "$REPO" -f name=$NAME -f voice=Charon
           sleep 40
