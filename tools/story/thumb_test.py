@@ -27,6 +27,26 @@ for t in titles:
             p = out / f"ref_{len(refs)}.jpg"; im.save(p, quality=92); refs.append(p); got += 1; print("ref", t, f, im.size)
     except Exception as e:
         print("page failed", t, e)
+
+# --- Hugging Face Spaces (free, via the HF_TOKEN secret): several candidate editors, each given ALL the reference pictures ---
+def data_url_to_jpg(val, dst):
+    if isinstance(val, str):
+        try: val = json.loads(val)
+        except Exception: pass
+    img = val.get("image") if isinstance(val, dict) else val
+    Image.open(io.BytesIO(base64.b64decode(str(img).split(",", 1)[-1]))).convert("RGB").save(dst, quality=92)
+if os.environ.get("HF_TOKEN") and refs:
+    from gradio_client import Client
+    b64 = json.dumps([base64.b64encode(p.read_bytes()).decode() for p in refs[:3]])
+    for sp, kw, name in (
+        ("akhaliq/Qwen-Image-Edit-2511-LoRAs-Fast", dict(images_b64_json=b64, prompt=prompt, randomize_seed=True, seed=0, steps=8, guidance_scale=1.0), "hf_qwen2511.jpg"),
+        ("prithivMLmods/Flux.2-Klein-Edit-Ultra-Fast", dict(images_b64_json=b64, prompt=prompt, randomize_seed=True, seed=0, width=1280, height=720, steps=4, guidance_scale=1.0), "hf_flux2klein.jpg"),
+    ):
+        try:
+            res = Client(sp, hf_token=os.environ["HF_TOKEN"]).predict(api_name="/infer", **kw)
+            data_url_to_jpg(res, out / name); print("OK", sp, name)
+        except Exception as e:
+            print("FAILED", sp, str(e)[:300])
 url = f"https://api.cloudflare.com/client/v4/accounts/{os.environ['CF_ACCOUNT_ID']}/ai/run/@cf/black-forest-labs/flux-2-klein-4b"
 b = uuid.uuid4().hex
 body = b""
@@ -39,6 +59,6 @@ req = urllib.request.Request(url, body, {"Authorization": "Bearer " + os.environ
 try:
     r = json.load(urllib.request.urlopen(req, timeout=240))
     Image.open(io.BytesIO(base64.b64decode(r["result"]["image"]))).convert("RGB").save(out / "thumb_test.jpg", quality=92)
-    print("OK thumb_test.jpg")
-except urllib.error.HTTPError as e:
-    print("FAILED", e.code, e.read()[:400])
+    print("OK cf thumb_test.jpg")
+except Exception as e:
+    print("FAILED cloudflare", str(e)[:300])

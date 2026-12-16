@@ -1,5 +1,5 @@
 name: thumb-test
-# Run by hand only. Takes ALL the usable pictures (up to 4 per page) of the given Wikipedia pages and draws a thumbnail picture from them (Cloudflare FLUX.2 klein, reference images).
+# Run by hand only. Takes ALL the usable pictures (up to 4 per page) of the given Wikipedia pages and draws a thumbnail picture from them (Hugging Face Spaces Qwen-Image-Edit-2511 and FLUX.2 Klein Edit, plus Cloudflare FLUX.2 klein, all with reference images).
 # Uploads NOTHING to YouTube. The result is kept on the side branch thumb-test.
 on:
   workflow_dispatch:
@@ -21,11 +21,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pillow
+      - run: pip install pillow gradio_client
       - name: Draw
         env:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python tools/story/thumb_test.py "${{ inputs.prompt }}" "${{ inputs.titles }}" | tee out_log.txt
       - name: Keep result on side branch thumb-test
         if: always()
