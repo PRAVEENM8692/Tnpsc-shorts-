@@ -782,7 +782,7 @@ elif os.environ.get("UPLOAD") == "1":
         UPLOAD_FILE = OUT / f"{NAME}_cta.mp4"
         cta.long_video(VIDEO, UPLOAD_FILE, P.duration(VIDEO))
         P.log(f"LIKE / SUBSCRIBE animation added: {UPLOAD_FILE.stat().st_size // 1024 // 1024} MB")
-    vid = P.upload(UPLOAD_FILE, TITLE, DESC, TAGS, thumb=thumb)
+    vid = P.upload(UPLOAD_FILE, TITLE, DESC, TAGS, thumb=thumb, when=os.environ.get('PUBLISH_AT') or None)   # PUBLISH_AT (UTC ISO): stays Private until then, then Public
     (OUT / "uploaded.txt").write_text(f"https://youtube.com/watch?v={vid}")
     if vid:
         P.add_to_playlists(vid, [PLAYLIST])

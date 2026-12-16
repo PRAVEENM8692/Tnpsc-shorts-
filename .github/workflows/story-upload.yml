@@ -23,6 +23,9 @@ on:
       short_preview:
         description: "k = test: cut Short number k to a file on the story-thumb branch (upload=false); nothing goes to YouTube"
         default: ""
+      publish_at:
+        description: "UTC time like 2026-12-17T12:30:00.000Z: the Long video goes Public then (empty = stays Private)"
+        default: ""
       thumb_only_id:
         description: "YouTube id of a video already uploaded: only replace its thumbnail"
         default: ""
@@ -45,6 +48,7 @@ jobs:
         env:
           NAME: ${{ inputs.name }}
           UPLOAD: ${{ inputs.upload == 'true' && '1' || '0' }}
+          PUBLISH_AT: ${{ inputs.publish_at }}
           THUMB_ONLY_ID: ${{ inputs.thumb_only_id }}
           SHORT_THUMB_FIX: ${{ inputs.short_thumb_fix }}
           SHORT_PREVIEW: ${{ inputs.short_preview }}
