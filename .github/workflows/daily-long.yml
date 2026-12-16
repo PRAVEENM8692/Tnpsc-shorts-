@@ -1,0 +1,63 @@
+name: daily-long
+# Every day: builds today's Long TNPSC video from tools/story/queue.json (script written beforehand by Claude), then uploads it PUBLIC at 18:00 IST.
+# Starts at 15:00 IST so the build is ready well before 18:00; a second trigger at 16:30 IST only acts when the first did not run.
+on:
+  schedule:
+    - cron: "30 9 * * *"
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "force this episode name (empty = today's entry in queue.json)"
+        default: ""
+      upload_now:
+        description: "true = do not wait for 18:00 IST"
+        default: "false"
+permissions:
+  contents: read
+  actions: write
+concurrency: daily-long
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decide today's episode
+        id: pick
+        run: |
+          TODAY=$(TZ=Asia/Kolkata date +%F)
+          NAME="${{ inputs.name }}"
+          [ -z "$NAME" ] && NAME=$(python3 -c "import json;print(json.load(open('tools/story/queue.json')).get('$TODAY',''))")
+          echo "today=$TODAY name=$NAME"
+          if [ -z "$NAME" ]; then echo "::error::No episode queued for $TODAY in tools/story/queue.json"; exit 1; fi
+          # the 16:30 trigger (or a re-run) must not make a second video: stop when an earlier run of this workflow today already did the work
+          DONE=$(gh run list -R "$REPO" -w daily-long.yml -L 20 --json databaseId,status,conclusion,createdAt -q "[.[]|select(.databaseId!=${{ github.run_id }})|select(.createdAt>\"${TODAY}T00:00:00+05:30\")|select(.status!=\"completed\" or .conclusion==\"success\")]|length")
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$DONE" != "0" ]; then echo "already handled today"; echo "skip=1" >> $GITHUB_OUTPUT; fi
+          echo "name=$NAME" >> $GITHUB_OUTPUT
+      - name: Build the video (story.yml, Charon voice)
+        if: steps.pick.outputs.skip != '1'
+        run: |
+          NAME=${{ steps.pick.outputs.name }}
+          T0=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          gh workflow run story.yml -R "$REPO" -f name=$NAME -f voice=Charon
+          sleep 40
+          ID=$(gh run list -R "$REPO" -w story.yml -L 5 --json databaseId,createdAt -q "[.[]|select(.createdAt>=\"$T0\")]|last|.databaseId")
+          echo "build run $ID"
+          gh run watch $ID -R "$REPO" --exit-status || { echo "::error::build failed"; exit 1; }
+      - name: Wait for 18:00 IST, then upload PUBLIC
+        if: steps.pick.outputs.skip != '1'
+        run: |
+          NAME=${{ steps.pick.outputs.name }}
+          if [ "${{ inputs.upload_now }}" != "true" ]; then
+            TARGET=$(TZ=Asia/Kolkata date -d "$(TZ=Asia/Kolkata date +%F) 18:00" +%s); NOW=$(date +%s)
+            [ $TARGET -gt $NOW ] && { echo "waiting $((TARGET-NOW)) s"; sleep $((TARGET-NOW)); }
+          fi
+          T0=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          gh workflow run story-upload.yml -R "$REPO" -f name=$NAME -f upload=true -f privacy=public
+          sleep 40
+          ID=$(gh run list -R "$REPO" -w story-upload.yml -L 5 --json databaseId,createdAt -q "[.[]|select(.createdAt>=\"$T0\")]|last|.databaseId")
+          gh run watch $ID -R "$REPO" --exit-status || { echo "::error::upload failed"; exit 1; }

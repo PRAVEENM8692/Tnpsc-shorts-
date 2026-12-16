@@ -29,6 +29,9 @@ on:
       reschedule_ids:
         description: "Comma-separated YouTube ids already uploaded: only change their Public time to publish_at"
         default: ""
+      privacy:
+        description: "public / private / unlisted (empty = the YT_PRIVACY setting)"
+        default: ""
       thumb_only_id:
         description: "YouTube id of a video already uploaded: only replace its thumbnail"
         default: ""
@@ -46,6 +49,12 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-core fonts-dejavu-core
       - run: pip install -r requirements.txt playwright
       - run: python -m playwright install --with-deps chromium
+      - name: Gemini 3 Pro thumbnail (daily videos; never fails the upload)
+        continue-on-error: true
+        run: python tools/story/gemthumb.py
+        env:
+          NAME: ${{ inputs.name }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - name: Thumbnail and upload
         run: python tools/story/upload.py
         env:
@@ -62,7 +71,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          YT_PRIVACY: ${{ vars.YT_PRIVACY }}
+          YT_PRIVACY: ${{ inputs.privacy || vars.YT_PRIVACY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # Shorts closing voice line
           GEMINI_VOICE: Charon
       - name: Keep the thumbnail on the side branch story-thumb so it can be viewed

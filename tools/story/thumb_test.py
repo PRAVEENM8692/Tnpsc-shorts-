@@ -51,7 +51,7 @@ def data_url_to_jpg(val, dst):
         except Exception: pass
     img = val.get("image") if isinstance(val, dict) else val
     Image.open(io.BytesIO(base64.b64decode(str(img).split(",", 1)[-1]))).convert("RGB").save(dst, quality=92)
-if os.environ.get("HF_TOKEN") and refs:
+if os.environ.get("HF_TOKEN") and refs and not os.environ.get("ONLY_GEMINI"):
     from gradio_client import Client
     b64 = json.dumps([base64.b64encode(p.read_bytes()).decode() for p in refs[:3]])
     for sp, kw, name in (
@@ -86,7 +86,8 @@ def gemini_image():
     key = os.environ.get("GEMINI_API_KEY")
     if not key: print("NO GEMINI_API_KEY"); return
     parts = [{"text": prompt}] + [{"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(p.read_bytes()).decode()}} for p in refs[:4]]
-    for mid in ("gemini-3-pro-image-preview", "gemini-2.5-flash-image", "gemini-3.1-flash-image-preview"):
+    for mid in (("gemini-3-pro-image-preview", "gemini-3.1-flash-image-preview") if os.environ.get("ONLY_GEMINI") else ("gemini-3-pro-image-preview", "gemini-2.5-flash-image", "gemini-3.1-flash-image-preview")):
+        if os.environ.get("ONLY_GEMINI") and list(out.glob("gemini_*.jpg")): break
         try:
             rq = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{mid}:generateContent?key={key}", json.dumps({"contents": [{"parts": parts}], "generationConfig": {"responseModalities": ["IMAGE", "TEXT"], "imageConfig": {"aspectRatio": "16:9"}}}).encode(), {"Content-Type": "application/json"})
             r = json.load(urllib.request.urlopen(rq, timeout=240))
@@ -100,6 +101,7 @@ def gemini_image():
             print("FAILED", mid, str(e)[:150], (e.read()[:400] if hasattr(e, "read") else ""))
 try: gemini_image()
 except Exception as e: print("FAILED gemini", str(e)[:200])
+if os.environ.get("ONLY_GEMINI"): sys.exit(0)
 url = f"https://api.cloudflare.com/client/v4/accounts/{os.environ['CF_ACCOUNT_ID']}/ai/run/@cf/black-forest-labs/flux-2-klein-4b"
 b = uuid.uuid4().hex
 body = b""

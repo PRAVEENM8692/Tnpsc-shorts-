@@ -85,7 +85,11 @@ def pic(n):   # picture n from the story-out branch (whole square one if it exis
     raise SystemExit(f"picture {n} not found")
 
 
-if NAME == "delhi1":
+DAILY = bool(re.fullmatch(r"d\d+", NAME))   # daily Long videos (d001, d002 ...): title/description/tags come from the episode json "meta"
+if DAILY:
+    _m = json.loads(Path(f"tools/story/{NAME}.json").read_text(encoding="utf-8"))["meta"]
+    LEFT = MID = RIGHT = pic(1); BIG, SUB = _m.get("thumb_big", _m["title"][:24]), _m.get("thumb_sub", "TNPSC Bites")
+elif NAME == "delhi1":
     LEFT, RIGHT, BIG, SUB = pic(3), pic(17), "அடிமை ➜ அரசன்!", "டெல்லி சுல்தானியம் | பகுதி 1"
 elif NAME == "delhi3":   # the scholar-king (left, grey) and the long march of a whole city (right)
     LEFT, RIGHT, BIG, SUB = pic(1), pic(25), "மேதையா? முட்டாளா?", "டெல்லி சுல்தானியம் | பகுதி 3"
@@ -336,7 +340,7 @@ body{{margin:0;width:1280px;height:720px;position:relative;overflow:hidden;font-
 </style><body><div class="p" style="background-image:url({MID})"></div><div class="b">TNPSC</div><div class="h"></div><div class="t">{BIG}</div><div class="s">{SUB}</div></body></html>"""
 if NAME == "con3":
     HTML = HTML11
-if NAME in ("con4", "con5", "nm1", "nm2", "nm5", "nm6"):
+if NAME in ("con4", "con5", "nm1", "nm2", "nm5", "nm6") or DAILY:
     HTML = HTML12
 if NAME == "con1":
     HTML = HTML9
@@ -779,6 +783,8 @@ TNPSC Group 1, 2, 4 தேர்வுக்கும் பயனுள்ள�
 TAGSNM6 = ["TNPSC", "வெள்ளையனே வெளியேறு இயக்கம்", "செய் அல்லது செத்து மடி", "இந்திய சுதந்திரம்", "ஆகஸ்ட் 15 1947", "Quit India Movement", "Do or Die", "Cripps Mission", "Cabinet Mission", "Mountbatten Plan", "Indian Independence", "Indian National Movement", "TNPSC History", "TNPSC Group 4", "TNPSC Group 2", "TNPSC Group 1", "TNPSC Bites"]
 TITLE, DESC, TAGS = {"nm6": (TITLENM6, DESCNM6, TAGSNM6), "nm5": (TITLENM5, DESCNM5, TAGSNM5), "nm4": (TITLENM4, DESCNM4, TAGSNM4), "nm3": (TITLENM3, DESCNM3, TAGSNM3), "nm2": (TITLENM2, DESCNM2, TAGSNM2), "nm1": (TITLENM1, DESCNM1, TAGSNM1), "con5": (TITLECON5, DESCCON5, TAGSCON5), "con4": (TITLECON4, DESCCON4, TAGSCON4), "con3": (TITLECON3, DESCCON3, TAGSCON3), "con2": (TITLECON2, DESCCON2, TAGSCON2), "con1": (TITLECON1, DESCCON1, TAGSCON1), "tn6": (TITLETN6, DESCTN6, TAGSTN6), "tn5": (TITLETN5, DESCTN5, TAGSTN5), "tn4": (TITLETN4, DESCTN4, TAGSTN4), "tn3": (TITLETN3, DESCTN3, TAGSTN3), "tn2": (TITLETN2, DESCTN2, TAGSTN2), "tn1": (TITLETN1, DESCTN1, TAGSTN1), "delhi1": (TITLE1, DESC1, TAGS1), "delhi3": (TITLE3, DESC3, TAGS3),
                      "delhi4": (TITLE4, DESC4, TAGS4)}.get(NAME, (TITLE2, DESC2, TAGS2))
+if DAILY:
+    TITLE, DESC, TAGS = _m["title"], _m["desc"], _m["tags"]; PLAYLIST = _m.get("playlist", PLAYLIST)
 
 if os.environ.get("THUMB_ONLY_ID"):   # video already on YouTube: only replace its thumbnail with the one just made
     from google.oauth2.credentials import Credentials
