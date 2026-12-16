@@ -1,0 +1,18 @@
+ref ref_Mahatma_Gandhi_0.jpg Mahatma_Gandhi Mahatma-Gandhi,_studio,_1931.jpg (820, 1024)
+ref ref_Aruna_Asaf_Ali_0.jpg Aruna_Asaf_Ali Aruna_Asaf_Ali_in_the_1940s.png (337, 469)
+ref ref_Jawaharlal_Nehru_0.jpg Jawaharlal_Nehru Nehru_in_the_Netherlands,_1957.jpg (789, 1024)
+Loaded as API: https://akhaliq-qwen-image-edit-2511-loras-fast.hf.space
+FAILED akhaliq/Qwen-Image-Edit-2511-LoRAs-Fast No value provided for required argument: lora_adapter
+Loaded as API: https://prithivmlmods-flux-2-klein-edit-ultra-fast.hf.space
+OK prithivMLmods/Flux.2-Klein-Edit-Ultra-Fast hf_flux2klein.jpg
+FAILED openai/gpt-image-2 HTTP Error 402: Payment Required b'{"errors":[{"message":"Insufficient unified billing credits. Please add additional credits on the AI Gateway Cloudflare dashboard to continue using provider models.","code":2021}],"success":false,"result":{},"messages":[]}'
+FAILED openai/gpt-image-2 HTTP Error 402: Payment Required b'{"errors":[{"message":"Insufficient unified billing credits. Please add additional credits on the AI Gateway Cloudflare dashboard to continue using provider models.","code":2021}],"success":false,"result":{},"messages":[]}'
+FAILED openai/gpt-image-1.5 HTTP Error 410: Gone b'{"errors":[{"message":"Model \'openai/gpt-image-1.5\' has been deprecated. Please use \'openai/gpt-image-2.6-sunburst\' instead.","code":7010}],"success":false,"result":{},"messages":[]}'
+FAILED openai/gpt-image-1.5 HTTP Error 410: Gone b'{"errors":[{"message":"Model \'openai/gpt-image-1.5\' has been deprecated. Please use \'openai/gpt-image-2.6-sunburst\' instead.","code":7010}],"success":false,"result":{},"messages":[]}'
+INFO gemini-3-pro-image-preview STOP [] 
+OK gemini-3-pro-image-preview
+INFO gemini-2.5-flash-image STOP [] 
+OK gemini-2.5-flash-image
+INFO gemini-3.1-flash-image-preview STOP [] 
+OK gemini-3.1-flash-image-preview
+FAILED cloudflare HTTP Error 400: Bad Request b'{"errors":[{"message":"AiError: AiError: Your output has been flagged. Please choose another prompt / input image combination (d36dcfbd-fd30-4a4c-8fe4-97c9502d9456)","code":3030}],"success":false,"result":{},"messages":[]}'
