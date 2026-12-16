@@ -63,6 +63,23 @@ if os.environ.get("HF_TOKEN") and refs:
             data_url_to_jpg(res, out / name); print("OK", sp, name)
         except Exception as e:
             print("FAILED", sp, str(e)[:300])
+# --- Cloudflare-hosted OpenAI GPT Image (several model ids / body shapes tried; every answer is logged) ---
+def gpt_image():
+    imgs = [base64.b64encode(p.read_bytes()).decode() for p in refs[:4]]
+    for mid in ("openai/gpt-image-2", "openai/gpt-image-1.5"):
+        for shape in ({"prompt": prompt, "images": imgs, "size": "1536x1024", "quality": "high"}, {"prompt": prompt, "images": ["data:image/jpeg;base64," + i for i in imgs], "size": "1536x1024"}):
+            try:
+                rq = urllib.request.Request(f"https://api.cloudflare.com/client/v4/accounts/{os.environ['CF_ACCOUNT_ID']}/ai/run/{mid}", json.dumps(shape).encode(), {"Authorization": "Bearer " + os.environ["CF_API_TOKEN"], "Content-Type": "application/json"})
+                raw = urllib.request.urlopen(rq, timeout=280).read()
+                print("RAW", mid, raw[:300])
+                r = json.loads(raw); res = r.get("result", r)
+                v = res.get("image") or (res.get("data") or [{}])[0].get("b64_json") or (res.get("images") or [None])[0]
+                Image.open(io.BytesIO(base64.b64decode(str(v).split(",", 1)[-1]))).convert("RGB").save(out / "cf_gptimage.jpg", quality=92)
+                print("OK", mid, "cf_gptimage.jpg"); return
+            except Exception as e:
+                print("FAILED", mid, str(e)[:200], (e.read()[:500] if hasattr(e, "read") else ""))
+try: gpt_image()
+except Exception as e: print("FAILED gpt_image", str(e)[:200])
 url = f"https://api.cloudflare.com/client/v4/accounts/{os.environ['CF_ACCOUNT_ID']}/ai/run/@cf/black-forest-labs/flux-2-klein-4b"
 b = uuid.uuid4().hex
 body = b""
