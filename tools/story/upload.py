@@ -10,6 +10,19 @@ import pipeline as P
 NAME = os.environ.get("NAME") or "delhi1"
 PLAYLIST = ("தமிழ்நாட்டு வரலாறு கதைகள் | Long Videos" if os.environ.get("NAME", "").startswith("tn")
             else "இந்திய அரசியலமைப்பு கதைகள் | Long Videos" if os.environ.get("NAME", "").startswith("con") else "இந்திய தேசிய இயக்கம் கதைகள் | Long Videos" if os.environ.get("NAME", "").startswith("nm") else "TNPSC வரலாறு கதைகள் | Long Videos")   # every Long story video goes into this one playlist (made when missing)
+if os.environ.get("RESCHEDULE_IDS"):   # already-uploaded videos: change the time they go Public (PUBLISH_AT, UTC ISO); nothing else is done
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+    yt = build("youtube", "v3", credentials=Credentials(None, refresh_token=P.env("YT_REFRESH_TOKEN"), token_uri="https://oauth2.googleapis.com/token",
+               client_id=P.env("YT_CLIENT_ID"), client_secret=P.env("YT_CLIENT_SECRET"), scopes=["https://www.googleapis.com/auth/youtube.force-ssl"]))
+    for v in os.environ["RESCHEDULE_IDS"].split(","):
+        v = v.strip()
+        if not v: continue
+        st = yt.videos().list(part="status", id=v).execute()["items"][0]["status"]
+        st["privacyStatus"] = "private"; st["publishAt"] = os.environ["PUBLISH_AT"]
+        yt.videos().update(part="status", body={"id": v, "status": st}).execute()
+        P.log(f"{v} will go Public at {os.environ['PUBLISH_AT']}")
+    sys.exit(0)
 if os.environ.get("DELETE_IDS"):   # remove the listed videos from the channel (owner asked)
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
@@ -40,7 +53,7 @@ def upload_shorts(vid):
             out = OUT / f"{NAME}_short{k}.mp4"
             subprocess.run([sys.executable, "tools/story/shorts_cut.py", str(VIDEO), NAME, str(a), str(b), hook, str(out)], check=True)
             sdesc = f"{topic} - {hook}\n\nமுழு வீடியோ: https://youtube.com/watch?v={vid}\n\nTNPSC Bites சேனலை SUBSCRIBE செய்யுங்கள்.\n\n#Shorts #TNPSC #தமிழ்நாட்டுவரலாறு #TNPSCBites"
-            sid = P.upload(out, f"{hook} | {topic} #Shorts", sdesc, ["TNPSC", "TNPSC Bites", "Tamil Nadu history", topic, "Shorts"])
+            sid = P.upload(out, f"{hook} | {topic} #Shorts", sdesc, ["TNPSC", "TNPSC Bites", "Tamil Nadu history", topic, "Shorts"], when=os.environ.get("PUBLISH_AT") or None)
             (OUT / "uploaded.txt").write_text(((OUT / "uploaded.txt").read_text() if (OUT / "uploaded.txt").exists() else "") + f"\nshort{k}: https://youtube.com/shorts/{sid}")
         except Exception as e:   # a failed Short never undoes the Long video
             P.log(f"short {k} skipped: {e}")

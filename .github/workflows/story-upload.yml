@@ -26,6 +26,9 @@ on:
       publish_at:
         description: "UTC time like 2026-12-17T12:30:00.000Z: the Long video goes Public then (empty = stays Private)"
         default: ""
+      reschedule_ids:
+        description: "Comma-separated YouTube ids already uploaded: only change their Public time to publish_at"
+        default: ""
       thumb_only_id:
         description: "YouTube id of a video already uploaded: only replace its thumbnail"
         default: ""
@@ -48,6 +51,7 @@ jobs:
         env:
           NAME: ${{ inputs.name }}
           UPLOAD: ${{ inputs.upload == 'true' && '1' || '0' }}
+          RESCHEDULE_IDS: ${{ inputs.reschedule_ids }}
           PUBLISH_AT: ${{ inputs.publish_at }}
           THUMB_ONLY_ID: ${{ inputs.thumb_only_id }}
           SHORT_THUMB_FIX: ${{ inputs.short_thumb_fix }}
