@@ -33,14 +33,15 @@ for page in g.get("sources", []):
         print("page failed", page, repr(e)[:100])
 for q in g.get("queries", []):
     try:
-        r = json.loads(get("https://api.openverse.org/v1/images/?" + urllib.parse.urlencode({"q": q, "page_size": 8, "aspect_ratio": "wide", "size": "large"})))
+        r = json.loads(get("https://api.openverse.org/v1/images/?" + urllib.parse.urlencode({"q": q, "page_size": 10})))
+        print("openverse", q, "results:", len(r.get("results", [])), str({k: v for k, v in r.items() if k != "results"})[:200])
         n = 0
         for it in r.get("results", []):
             if n >= 2: break
             try:
-                if keep(get(it["url"]), f"openverse '{q}' {it.get('source')} {it.get('title','')}"): n += 1
+                if (it.get("thumbnail") and keep(get(it["thumbnail"]), f"openverse thumb '{q}' {it.get('title','')}")) or keep(get(it["url"]), f"openverse '{q}' {it.get('source')} {it.get('title','')}"): n += 1
             except Exception: pass
         print("query", q, "->", n, "pictures")
     except Exception as e:
-        print("query failed", q, repr(e)[:100])
+        print("query failed", q, repr(e)[:100], (e.read()[:300] if hasattr(e, "read") else ""))
 print("web refs total:", len(got))
