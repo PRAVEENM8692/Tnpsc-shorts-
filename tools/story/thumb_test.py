@@ -35,6 +35,7 @@ for t in titles:
         print("page failed", t, e)
 
 refs = [lst[k] for k in range(PER_PAGE) for lst in per_page_refs.values() if k < len(lst)]   # interleave: first picture of every person, then the second ...
+refs = sorted(out.glob("ref_web_*.jpg")) + refs   # pictures from any website come first
 if MODE == "fetch":
     from PIL import ImageDraw
     json.dump(names, open(out / "refs.json", "w"), ensure_ascii=False, indent=1)

@@ -167,12 +167,18 @@
  ],
  "shorts": [],
  "thumb_gen": {
-  "titles": [
-   "Monsoon of India",
-   "Marina Beach"
-  ],
+  "titles": [],
   "picks": [],
-  "prompt": "Create a YouTube thumbnail, 16:9, high click-through, cinematic. Left: a lush green Kerala coast under heavy monsoon rain with dark clouds. Right: a dry sunny Chennai street under a hot sky. A bold white zigzag crack splits the two halves. Big bold outlined yellow Tamil headline exactly: சென்னைக்கு மழை எப்போது? and a small red tag: TNPSC இந்திய பருவமழை"
+  "prompt": "Create a YouTube thumbnail, 16:9, high click-through, cinematic. Left: a lush green Kerala coast under heavy monsoon rain with dark clouds. Right: a dry sunny Chennai street under a hot sky. A bold white zigzag crack splits the two halves. Big bold outlined yellow Tamil headline exactly: சென்னைக்கு மழை எப்போது? and a small red tag: TNPSC இந்திய பருவமழை",
+  "sources": [
+   "https://www.britannica.com/science/monsoon",
+   "https://www.thehindu.com/sci-tech/energy-and-environment/northeast-monsoon-in-tamil-nadu/article67531011.ece"
+  ],
+  "queries": [
+   "northeast monsoon Chennai rain",
+   "Kerala monsoon rain coast",
+   "Marina beach Chennai summer"
+  ]
  },
  "exam_cards": [
   "மான்சூன் = அரபு 'மௌசிம்' (பருவம்). தென்மேற்குப் பருவமழை: ஜூன்–செப்டம்பர்; கேரளாவில் தொடக்கம் (சுமார் ஜூன் 1).",

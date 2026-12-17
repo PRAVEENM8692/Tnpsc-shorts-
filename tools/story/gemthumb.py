@@ -40,9 +40,10 @@ g = json.loads(Path(f"tools/story/{NAME}.json").read_text(encoding="utf-8")).get
 if not g:
     sys.exit(0)
 Path("out/thumb").mkdir(parents=True, exist_ok=True)
+subprocess.run([sys.executable, "tools/story/refs_web.py"], env=dict(os.environ))   # pictures from any websites (never fails)
 env = dict(os.environ, ONLY_GEMINI="1", MODE="make", PICKS="|".join(g.get("picks", [])), PER_PAGE="2" if not g.get("picks") else "4", CF_ACCOUNT_ID="x", CF_API_TOKEN="x")
 subprocess.run([sys.executable, "tools/story/thumb_test.py", g["prompt"], ",".join(g.get("titles", []))], env=env)
-mim = meta_image(g["prompt"], sorted(Path("out/thumb").glob("ref_*.jpg")))
+mim = meta_image(g["prompt"], sorted(Path("out/thumb").glob("ref_*.jpg"), key=lambda p: (not p.name.startswith("ref_web"), p.name)))
 if mim:   # he chose Meta Muse (2026-12-17); the Gemini picture stays next to it as out/thumb/gemini_*.jpg
     mim.resize((1280, 720)).save("out/thumb/meta_muse.jpg", quality=93)
     mim.resize((1280, 720)).save(dst, quality=93)

@@ -1,0 +1,46 @@
+"""Reference pictures from ANY website (not only Wikipedia): the episode's thumb_gen {"sources": [page urls], "queries": [search words]} -> out/thumb/ref_web_*.jpg.
+sources = pages I chose for this subject (og:image + main pictures); queries = Openverse image search (pictures from many websites, e.g. Flickr). Never raises."""
+import io, json, os, re, sys, urllib.parse, urllib.request
+from pathlib import Path
+from PIL import Image
+UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36", "Accept-Language": "en"}
+out = Path("out/thumb"); out.mkdir(parents=True, exist_ok=True)
+g = json.loads(Path(f"tools/story/{os.environ['NAME']}.json").read_text(encoding="utf-8")).get("thumb_gen", {})
+got = []
+def get(u, t=40):
+    return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=t).read()
+def keep(raw, label):
+    try:
+        im = Image.open(io.BytesIO(raw)).convert("RGB")
+        if im.width < 500 or im.height < 300:
+            return False
+        im.thumbnail((1280, 1280)); p = out / f"ref_web_{len(got)}.jpg"; im.save(p, quality=92); got.append(p); print("web ref", p.name, im.size, label[:110]); return True
+    except Exception:
+        return False
+for page in g.get("sources", []):
+    try:
+        html = get(page).decode("utf-8", "ignore")
+        cands = re.findall(r'<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\'][^>]+content=["\']([^"\']+)', html) + re.findall(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\']', html)
+        cands += [u for u in re.findall(r'<img[^>]+src=["\']([^"\']+)', html) if re.search(r"\.(jpe?g|png|webp)", u, re.I) and not re.search(r"logo|icon|sprite|avatar|banner|ads?/|pixel", u, re.I)]
+        n = 0
+        for u in dict.fromkeys(urllib.parse.urljoin(page, c) for c in cands):
+            if n >= 2: break
+            try:
+                if keep(get(u), page + " <- " + u): n += 1
+            except Exception: pass
+        print("page", page, "->", n, "pictures")
+    except Exception as e:
+        print("page failed", page, repr(e)[:100])
+for q in g.get("queries", []):
+    try:
+        r = json.loads(get("https://api.openverse.org/v1/images/?" + urllib.parse.urlencode({"q": q, "page_size": 8, "aspect_ratio": "wide", "size": "large"})))
+        n = 0
+        for it in r.get("results", []):
+            if n >= 2: break
+            try:
+                if keep(get(it["url"]), f"openverse '{q}' {it.get('source')} {it.get('title','')}"): n += 1
+            except Exception: pass
+        print("query", q, "->", n, "pictures")
+    except Exception as e:
+        print("query failed", q, repr(e)[:100])
+print("web refs total:", len(got))
