@@ -4,21 +4,30 @@ import base64, io, json, os, subprocess, sys, urllib.request
 from pathlib import Path
 from PIL import Image
 
-def meta_image(prompt):
-    """Meta Muse Image (dev.meta.ai). Returns a PIL image or None; never raises."""
+def meta_image(prompt, refs=()):
+    """Meta Muse Image (dev.meta.ai) with the Wikipedia reference pictures when it accepts them, else prompt only. Returns a PIL image or None; never raises."""
     key = os.environ.get("META_API_KEY")
     if not key:
         return None
-    try:
-        req = urllib.request.Request("https://api.meta.ai/v1/images/generations",
-            data=json.dumps({"model": "muse-image-1.0", "prompt": prompt, "size": "1792x1024", "output_format": "png", "n": 1}).encode(),
-            headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
-        d = json.load(urllib.request.urlopen(req, timeout=180))["data"][0]
-        raw = base64.b64decode(d["b64_json"]) if d.get("b64_json") else urllib.request.urlopen(d["url"], timeout=120).read()
-        return Image.open(io.BytesIO(raw)).convert("RGB")
-    except Exception as e:
-        print("Meta image failed:", repr(e)[:300])
-        return None
+    base = {"model": "muse-image-1.0", "size": "1792x1024", "output_format": "png", "n": 1}
+    imgs = ["data:image/jpeg;base64," + base64.b64encode(Path(r).read_bytes()).decode() for r in list(refs)[:4]]
+    tries = []
+    if imgs:
+        rp = "Use the attached reference pictures as the real look of the subjects. " + prompt
+        tries += [("edits", dict(base, prompt=rp, images=imgs)), ("generations+images", dict(base, prompt=rp, images=imgs)), ("generations+image_urls", dict(base, prompt=rp, image_urls=imgs))]
+    tries.append(("generations", dict(base, prompt=prompt)))
+    for label, body in tries:
+        url = "https://api.meta.ai/v1/images/" + ("edits" if label == "edits" else "generations")
+        try:
+            req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
+            d = json.load(urllib.request.urlopen(req, timeout=240))["data"][0]
+            raw = base64.b64decode(d["b64_json"]) if d.get("b64_json") else urllib.request.urlopen(d["url"], timeout=120).read()
+            print("Meta image OK via", label, "(with references)" if "images" in body or "image_urls" in body else "(prompt only)")
+            return Image.open(io.BytesIO(raw)).convert("RGB")
+        except Exception as e:
+            print("Meta", label, "failed:", repr(e)[:150], (e.read()[:400] if hasattr(e, "read") else ""))
+    return None
+
 
 NAME = os.environ["NAME"]
 dst = Path(f"tools/story/{NAME}_thumb.jpg")
@@ -28,13 +37,11 @@ g = json.loads(Path(f"tools/story/{NAME}.json").read_text(encoding="utf-8")).get
 if not g:
     sys.exit(0)
 Path("out/thumb").mkdir(parents=True, exist_ok=True)
-mim = meta_image(g["prompt"])
-if mim:
-    mim.resize((1280, 720)).save("out/thumb/meta_muse.jpg", quality=93)
-    print("Meta Muse thumbnail made")
 env = dict(os.environ, ONLY_GEMINI="1", MODE="make", PICKS="|".join(g.get("picks", [])), PER_PAGE="2" if not g.get("picks") else "4", CF_ACCOUNT_ID="x", CF_API_TOKEN="x")
 subprocess.run([sys.executable, "tools/story/thumb_test.py", g["prompt"], ",".join(g.get("titles", []))], env=env)
+mim = meta_image(g["prompt"], sorted(Path("out/thumb").glob("ref_*.jpg")))
 if mim:   # he chose Meta Muse (2026-12-17); the Gemini picture stays next to it as out/thumb/gemini_*.jpg
+    mim.resize((1280, 720)).save("out/thumb/meta_muse.jpg", quality=93)
     mim.resize((1280, 720)).save(dst, quality=93)
     print("thumbnail made: Meta Muse")
     sys.exit(0)
