@@ -24,7 +24,7 @@ for page in g.get("sources", []):
         cands += [u for u in re.findall(r'<img[^>]+src=["\']([^"\']+)', html) if re.search(r"\.(jpe?g|png|webp)", u, re.I) and not re.search(r"logo|icon|sprite|avatar|banner|ads?/|pixel", u, re.I)]
         n = 0
         for u in dict.fromkeys(urllib.parse.urljoin(page, c) for c in cands):
-            if n >= 2: break
+            if n >= 1: break
             try:
                 if keep(get(u), page + " <- " + u): n += 1
             except Exception: pass
@@ -37,7 +37,7 @@ for q in g.get("queries", []):
         print("openverse", q, "results:", len(r.get("results", [])), str({k: v for k, v in r.items() if k != "results"})[:200])
         n = 0
         for it in r.get("results", []):
-            if n >= 2: break
+            if n >= 1: break
             try:
                 if (it.get("thumbnail") and keep(get(it["thumbnail"]), f"openverse thumb '{q}' {it.get('title','')}")) or keep(get(it["url"]), f"openverse '{q}' {it.get('source')} {it.get('title','')}"): n += 1
             except Exception: pass
