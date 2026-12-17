@@ -14,10 +14,12 @@ def meta_image(prompt, refs=()):
     tries = []
     if imgs:
         rp = "Use the attached reference pictures as the real look of the subjects. " + prompt
-        tries += [("edits", dict(base, prompt=rp, images=imgs)), ("generations+images", dict(base, prompt=rp, images=imgs)), ("generations+image_urls", dict(base, prompt=rp, image_urls=imgs))]
+        raw64 = [i.split(",", 1)[1] for i in imgs]
+        for lab, shape in (("image_url", [{"image_url": i} for i in imgs]), ("url", [{"url": i} for i in imgs]), ("b64_json", [{"b64_json": r} for r in raw64]), ("data", [{"type": "base64", "media_type": "image/jpeg", "data": r} for r in raw64]), ("image", [{"image": i} for i in imgs])):
+            tries.append(("edits:" + lab, dict(base, prompt=rp, images=shape)))
     tries.append(("generations", dict(base, prompt=prompt)))
     for label, body in tries:
-        url = "https://api.meta.ai/v1/images/" + ("edits" if label == "edits" else "generations")
+        url = "https://api.meta.ai/v1/images/" + ("edits" if label.startswith("edits") else "generations")
         try:
             req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
             d = json.load(urllib.request.urlopen(req, timeout=240))["data"][0]
@@ -25,7 +27,8 @@ def meta_image(prompt, refs=()):
             print("Meta image OK via", label, "(with references)" if "images" in body or "image_urls" in body else "(prompt only)")
             return Image.open(io.BytesIO(raw)).convert("RGB")
         except Exception as e:
-            print("Meta", label, "failed:", repr(e)[:150], (e.read()[:400] if hasattr(e, "read") else ""))
+            import re as _re
+            print("Meta", label, "failed:", repr(e)[:100], _re.sub(r"[A-Za-z0-9+/=]{200,}", "B64", (e.read()[:20000].decode("utf-8", "ignore") if hasattr(e, "read") else ""))[:500])
     return None
 
 
