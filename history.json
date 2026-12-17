@@ -120,7 +120,6 @@
   "https://timesofindia.indiatimes.com/education/news/aissms-ioit-organises-international-conference-on-sdg-driven-innovation-and-excellence-awards-2026/articleshow/135454796.cms"
  ],
  "titles": [
-  "Aptitude C: தர்க்கம்: எண் ஒப்புமை ஷார்ட்கட் – 6:35 :: 8:?",
   "India government schemes: TNPSC: மத்திய வேலை திட்டங்கள்",
   "Aptitude A: HCF மற்றும் LCM ஷார்ட்கட் – 5:6 விகிதம்",
   "Aptitude C: Reasoning: Alphabet Series – Shortcut Trick",
@@ -199,7 +198,8 @@
   "Aptitude A: % குறைப்பு ஷார்ட்கட் – 30% விலை உயர்வு",
   "Aptitude C: Reasoning: Ranking & Order – மொத்த மாணவர்கள் எத்தனை?",
   "Tamil Nadu: TNPSC: தமிழ்நாடு கிராம வளர்ச்சி புதிய திட்டங்கள்",
-  "Aptitude A: Time & Work ஷார்ட்கட் – 5 & 20 நாட்கள்"
+  "Aptitude A: Time & Work ஷார்ட்கட் – 5 & 20 நாட்கள்",
+  "Aptitude C: Reasoning: Direction Sense – ஷார்ட்கட் தீர்வு"
  ],
  "done": {
   "20261215": [
@@ -214,7 +214,8 @@
   ],
   "20261217": [
    1,
-   3
+   3,
+   4
   ]
  },
  "tries": {
@@ -667,7 +668,8 @@
   "தேசிய பழங்குடி உணவு விழா: ஒட்டியில் முதல் தேசிய பழங்குடி உணவு விழா தொடங்கப்பட்டது, கிராம மக்களுக்கு.",
   "சுகாதார சட்டம் புதுப்பிப்பு: பொது சுகாதார சட்டம் புதுப்பிக்க, சுற்றுச்சூழல் ஆரோக்கியம் சேர்க்கப்படும்.",
   "ரேர் பிளட் டோனர் ரெஜிஸ்ட்ரி: சுகாதார அமைச்சர் K.G. Arunraj, சென்னை நகரில் தமிழ்நாடு ரேர் பிளட் டோனர் ரெஜிஸ்ட்ரியை தொடங்கினார்.",
-  "A 5 நாட்களில், B 20 நாட்களில் வேலை முடிக்கிறார்கள். சேர்ந்து எத்தனை நாட்கள்?"
+  "A 5 நாட்களில், B 20 நாட்களில் வேலை முடிக்கிறார்கள். சேர்ந்து எத்தனை நாட்கள்?",
+  "10 km North, 8 km East, 4 km South; தொடக்க இடத்திலிருந்து தூரம்?"
  ],
  "lessons": [
   "Harappan civilisation",
