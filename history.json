@@ -120,7 +120,6 @@
   "https://timesofindia.indiatimes.com/education/news/aissms-ioit-organises-international-conference-on-sdg-driven-innovation-and-excellence-awards-2026/articleshow/135454796.cms"
  ],
  "titles": [
-  "India government schemes: TNPSC: மத்திய வேலை திட்டங்கள்",
   "Aptitude A: HCF மற்றும் LCM ஷார்ட்கட் – 5:6 விகிதம்",
   "Aptitude C: Reasoning: Alphabet Series – Shortcut Trick",
   "Syllabus lesson B: TNPSC: உச்ச நீதிமன்றம் மற்றும் உயர் நீதிமன்றம்",
@@ -199,14 +198,10 @@
   "Aptitude C: Reasoning: Ranking & Order – மொத்த மாணவர்கள் எத்தனை?",
   "Tamil Nadu: TNPSC: தமிழ்நாடு கிராம வளர்ச்சி புதிய திட்டங்கள்",
   "Aptitude A: Time & Work ஷார்ட்கட் – 5 & 20 நாட்கள்",
-  "Aptitude C: Reasoning: Direction Sense – ஷார்ட்கட் தீர்வு"
+  "Aptitude C: Reasoning: Direction Sense – ஷார்ட்கட் தீர்வு",
+  "India government schemes: TNPSC: மத்திய வேலை & திறன் திட்டங்கள்"
  ],
  "done": {
-  "20261215": [
-   2,
-   3,
-   4
-  ],
   "20261216": [
    6,
    3,
@@ -216,6 +211,9 @@
    1,
    3,
    4
+  ],
+  "20261218": [
+   2
   ]
  },
  "tries": {
@@ -669,7 +667,12 @@
   "சுகாதார சட்டம் புதுப்பிப்பு: பொது சுகாதார சட்டம் புதுப்பிக்க, சுற்றுச்சூழல் ஆரோக்கியம் சேர்க்கப்படும்.",
   "ரேர் பிளட் டோனர் ரெஜிஸ்ட்ரி: சுகாதார அமைச்சர் K.G. Arunraj, சென்னை நகரில் தமிழ்நாடு ரேர் பிளட் டோனர் ரெஜிஸ்ட்ரியை தொடங்கினார்.",
   "A 5 நாட்களில், B 20 நாட்களில் வேலை முடிக்கிறார்கள். சேர்ந்து எத்தனை நாட்கள்?",
-  "10 km North, 8 km East, 4 km South; தொடக்க இடத்திலிருந்து தூரம்?"
+  "10 km North, 8 km East, 4 km South; தொடக்க இடத்திலிருந்து தூரம்?",
+  "BHARATI Phase II: APEDA BHARATI Phase II டெல்லியில் தொடங்கி, FPOகள், FPCகள் ஏற்றுமதிக்குத் தயாராகும்.",
+  "BHARATI Phase I: BHARATI Phase I 100 agri‑food ஸ்டார்ட்அப்‌களை ஆதரித்து, இளம் ஸ்டார்ட்அப் நிறுவனங்களுக்கு திறன் வழங்கியது.",
+  "National Services Conclave: நிதி ஆயோக் மற்றும் குஜராத் EDII‑யில் முதல் சேவை சாமர்த்தியம் மாநாடு நடந்தது.",
+  "G20 FAIR Initiative: G20 FAIR சர்வதேச credit rating இல் தெளிவை அதிகரித்து, நிதி துறையில் புதிய வேலைகளை உருவாக்கும்.",
+  "பெண்கள் ஏற்றுமதி பங்கு: பெண்கள் மட்டும் 15.8% post‑farm‑gate food enterprises வைத்திருக்கிறார்கள்."
  ],
  "lessons": [
   "Harappan civilisation",
