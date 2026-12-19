@@ -10,13 +10,15 @@ def meta_image(prompt, refs=()):
     if not key:
         return None
     base = {"model": "muse-image-1.0", "size": "1792x1024", "output_format": "png", "n": 1}
-    imgs = ["data:image/jpeg;base64," + base64.b64encode(Path(r).read_bytes()).decode() for r in list(refs)[:4]]
+    def small(r):
+        im = Image.open(r).convert("RGB"); im.thumbnail((1024, 1024)); bio = io.BytesIO(); im.save(bio, "JPEG", quality=85)
+        return "data:image/jpeg;base64," + base64.b64encode(bio.getvalue()).decode()
+    imgs = [small(r) for r in list(refs)[:4]]
     tries = []
-    if imgs:
-        rp = "Use the attached reference pictures as the real look of the subjects. " + prompt
-        raw64 = [i.split(",", 1)[1] for i in imgs]
-        for lab, shape in (("image_url", [{"image_url": i} for i in imgs]), ("url", [{"url": i} for i in imgs]), ("b64_json", [{"b64_json": r} for r in raw64]), ("data", [{"type": "base64", "media_type": "image/jpeg", "data": r} for r in raw64]), ("image", [{"image": i} for i in imgs])):
-            tries.append(("edits:" + lab, dict(base, prompt=rp, images=shape)))
+    rp = "Use the attached real reference photos as the hero of the picture. " + prompt
+    for lab, sub in (("all", imgs[:3]), ("first", imgs[:1]), ("second", imgs[1:2]), ("third", imgs[2:3])):   # a content filter can reject one photo, so also try them one by one
+        if sub:
+            tries.append(("edits:image_url:" + lab, dict(base, prompt=rp, images=[{"image_url": i} for i in sub])))
     tries.append(("generations", dict(base, prompt=prompt)))
     for label, body in tries:
         url = "https://api.meta.ai/v1/images/" + ("edits" if label.startswith("edits") else "generations")

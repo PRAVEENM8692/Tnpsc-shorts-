@@ -18,7 +18,10 @@ def get(u, t=40):
             if e.code == 429 and k < 3: time.sleep(4 * (k + 1)); continue
             raise
 STOP = {"the", "of", "in", "and", "a", "an", "india", "indian", "new", "building", "photo", "image"}
+PERSON = re.compile(r"\b(shri|smt|sri|dr|president|prime minister|minister|chairs?|chairman|chairperson|addressing|address|meeting|inaugurat\w*|felicitat\w*|presented|portrait|speech|council|ceremony|interacts?|visit\w*|portrait|actor|actress|leader|governor|secretary|commissioner|mp|mla|celebrat\w*)\b", re.I)
 def relevant(q, title):
+    if PERSON.search(title):
+        return False   # no photos of real public figures (people), only buildings, places, objects, events without portraits
     ws = [w for w in re.findall(r"[a-z0-9]+", q.lower()) if w not in STOP and len(w) > 2]
     t = title.lower()
     return not ws or any(w in t for w in ws)
@@ -69,7 +72,7 @@ for q in g.get("queries", []):
         n = 0
         for it in r.get("results", []):
             if n >= 1: break
-            if not relevant(q, it.get("title", "") + " " + " ".join(t.get("name", "") for t in it.get("tags", []) if isinstance(t, dict))): continue
+            if not relevant(q, it.get("title", "")): continue
             try:
                 if (it.get("thumbnail") and keep(get(it["thumbnail"]), f"openverse thumb '{q}' {it.get('title','')}")) or keep(get(it["url"]), f"openverse '{q}' {it.get('source')} {it.get('title','')}"): n += 1
             except Exception: pass
