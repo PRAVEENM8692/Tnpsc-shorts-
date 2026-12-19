@@ -16,9 +16,24 @@ yt = build("youtube", "v3", credentials=Credentials(None, refresh_token=P.env("Y
            static_discovery=False)
 ch = yt.channels().list(part="id", mine=True).execute()["items"][0]["id"]
 mode = os.environ.get("MODE", "check")
+import requests
+from google.auth.transport.requests import Request
+_cr = yt._http.credentials
+_cr.refresh(Request())
+H = {"Authorization": f"Bearer {_cr.token}"}
+API = "https://youtube.googleapis.com/youtube/v3/posts"
+
+
+def call(method, **kw):   # the posts API is not in the public discovery document yet, so plain REST
+    r = requests.request(method, API, headers=H, timeout=60, **kw)
+    if r.status_code >= 300:
+        raise RuntimeError(f"HTTP {r.status_code}: {r.text[:400]}")
+    return r.json()
+
+
 try:
     if mode == "check":
-        r = yt.posts().list(part="snippet", channelId=ch, maxResults=5).execute()
+        r = call("GET", params={"part": "snippet", "channelId": ch, "maxResults": 5})
         P.log(f"posts API OK: {len(r.get('items', []))} recent posts seen")
         sys.exit(0)
     q = Path("tools/community/queue.json"); done = Path("tools/community/posted.json")
@@ -27,7 +42,7 @@ try:
     items = [x for x in json.loads(q.read_text(encoding="utf-8")).get(today, []) if x["id"] not in posted]
     for it in items:
         body = {"snippet": {"channelId": ch, "textDisplay": it["text"]}}
-        r = yt.posts().insert(part="snippet", body=body).execute()
+        r = call("POST", params={"part": "snippet"}, json=body)
         posted.append(it["id"]); P.log(f"posted {it['id']}: {r.get('id')}")
     done.write_text(json.dumps(posted))
     if not items:
