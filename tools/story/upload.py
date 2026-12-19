@@ -793,6 +793,12 @@ if os.environ.get("THUMB_ONLY_ID"):   # video already on YouTube: only replace i
     yt = build("youtube", "v3", credentials=Credentials(None, refresh_token=P.env("YT_REFRESH_TOKEN"), token_uri="https://oauth2.googleapis.com/token",
                client_id=P.env("YT_CLIENT_ID"), client_secret=P.env("YT_CLIENT_SECRET"), scopes=["https://www.googleapis.com/auth/youtube.force-ssl"]))
     P.log(f"thumbnail replaced on {os.environ['THUMB_ONLY_ID']}: {seo_meta.set_thumbnail(yt, os.environ['THUMB_ONLY_ID'].strip(), thumb)}")
+    if os.environ.get("TITLE_TOO") == "1":   # also put the new SEO title + tags (from the episode json) on the already-uploaded video
+        vid = os.environ["THUMB_ONLY_ID"].strip()
+        sn = yt.videos().list(part="snippet", id=vid).execute()["items"][0]["snippet"]
+        sn["title"] = TITLE[:100]; sn["tags"] = TAGS
+        yt.videos().update(part="snippet", body={"id": vid, "snippet": {k: sn[k] for k in ("title", "description", "categoryId", "tags") if k in sn}}).execute()
+        P.log(f"title updated on {vid}: {TITLE[:100]}")
 elif os.environ.get("UPLOAD") == "1":
     UPLOAD_FILE = VIDEO
     if not re.fullmatch(r"(delhi[1-4]|tn[1-6])", NAME):   # owner 2026-11-23: new videos get animated LIKE / SUBSCRIBE buttons (the Shorts are cut from the clean file)

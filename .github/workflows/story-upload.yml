@@ -35,6 +35,9 @@ on:
       thumb_only_id:
         description: "YouTube id of a video already uploaded: only replace its thumbnail"
         default: ""
+      title_too:
+        description: "1 = with thumb_only_id, also update the title and tags from the episode json"
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -64,6 +67,7 @@ jobs:
           RESCHEDULE_IDS: ${{ inputs.reschedule_ids }}
           PUBLISH_AT: ${{ inputs.publish_at }}
           THUMB_ONLY_ID: ${{ inputs.thumb_only_id }}
+          TITLE_TOO: ${{ inputs.title_too }}
           SHORT_THUMB_FIX: ${{ inputs.short_thumb_fix }}
           SHORT_PREVIEW: ${{ inputs.short_preview }}
           DELETE_IDS: ${{ inputs.delete_ids }}
