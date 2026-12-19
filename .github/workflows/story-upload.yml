@@ -86,7 +86,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # Shorts closing voice line
           GEMINI_VOICE: Charon
       - name: Keep the thumbnail on the side branch story-thumb so it can be viewed
-        if: always() && inputs.playlist_only_id == '' && inputs.shorts_only_id == '' && inputs.delete_ids == '' && inputs.short_thumb_fix == ''
+        if: always() && inputs.playlist_only_id == '' && inputs.shorts_only_id == '' && inputs.delete_ids == '' && inputs.short_thumb_fix == '' && inputs.captions_only_id == ''
         run: |
           mkdir keep && cp out/story/thumb.jpg keep/ 2>/dev/null || true
           cp out/story/uploaded.txt keep/ 2>/dev/null || true
