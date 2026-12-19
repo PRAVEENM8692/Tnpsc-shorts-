@@ -162,7 +162,8 @@
    "PSLV rocket launch Sriharikota",
    "Pragyan rover"
   ],
-  "prompt": "Create a YouTube thumbnail, 16:9, high click-through. Use the attached REAL ISRO reference photos: the real rocket lift-off as the hero with a huge fiery orange plume filling the bottom half, enhanced and colour-graded, and a giant full moon rising in the upper right with the real lander small on its surface. Deep navy night colours. The big bold glowing white Tamil headline with orange outline across the middle, spelled exactly: நிலவில் இந்தியா! and a small yellow tag in the top-left: TNPSC அறிவியல்"
+  "prompt": "Create a YouTube thumbnail, 16:9, high click-through. Use the attached REAL ISRO reference photos: the real rocket lift-off as the hero with a huge fiery orange plume filling the bottom half, enhanced and colour-graded, and a giant full moon rising in the upper right with the real lander small on its surface. Deep navy night colours. The big bold glowing white Tamil headline with orange outline across the middle, spelled exactly: நிலவில் இந்தியா! and a small yellow tag in the top-left: TNPSC அறிவியல்",
+  "layout_fixed": true
  },
  "exam_cards": [
   "இஸ்ரோ: 15 ஆகஸ்ட் 1969. ஆர்யபட்டா: 19 ஏப்ரல் 1975. எஸ்.எல்.வி 3 ரோகிணி: 18 ஜூலை 1980.",

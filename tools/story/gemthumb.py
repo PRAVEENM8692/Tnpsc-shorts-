@@ -32,6 +32,30 @@ def meta_image(prompt, refs=()):
     return None
 
 
+# Every day a different layout (rotated by episode number, never the same one two days running) + always: the real web photos are the hero.
+LAYOUTS = [
+ "LAYOUT: giant close-up of the hero subject filling the left 60% of the frame, a solid bold-colour block on the right holding the headline stacked in 2-3 huge lines.",
+ "LAYOUT: full-bleed hero photo, dark vignette, ONE enormous headline across the middle, a thin bright accent line under it.",
+ "LAYOUT: hero photo cut out and placed inside a large circular spotlight on a bright flat-colour background, a thick hand-drawn arrow pointing at it, headline at the top, a big question mark.",
+ "LAYOUT: headline stacked huge at the top on a flat colour, hero photo filling the lower two thirds with a red hand-drawn circle and arrow highlighting one detail.",
+ "LAYOUT: a giant key number or year (taken from the topic) in enormous outlined digits over a desaturated, darkened hero photo; the headline small and bold underneath.",
+ "LAYOUT: newspaper front-page style: torn-paper headline strip, halftone-textured hero photo, a red BREAKING-style tag.",
+ "LAYOUT: a collage of 3 overlapping real photos like taped polaroids at slight angles with hand-drawn arrows and scribbles, headline on a bright sticker at the bottom.",
+ "LAYOUT: dramatic low-angle hero with strong glow or fire/light behind it, headline on a dark gradient band along the bottom.",
+ "LAYOUT: the real map or place photo as the base with a glowing pin, a bright route line and a zoomed circular inset of the hero subject, headline top-left.",
+ "LAYOUT: secret-file style: dark desk texture, the real photos pinned with red string, a CLASSIFIED-style stamp, headline on a torn label.",
+ "LAYOUT: neon dark style: black background, the hero photo in a glowing neon-outlined frame at the right, headline glowing on the left.",
+ "LAYOUT: minimal bright style: solid yellow background, the hero photo cut out large on the right with a soft shadow, bold black headline on the left, one red accent shape.",
+]
+def full_prompt(prompt, g, name):
+    if g.get("layout_fixed"):
+        return prompt
+    import re
+    m = re.search(r"(\d+)", name); num = int(m.group(1)) if m else sum(map(ord, name))
+    lay = LAYOUTS[(num * 5) % len(LAYOUTS)]
+    return (prompt + " " + lay + " Use the attached REAL reference photos of the actual subject as the hero: cut out and enlarge the main real subject, colour-grade it dramatically, add depth, glow and contrast, never redraw it as a cartoon. "
+            "The headline is modern, very bold, high contrast, outlined, perfectly legible on a phone, spelled exactly as given. Do not use a left/right split with a crack.")
+
 NAME = os.environ["NAME"]
 dst = Path(f"tools/story/{NAME}_thumb.jpg")
 if dst.exists():
@@ -39,6 +63,7 @@ if dst.exists():
 g = json.loads(Path(f"tools/story/{NAME}.json").read_text(encoding="utf-8")).get("thumb_gen")
 if not g:
     sys.exit(0)
+g = dict(g, prompt=full_prompt(g["prompt"], g, NAME)); print("thumbnail prompt:", g["prompt"])
 Path("out/thumb").mkdir(parents=True, exist_ok=True)
 subprocess.run([sys.executable, "tools/story/refs_web.py"], env=dict(os.environ))   # pictures from any websites (never fails)
 env = dict(os.environ, ONLY_GEMINI="1", MODE="make", PICKS="|".join(g.get("picks", [])), PER_PAGE="2" if not g.get("picks") else "4", CF_ACCOUNT_ID="x", CF_API_TOKEN="x")

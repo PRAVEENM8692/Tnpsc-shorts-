@@ -12,7 +12,7 @@ def get(u, t=40):
 def keep(raw, label):
     try:
         im = Image.open(io.BytesIO(raw)).convert("RGB")
-        if im.width < 500 or im.height < 300:
+        if im.width < 640 or im.height < 360:
             return False
         im.thumbnail((1280, 1280)); p = out / f"ref_web_{len(got)}.jpg"; im.save(p, quality=92); got.append(p); print("web ref", p.name, im.size, label[:110]); return True
     except Exception:
@@ -31,6 +31,24 @@ for page in g.get("sources", []):
         print("page", page, "->", n, "pictures")
     except Exception as e:
         print("page failed", page, repr(e)[:100])
+
+# Wikimedia Commons search (real photographs of the actual subject, usually large): up to 2 per query, biggest first
+def commons(q):
+    try:
+        r = json.loads(get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrsearch": q + " filetype:bitmap", "gsrlimit": 12, "prop": "imageinfo", "iiprop": "url|size|mime", "iiurlwidth": 1280})))
+        pages = sorted((r.get("query", {}).get("pages", {})).values(), key=lambda p: -((p.get("imageinfo") or [{}])[0].get("width", 0)))
+        n = 0
+        for pg in pages:
+            ii = (pg.get("imageinfo") or [{}])[0]
+            if n >= 2 or not ii.get("url") or not str(ii.get("mime", "")).startswith("image/") or "svg" in ii.get("mime", ""): continue
+            try:
+                if keep(get(ii.get("thumburl") or ii["url"]), f"commons '{q}' {pg.get('title','')}"): n += 1
+            except Exception: pass
+        print("commons", q, "->", n, "pictures")
+    except Exception as e:
+        print("commons failed", q, repr(e)[:100])
+for q in g.get("queries", []):
+    commons(q)
 for q in g.get("queries", []):
     try:
         r = json.loads(get("https://api.openverse.org/v1/images/?" + urllib.parse.urlencode({"q": q, "page_size": 10})))

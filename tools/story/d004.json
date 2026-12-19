@@ -157,7 +157,8 @@
    "vegetable market India tomato prices",
    "Indian shopper vegetable stall"
   ],
-  "prompt": "Create a YouTube thumbnail, 16:9, high click-through. Use the attached REAL reference photos: the real vegetable-market scene as the full background, graded warm and dramatic, and the real Reserve Bank of India building glowing blue as a cut-out on the right. Extreme close-up of a shocked Indian woman's face on the left with a few tomatoes in her hand, and a huge glowing red upward price arrow. A solid dark band across the bottom with the big bold white Tamil headline outlined in red, spelled exactly: விலை ஏன் ஏறுது? and a small yellow tag in the top-right: TNPSC பொருளாதாரம்"
+  "prompt": "Create a YouTube thumbnail, 16:9, high click-through. Use the attached REAL reference photos: the real vegetable-market scene as the full background, graded warm and dramatic, and the real Reserve Bank of India building glowing blue as a cut-out on the right. Extreme close-up of a shocked Indian woman's face on the left with a few tomatoes in her hand, and a huge glowing red upward price arrow. A solid dark band across the bottom with the big bold white Tamil headline outlined in red, spelled exactly: விலை ஏன் ஏறுது? and a small yellow tag in the top-right: TNPSC பொருளாதாரம்",
+  "layout_fixed": true
  },
  "exam_cards": [
   "பணவீக்கம்: பொதுவான விலை நிலை தொடர்ந்து உயர்வு. பணவாட்டம்: தொடர்ந்து குறைவு. தேவை இழுப்பு, செலவு தள்ளுதல்.",
