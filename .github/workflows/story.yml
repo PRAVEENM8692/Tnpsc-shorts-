@@ -63,6 +63,7 @@ jobs:
         with:
           name: story
           path: out/story/*.mp4
+          retention-days: 1
       - name: Keep pictures, video and a few sample frames on the story's side branch (story-out for delhi1, story-<name> for the others)
         if: always()
         run: |
