@@ -11,7 +11,9 @@ Needs:  pip install playwright  (it uses the Chrome that GitHub runners already 
         and the font "Noto Sans Tamil" (apt: fonts-noto-core, already installed by daily.yml).
 """
 import html
+import os
 import subprocess
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -288,8 +290,23 @@ def render_cards_video(s, starts, total, workdir, today, bg_images):
     # the 8 cards are independent: build them three at a time (the runner has 4 CPU cores)
     with ThreadPoolExecutor(max_workers=3) as pool:
         clips = list(pool.map(make_clip_i, [(i, p, b, e) for i, (p, b, e) in enumerate(zip(pngs, begin, ends))]))
+    # paper-collage clips replace two of the five fact cards (facts 2 and 4); any failure keeps the plain cards
+    if os.environ.get("COLLAGE_MODE", "1") != "0":
+        try:
+            sys.path.insert(0, str(Path(__file__).resolve().parent / "tools" / "collage"))
+            import collage_clip
+            pick = [i for i, (n, k, _) in enumerate(segs) if n in ("f2", "f4")]
+            facts = [dict(segs[i][2], dur=max(ends[i] - begin[i], 0.8)) for i in pick]
+            outs = collage_clip.render(facts, workdir)
+            for i, o in zip(pick, outs): clips[i] = o
+            print(f"collage clips used for cards {pick}", flush=True)
+        except Exception as err:
+            print(f"collage failed, keeping the plain cards: {str(err)[-300:]}", flush=True)
     lst = workdir / "cards_list.txt"
     lst.write_text("".join(f"file '{c.resolve()}'\n" for c in clips))
     out = workdir / "cards.mp4"
-    _run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(out)])
+    if any("collage" in str(c) for c in clips):   # mixed encoders: re-encode once so the join is seamless
+        _run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-r", "30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", str(out)])
+    else:
+        _run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(out)])
     return out

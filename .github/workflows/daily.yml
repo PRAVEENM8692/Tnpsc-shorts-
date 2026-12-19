@@ -60,7 +60,7 @@ jobs:
         if: steps.plan.outputs.slot != ''
         continue-on-error: true   # if this fails, the video uses plain AI pictures instead of stopping
         run: |
-          pip install playwright
+          pip install playwright numpy opencv-python-headless
           python -m playwright install chromium || true
       - name: Build and publish
         if: steps.plan.outputs.slot != ''
