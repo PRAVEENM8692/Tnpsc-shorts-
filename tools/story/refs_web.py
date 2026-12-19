@@ -18,13 +18,13 @@ def get(u, t=40):
             if e.code == 429 and k < 3: time.sleep(4 * (k + 1)); continue
             raise
 STOP = {"the", "of", "in", "and", "a", "an", "india", "indian", "new", "building", "photo", "image"}
-PERSON = re.compile(r"\b(shri|smt|sri|dr|president|prime minister|minister|chairs?|chairman|chairperson|addressing|address|meeting|inaugurat\w*|felicitat\w*|presented|portrait|speech|council|ceremony|interacts?|visit\w*|portrait|actor|actress|leader|governor|secretary|commissioner|mp|mla|celebrat\w*)\b", re.I)
+PERSON = re.compile(r"\b(shri|smt|sri|dr|president|prime minister|minister|chairs?|chairman|chairperson|addressing|address|meeting|inaugurat\w*|felicitat\w*|presented|portrait|speech|council|ceremony|interacts?|visit\w*|portrait|actor|actress|leader|governor|secretary|commissioner|mp|mla|celebrat\w*|winners?|awards?|ceo|vice|deputy|chief|shah|modi|kant|gandhi|nehru|singh|kumar|panagariya|ahluwalia|rajan|portrait|signing|launch\w*|handing|honou?r\w*|felicit\w*|cabinet|delegation)\b", re.I)
 def relevant(q, title):
     if PERSON.search(title):
         return False   # no photos of real public figures (people), only buildings, places, objects, events without portraits
     ws = [w for w in re.findall(r"[a-z0-9]+", q.lower()) if w not in STOP and len(w) > 2]
     t = title.lower()
-    return not ws or any(w in t for w in ws)
+    return not ws or all(w in t for w in ws)
 def keep(raw, label):
     try:
         im = Image.open(io.BytesIO(raw)).convert("RGB")
@@ -65,6 +65,15 @@ def wiki(q):
             try:
                 if keep(get(o), f"wikipedia '{q}' -> article {pg.get('title','')}"): n += 1
             except Exception: pass
+        if n == 0:
+            r2 = json.loads(get("https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", "redirects": 1, "titles": q, "generator": "images", "gimlimit": 40, "prop": "imageinfo", "iiprop": "url|size|mime", "iiurlwidth": 1280})))
+            ims = sorted(r2.get("query", {}).get("pages", {}).values(), key=lambda p: -((p.get("imageinfo") or [{}])[0].get("width", 0)))
+            for pg in ims:
+                ii = (pg.get("imageinfo") or [{}])[0]; t = pg.get("title", "")
+                if n >= 2 or not ii.get("url") or not str(ii.get("mime", "")).startswith("image/jpeg") or PERSON.search(t) or re.search(r"logo|emblem|flag|seal|map|signature|symbol|icon|commons-|wiki", t, re.I) or ii.get("width", 0) < 800: continue
+                try:
+                    if keep(get(ii.get("thumburl") or ii["url"]), f"wikipedia-article-image '{q}' {t}"): n += 1
+                except Exception: pass
         print("wikipedia", q, "->", n, "pictures")
     except Exception as e:
         print("wikipedia failed", q, repr(e)[:100])
