@@ -48,6 +48,24 @@ for page in g.get("sources", []):
     except Exception as e:
         print("page failed", page, repr(e)[:100])
 
+# Wikipedia article lead pictures: the real building / place / object the article is about (best source for relevant photos)
+def wiki(q):
+    try:
+        r = json.loads(get("https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrsearch": q, "gsrlimit": 4, "prop": "pageimages", "piprop": "original", "pilicense": "any"})))
+        pages = sorted((r.get("query", {}).get("pages", {})).values(), key=lambda p: p.get("index", 99))
+        n = 0
+        for pg in pages:
+            o = (pg.get("original") or {}).get("source", "")
+            if n >= 2 or not o or re.search(r"\.(svg|gif)$", o, re.I) or re.search(r"logo|emblem|flag|seal|map", o, re.I) or PERSON.search(pg.get("title", "")): continue
+            try:
+                if keep(get(o), f"wikipedia '{q}' {pg.get('title','')}"): n += 1
+            except Exception: pass
+        print("wikipedia", q, "->", n, "pictures")
+    except Exception as e:
+        print("wikipedia failed", q, repr(e)[:100])
+for q in g.get("queries", []):
+    wiki(q)
+
 # Wikimedia Commons search (real photographs of the actual subject, usually large): up to 2 per query, biggest first
 def commons(q):
     try:
