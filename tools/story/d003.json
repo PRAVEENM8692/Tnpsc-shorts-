@@ -171,11 +171,14 @@
   "picks": [],
   "sources": [],
   "queries": [
-   "Yojana Bhavan",
-   "NITI Aayog",
-   "Planning Commission (India)"
+   "Yojana Bhawan"
   ],
-  "prompt": "Create a YouTube thumbnail, 16:9, very high click-through. Topic: India's Planning Commission (Yojana Bhavan) being closed and replaced by NITI Aayog, a controversial decision. Hero: the real government building from the attached photos. The Tamil headline exactly: திட்டக் குழுவை மூடியது சரியா? and a small tag: TNPSC பொருளாதாரம்"
+  "prompt": "Create a YouTube thumbnail, 16:9, very high click-through. Topic: India's Planning Commission (Yojana Bhavan) being closed and replaced by NITI Aayog, a controversial decision. Hero: the real government building from the attached photos. The Tamil headline exactly: திட்டக் குழுவை மூடியது சரியா? and a small tag: TNPSC பொருளாதாரம்",
+  "categories": [
+   "Category:Yojana Bhawan",
+   "Category:NITI Aayog",
+   "Category:Planning Commission (India)"
+  ]
  },
  "exam_cards": [
   "திட்டக் குழு: மார்ச் 1950, அரசின் தீர்மானத்தால் உருவானது (அரசியலமைப்பு/சட்ட அமைப்பு அல்ல); பிரதமர் தலைவர்.",

@@ -80,6 +80,25 @@ def wiki(q):
 for q in g.get("queries", []):
     wiki(q)
 
+# Explicit Commons categories (episode json thumb_gen.categories): real photos of the exact subject, people filtered by file name
+def category(cat):
+    try:
+        r = json.loads(get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", "generator": "categorymembers", "gcmtitle": cat, "gcmtype": "file", "gcmlimit": 30, "prop": "imageinfo", "iiprop": "url|size|mime", "iiurlwidth": 1280})))
+        pages = sorted((r.get("query", {}).get("pages", {})).values(), key=lambda p: -((p.get("imageinfo") or [{}])[0].get("width", 0)))
+        print("category", cat, "files:", [p.get("title") for p in pages][:12])
+        n = 0
+        for pg in pages:
+            ii = (pg.get("imageinfo") or [{}])[0]; t = pg.get("title", "")
+            if n >= 2 or PERSON.search(t) or not str(ii.get("mime", "")).startswith("image/jpeg") or ii.get("width", 0) < 800: continue
+            try:
+                if keep(get(ii.get("thumburl") or ii["url"]), f"category '{cat}' {t}"): n += 1
+            except Exception: pass
+        print("category", cat, "->", n, "pictures")
+    except Exception as e:
+        print("category failed", cat, repr(e)[:100])
+for c in g.get("categories", []):
+    category(c)
+
 # Wikimedia Commons search (real photographs of the actual subject, usually large): up to 2 per query, biggest first
 def commons(q):
     try:
