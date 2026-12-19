@@ -7,8 +7,21 @@ UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, 
 out = Path("out/thumb"); out.mkdir(parents=True, exist_ok=True)
 g = json.loads(Path(f"tools/story/{os.environ['NAME']}.json").read_text(encoding="utf-8")).get("thumb_gen", {})
 got = []
+import time
+WUA = {"User-Agent": "TNPSCBitesThumbBot/1.0 (https://github.com/PRAVEENM8692/Tnpsc-shorts-; educational channel thumbnails) python-urllib", "Accept": "*/*"}
 def get(u, t=40):
-    return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=t).read()
+    h = WUA if "wikimedia.org" in u or "wikipedia.org" in u else UA
+    for k in range(4):
+        try:
+            return urllib.request.urlopen(urllib.request.Request(u, headers=h), timeout=t).read()
+        except urllib.error.HTTPError as e:
+            if e.code == 429 and k < 3: time.sleep(4 * (k + 1)); continue
+            raise
+STOP = {"the", "of", "in", "and", "a", "an", "india", "indian", "new", "building", "photo", "image"}
+def relevant(q, title):
+    ws = [w for w in re.findall(r"[a-z0-9]+", q.lower()) if w not in STOP and len(w) > 2]
+    t = title.lower()
+    return not ws or any(w in t for w in ws)
 def keep(raw, label):
     try:
         im = Image.open(io.BytesIO(raw)).convert("RGB")
@@ -40,7 +53,7 @@ def commons(q):
         n = 0
         for pg in pages:
             ii = (pg.get("imageinfo") or [{}])[0]
-            if n >= 2 or not ii.get("url") or not str(ii.get("mime", "")).startswith("image/") or "svg" in ii.get("mime", ""): continue
+            if n >= 2 or not relevant(q, pg.get("title", "")) or not ii.get("url") or not str(ii.get("mime", "")).startswith("image/") or "svg" in ii.get("mime", ""): continue
             try:
                 if keep(get(ii.get("thumburl") or ii["url"]), f"commons '{q}' {pg.get('title','')}"): n += 1
             except Exception: pass
@@ -56,6 +69,7 @@ for q in g.get("queries", []):
         n = 0
         for it in r.get("results", []):
             if n >= 1: break
+            if not relevant(q, it.get("title", "") + " " + " ".join(t.get("name", "") for t in it.get("tags", []) if isinstance(t, dict))): continue
             try:
                 if (it.get("thumbnail") and keep(get(it["thumbnail"]), f"openverse thumb '{q}' {it.get('title','')}")) or keep(get(it["url"]), f"openverse '{q}' {it.get('source')} {it.get('title','')}"): n += 1
             except Exception: pass
