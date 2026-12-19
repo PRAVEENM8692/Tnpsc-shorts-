@@ -6,3 +6,4 @@
 - Thumbnail STATEMENT (headline): controversial / shocking at first sight, short, Tamil, still true to the video; makes people click.
 - Video TITLE: starts with the easy-to-search keyword people actually type (SEO), then a hook, then "| TNPSC <subject>", with 1-3 colourful emojis (💸 💉 🚀 🇮🇳 📈 ❤️ etc.). The title is NOT the same text as the thumbnail statement; they complete each other.
 - Title language: Tamil, English or a Tamil+English mix, whichever searches best (his choice left to me). Prefer English search keywords where people search in English (Inflation, ISRO, Vaccine, Repo Rate).
+- Queries: use the EXACT Wikipedia article title of the real subject (e.g. 'Yojana Bhavan', 'NITI Aayog', 'Chandrayaan-3'), so its lead photo is the right one.

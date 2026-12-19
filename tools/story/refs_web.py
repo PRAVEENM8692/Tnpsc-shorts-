@@ -50,15 +50,20 @@ for page in g.get("sources", []):
 
 # Wikipedia article lead pictures: the real building / place / object the article is about (best source for relevant photos)
 def wiki(q):
+    """Exact article title first (redirects followed), else ONLY the single top search hit; lead picture of that article."""
     try:
-        r = json.loads(get("https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrsearch": q, "gsrlimit": 4, "prop": "pageimages", "piprop": "original", "pilicense": "any"})))
-        pages = sorted((r.get("query", {}).get("pages", {})).values(), key=lambda p: p.get("index", 99))
+        base = {"action": "query", "format": "json", "prop": "pageimages", "piprop": "original", "redirects": 1}
+        r = json.loads(get("https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode(dict(base, titles=q))))
+        pages = [p for p in r.get("query", {}).get("pages", {}).values() if (p.get("original") or {}).get("source")]
+        if not pages:
+            r = json.loads(get("https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode(dict(base, generator="search", gsrsearch=q, gsrlimit=1))))
+            pages = [p for p in r.get("query", {}).get("pages", {}).values() if (p.get("original") or {}).get("source")]
         n = 0
-        for pg in pages:
-            o = (pg.get("original") or {}).get("source", "")
-            if n >= 2 or not o or re.search(r"\.(svg|gif)$", o, re.I) or re.search(r"logo|emblem|flag|seal|map", o, re.I) or PERSON.search(pg.get("title", "")): continue
+        for pg in pages[:1]:
+            o = pg["original"]["source"]
+            if re.search(r"\.(svg|gif)$", o, re.I) or re.search(r"logo|emblem|flag|seal", o, re.I) or PERSON.search(pg.get("title", "")): continue
             try:
-                if keep(get(o), f"wikipedia '{q}' {pg.get('title','')}"): n += 1
+                if keep(get(o), f"wikipedia '{q}' -> article {pg.get('title','')}"): n += 1
             except Exception: pass
         print("wikipedia", q, "->", n, "pictures")
     except Exception as e:
