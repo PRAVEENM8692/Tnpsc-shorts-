@@ -52,7 +52,7 @@ for feel, shots in G:
         out.append(shot)
 META = {
  "title": "தடுப்பூசி எப்படி வேலை செய்யுது? போலியோவை இந்தியா வென்ற கதை | TNPSC Science",
- "thumb_big": "போலியோவை வென்ற இந்தியா", "thumb_sub": "தடுப்பூசியும் எதிர்ப்பாற்றலும் | TNPSC Science",
+ "thumb_big": "தடுப்பூசி: உண்மை என்ன?", "thumb_sub": "தடுப்பூசியும் எதிர்ப்பாற்றலும் | TNPSC Science",
  "playlist": "TNPSC அறிவியல் கதைகள் | Long Videos",
  "tags": ["TNPSC Science", "general science tamil tnpsc", "tnpsc group 1 science", "தடுப்பூசி", "Vaccines in Tamil", "போலியோ", "India polio free 2014", "Pulse Polio", "smallpox eradication", "பெரியம்மை", "Edward Jenner", "Immunity in Tamil", "கூட்டு எதிர்ப்பாற்றல்", "TNPSC Group 4", "TNPSC Group 2", "TNPSC Group 1", "TNPSC Bites"],
  "desc": """தடுப்பூசி எப்படி வேலை செய்கிறது? எதிர்ப்பாற்றல், ஆன்டிபாடிகள், ஜென்னர், பாஸ்டர், பெரியம்மை ஒழிப்பு, இந்தியாவின் போலியோ வெற்றி (2014). TNPSC அறிவியல் தேர்வுக்கான எளிய தமிழ் விளக்கம்.
@@ -71,7 +71,7 @@ TNPSC Group 1, 2, 4 தேர்வுக்கு பயனுள்ளது. 
 #TNPSC #TNPSCScience #Polio #Vaccine #TNPSCBites"""}
 json.dump({"title": META["title"], "meta": META, "shots": out, "scenes": scenes, "anims": {}, "thumb": [1, 7, 12], "shorts": [],
            "thumb_gen": {"titles": [], "picks": [], "sources": [], "queries": ["polio vaccination India children", "oral polio vaccine drops", "vaccine syringe"],
-                         "prompt": "Create a YouTube thumbnail, 16:9, high click-through, cinematic. A giant glowing green shield with a white drop of oral vaccine in front of a map of India, behind it a row of cheerful Indian children, a red broken chain at the bottom. Big bold outlined yellow Tamil headline exactly: போலியோவை வென்ற இந்தியா and a small red tag: TNPSC அறிவியல்"},
+                         "prompt": "Create a YouTube thumbnail, 16:9, high click-through, cinematic. A giant glowing green shield with a white drop of oral vaccine in front of a map of India, behind it a row of cheerful Indian children, a red broken chain at the bottom. Big bold outlined yellow Tamil headline exactly: தடுப்பூசி: உண்மை என்ன? and a small red tag: TNPSC அறிவியல்"},
            "exam_cards": ["முதல் தடுப்பூசி 1796: எட்வர்ட் ஜென்னர் (மாட்டம்மை → பெரியம்மை). வெறிநாய்க்கடி தடுப்பூசி 1885: லூயி பாஸ்டர்.",
                           "ஆன்டிபாடி: பி லிம்போசைட்டுகள் உருவாக்கும் புரதம். செயல்படும் எதிர்ப்பாற்றல் = தடுப்பூசி; செயல்படா = தாய்ப்பால்.",
                           "பெரியம்மை: இந்தியாவில் கடைசி பாதிப்பு 1975 (அசாம்); உலக ஒழிப்பு அறிவிப்பு 8 மே 1980.",

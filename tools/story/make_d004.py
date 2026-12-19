@@ -14,7 +14,7 @@ G = [
   ("இன்னொன்னு மொத்த விலைக் குறியீடு, சுருக்கமா டபிள்யூபிஐ. இது வியாபாரிகள் தங்களுக்குள்ள மொத்தமா வாங்கி விக்கிற விலையை அளக்கும். இதை வர்த்தக அமைச்சகத்தோட பொருளாதார ஆலோசகர் அலுவலகம் வெளியிடுது. ரிசர்வ் வங்கி பணவீக்க இலக்குக்கு சிபிஐ-யைத்தான் பயன்படுத்துது.",
    "A busy wholesale market with sacks of grain stacked in a warehouse, traders weighing goods, warm light, cinematic.", "மொத்த விலைக் குறியீடு (WPI)", "")]),
 ("calm and clear, why prices rise",
- [("விலை ஏன் ஏறுது? ரெண்டு பொதுவான காரணங்கள். ஒண்ணு தேவை இழுப்பு. மக்கள் கையில பணம் அதிகமாகி, எல்லாரும் ஒரே நேரத்துல வாங்க முயற்சி பண்ணும்போது, பொருள் குறைவா இருந்தா விலை ஏறும். இன்னொன்னு செலவு தள்ளுதல். எண்ணெய், மின்சாரம், கூலி மாதிரி உற்பத்திச் செலவு ஏறும்போது, வியாபாரிகள் அதை விலையில சேர்த்துடுவாங்க.",
+ [("உங்க பணம் காணாமல் போகுது! ரெண்டு பொதுவான காரணங்கள். ஒண்ணு தேவை இழுப்பு. மக்கள் கையில பணம் அதிகமாகி, எல்லாரும் ஒரே நேரத்துல வாங்க முயற்சி பண்ணும்போது, பொருள் குறைவா இருந்தா விலை ஏறும். இன்னொன்னு செலவு தள்ளுதல். எண்ணெய், மின்சாரம், கூலி மாதிரி உற்பத்திச் செலவு ஏறும்போது, வியாபாரிகள் அதை விலையில சேர்த்துடுவாங்க.",
    "A split illustration: on the left a crowd rushing to buy goods from a nearly empty shelf, on the right a fuel pump with rising price display and a worried factory owner, clean flat style, no readable text.", "தேவை இழுப்பு | செலவு தள்ளுதல்", ""),
   ("விலை குறைஞ்சா நல்லதா? எப்பவும் இல்ல. பொருட்களோட விலை தொடர்ந்து குறையறதுக்குப் பேர் பணவாட்டம். அப்போ வியாபாரிகளுக்கு லாபம் குறையும், வேலைகள் போகும், மக்கள் வாங்காம காத்திருப்பாங்க. 1930களோட உலகப் பெரு மந்தத்துல பல நாடுகள்ல விலைகள் இப்படித்தான் தொடர்ந்து விழுந்தன. அதனால நாட்டுக்கு மிதமான பணவீக்கம் இருக்கணும், அதிகமாவும் இருக்கக் கூடாது, குறையவும் கூடாது.",
    "A balance scale with a small rising arrow on one side and a falling arrow on the other, a calm office desk behind, soft light, cinematic, no readable text.", "பணவாட்டம் = விலை தொடர்ந்து குறைவு", "")]),
@@ -49,8 +49,8 @@ for feel, shots in G:
             shot["anim"] = anim
         out.append(shot)
 META = {
- "title": "விலை ஏன் ஏறுது? பணவீக்கமும் ரிசர்வ் வங்கியும் | Inflation & RBI Repo Rate in Tamil | TNPSC Economy",
- "thumb_big": "விலை ஏன் ஏறுது?", "thumb_sub": "பணவீக்கம் & ரிசர்வ் வங்கி | TNPSC Economy",
+ "title": "உங்க பணம் காணாமல் போகுது! பணவீக்கமும் ரிசர்வ் வங்கியும் | Inflation & RBI Repo Rate in Tamil | TNPSC Economy",
+ "thumb_big": "உங்க பணம் காணாமல் போகுது!", "thumb_sub": "பணவீக்கம் & ரிசர்வ் வங்கி | TNPSC Economy",
  "playlist": "TNPSC பொருளாதாரக் கதைகள் | Long Videos",
  "tags": ["TNPSC Economy", "indian economy tamil tnpsc", "tnpsc group 1 economy", "பணவீக்கம்", "Inflation in Tamil", "RBI Tamil", "ரிசர்வ் வங்கி", "Repo Rate in Tamil", "ரெப்போ விகிதம்", "CPI WPI Tamil", "Monetary Policy Committee", "CRR SLR Tamil", "TNPSC Group 4", "TNPSC Group 2", "TNPSC Group 1", "TNPSC Bites"],
  "desc": """விலை ஏன் ஏறுகிறது? பணவீக்கம் என்றால் என்ன, அதை எப்படி அளக்கிறார்கள், ரிசர்வ் வங்கி அதை எப்படிக் கட்டுப்படுத்துகிறது. TNPSC பொருளாதாரத் தேர்வுக்கான எளிய தமிழ் விளக்கம்.
@@ -68,7 +68,7 @@ TNPSC Group 1, 2, 4 தேர்வுக்கு பயனுள்ளது. 
 #TNPSC #TNPSCEconomy #Inflation #RBI #TNPSCBites"""}
 json.dump({"title": META["title"], "meta": META, "shots": out, "scenes": scenes, "anims": {}, "thumb": [1, 7, 12], "shorts": [],
            "thumb_gen": {"titles": [], "picks": [], "sources": [], "queries": ["Reserve Bank of India Mumbai building", "vegetable market India prices", "Indian rupee notes"],
-                         "prompt": "Create a YouTube thumbnail, 16:9, high click-through, cinematic. A shopper holding an almost empty cloth bag in front of a vegetable stall with a price board showing a huge red upward arrow, shocked expression, behind them the Reserve Bank building glowing in blue. Big bold outlined yellow Tamil headline exactly: விலை ஏன் ஏறுது? and a small red tag: TNPSC பொருளாதாரம்"},
+                         "prompt": "Create a YouTube thumbnail, 16:9, high click-through, cinematic. A shopper holding an almost empty cloth bag in front of a vegetable stall with a price board showing a huge red upward arrow, shocked expression, behind them the Reserve Bank building glowing in blue. Big bold outlined yellow Tamil headline exactly: உங்க பணம் காணாமல் போகுது! and a small red tag: TNPSC பொருளாதாரம்"},
            "exam_cards": ["பணவீக்கம்: பொதுவான விலை நிலை தொடர்ந்து உயர்வு. பணவாட்டம்: தொடர்ந்து குறைவு. தேவை இழுப்பு, செலவு தள்ளுதல்.",
                           "CPI: தேசிய புள்ளியியல் அலுவலகம் (புள்ளியியல் அமைச்சகம்). WPI: பொருளாதார ஆலோசகர் அலுவலகம் (வர்த்தக அமைச்சகம்). RBI இலக்கிற்கு CPI.",
                           "ரிசர்வ் வங்கி: 1 ஏப்ரல் 1935; தேசியமயம் 1 ஜனவரி 1949. 2016 சட்டத் திருத்தம்: பணவீக்க இலக்கு.",

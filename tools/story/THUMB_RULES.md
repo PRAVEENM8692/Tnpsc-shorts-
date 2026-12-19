@@ -3,3 +3,5 @@
 - refs_web.py fetches REAL photos (Wikimedia Commons + Openverse + chosen pages). Write SPECIFIC queries naming the real subject (building, person, place, event), 3 per episode. The photos are always the hero.
 - Headline: controversial / curiosity-provoking yet true, with words people actually search (SEO), Tamil, big and short.
 - Never repeat the left/right split with a crack. Never ask him again: this is automatic every day.
+- Thumbnail STATEMENT (headline): controversial / shocking at first sight, short, Tamil, still true to the video; makes people click.
+- Video TITLE: starts with the easy-to-search keyword people actually type (SEO), then a hook, then "| TNPSC <subject>", with 1-3 colourful emojis (💸 💉 🚀 🇮🇳 📈 ❤️ etc.). The title is NOT the same text as the thumbnail statement; they complete each other.

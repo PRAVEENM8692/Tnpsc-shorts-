@@ -55,7 +55,7 @@ for feel, shots in G:
         out.append(shot)
 META = {
  "title": "சந்திரயான் முதல் ஆதித்யா வரை: இஸ்ரோவின் கதை | TNPSC Science",
- "thumb_big": "நிலவில் இந்தியா!", "thumb_sub": "இஸ்ரோ கதை | TNPSC Science",
+ "thumb_big": "நிலவை வென்ற 3 தமிழர்கள்!", "thumb_sub": "இஸ்ரோ கதை | TNPSC Science",
  "playlist": "TNPSC அறிவியல் கதைகள் | Long Videos",
  "tags": ["TNPSC Science", "ISRO in Tamil", "இஸ்ரோ", "சந்திரயான் 3", "Chandrayaan 3 Tamil", "மங்கள்யான்", "Aditya L1", "ஆதித்யா எல்1", "Mylswamy Annadurai", "Veeramuthuvel", "Nigar Shaji", "Kulasekarapattinam", "TNPSC Group 4", "TNPSC Group 2", "TNPSC Group 1", "general science tamil tnpsc", "TNPSC Bites"],
  "desc": """சந்திரயான், மங்கள்யான், ஆதித்யா எல்1 வரை இஸ்ரோவின் முழுக் கதை. ஆர்யபட்டா, எஸ்.எல்.வி 3, 104 செயற்கைக்கோள் சாதனை, மயில்சாமி அண்ணாதுரை, வீரமுத்துவேல், நிகர் ஷாஜி என்ற மூன்று தமிழ் விஞ்ஞானிகள். TNPSC அறிவியல் தேர்வுக்கான எளிய தமிழ் விளக்கம்.
@@ -73,7 +73,7 @@ TNPSC Group 1, 2, 4 தேர்வுக்கு பயனுள்ளது. 
 #TNPSC #TNPSCScience #ISRO #Chandrayaan3 #TNPSCBites"""}
 json.dump({"title": META["title"], "meta": META, "shots": out, "scenes": scenes, "anims": {}, "thumb": [1, 7, 12], "shorts": [],
            "thumb_gen": {"titles": [], "picks": [], "sources": [], "queries": ["Chandrayaan-3 Vikram lander moon", "ISRO PSLV rocket launch Sriharikota", "Pragyan rover moon surface"],
-                         "prompt": "Create a YouTube thumbnail, 16:9, high click-through, cinematic. A glowing Indian tricolour-lit lunar lander standing on the Moon with Earth in the sky, a rocket trail behind. Big bold outlined yellow Tamil headline exactly: நிலவில் இந்தியா! and a small red tag: TNPSC அறிவியல்"},
+                         "prompt": "Create a YouTube thumbnail, 16:9, high click-through, cinematic. A glowing Indian tricolour-lit lunar lander standing on the Moon with Earth in the sky, a rocket trail behind. Big bold outlined yellow Tamil headline exactly: நிலவை வென்ற 3 தமிழர்கள்! and a small red tag: TNPSC அறிவியல்"},
            "exam_cards": ["இஸ்ரோ: 15 ஆகஸ்ட் 1969. ஆர்யபட்டா: 19 ஏப்ரல் 1975. எஸ்.எல்.வி 3 ரோகிணி: 18 ஜூலை 1980.",
                           "சந்திரயான் 1: 22 அக்டோபர் 2008 (நிலவில் நீர்), இயக்குநர் மயில்சாமி அண்ணாதுரை.",
                           "மங்கள்யான்: 5 நவம்பர் 2013; செவ்வாய் சுற்றுப்பாதை 24 செப்டம்பர் 2014 (முதல் முயற்சியிலேயே).",
