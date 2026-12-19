@@ -120,7 +120,6 @@
   "https://timesofindia.indiatimes.com/education/news/aissms-ioit-organises-international-conference-on-sdg-driven-innovation-and-excellence-awards-2026/articleshow/135454796.cms"
  ],
  "titles": [
-  "Syllabus lesson B: TNPSC: உச்ச நீதிமன்றம் மற்றும் உயர் நீதிமன்றம்",
   "Aptitude A: எண் தொடர் ஷார்ட்கட் – அடுத்தது என்ன?",
   "Aptitude C: Reasoning: Seating Arrangement – இடம் கண்டுபிடி ஷார்ட்கட்",
   "Syllabus lesson A: TNPSC: ஷா ஜஹானும் ஆரங்கஜீப் வரலாறு",
@@ -199,14 +198,10 @@
   "Aptitude C: Reasoning: Direction Sense – ஷார்ட்கட் தீர்வு",
   "India government schemes: TNPSC: மத்திய வேலை & திறன் திட்டங்கள்",
   "Aptitude A: Simple Interest ஷார்ட்கட் – 3 மடங்கு எப்போது?",
-  "Aptitude C: கோடிங்‑டிகோடிங் ஷார்ட்கட்: Coimbatore வார்த்தை"
+  "Aptitude C: கோடிங்‑டிகோடிங் ஷார்ட்கட்: Coimbatore வார்த்தை",
+  "Syllabus lesson B: TNPSC: கில்ஜி‑துங்கல் வம்சம் முக்கிய அம்சங்கள்"
  ],
  "done": {
-  "20261216": [
-   6,
-   3,
-   4
-  ],
   "20261217": [
    1,
    3,
@@ -216,6 +211,9 @@
    2,
    3,
    4
+  ],
+  "20261219": [
+   7
   ]
  },
  "tries": {
@@ -676,7 +674,12 @@
   "G20 FAIR Initiative: G20 FAIR சர்வதேச credit rating இல் தெளிவை அதிகரித்து, நிதி துறையில் புதிய வேலைகளை உருவாக்கும்.",
   "பெண்கள் ஏற்றுமதி பங்கு: பெண்கள் மட்டும் 15.8% post‑farm‑gate food enterprises வைத்திருக்கிறார்கள்.",
   "10 ஆண்டில் பணம் 2 மடங்காகிறது, 3 மடங்காக எத்தனை ஆண்டுகள்?",
-  "COIM = ? (A=1, Z=26)"
+  "COIM = ? (A=1, Z=26)",
+  "கில்ஜி வம்சத்தின் தொடக்கம்: ஜலால்‑உத்‑தின் கில்ஜி 1290‑ல் கில்ஜி வம்சத்தை நிறுவினார்.",
+  "அலாவுதின் ஆட்சியின் மையமயமாக்கல்: அலாவுதின் (1296–1316) மைய அதிகாரம், Dagh மற்றும் Chehra/Huliya மூலம் படை ஒழுங்கை பேணினார்.",
+  "மலிக் கஃபுரின் தென் படை: மலிக் கஃபுர் 1309–1311 வரை தென் பகுதிகளை கைப்பற்றி மதுரை வரை சென்றார்.",
+  "துங்கல் சீர்திருத்தங்கள்: முஹம்மது பின் துங்கல் 1327‑ல் டெல்லியிலிருந்து டெவகிரி (Daulatabad) நகருக்கு தலைநகரை மாற்றினார், பின்னர் மீண்டும் டெல்லிக்குத் திரும்பினார்.",
+  "திமூர் தாக்கம்: திமூர் 1398‑ல் டெல்லியை கைப்பற்றி துங்கல் வம்சத்திற்கு இறுதி அடியை கொடுத்தார்."
  ],
  "lessons": [
   "Harappan civilisation",
@@ -705,6 +708,7 @@
   "Tamil Nadu freedom fighters",
   "Minerals and power resources",
   "Agriculture and major crops of India",
-  "Mauryan Empire and Ashoka"
+  "Mauryan Empire and Ashoka",
+  "Khilji and Tughlaq dynasties"
  ]
 }
