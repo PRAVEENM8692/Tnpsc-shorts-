@@ -73,6 +73,7 @@ jobs:
           THUMB_ONLY_ID: ${{ inputs.thumb_only_id }}
           TITLE_TOO: ${{ inputs.title_too }}
           CAPTIONS_ONLY_ID: ${{ inputs.captions_only_id }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           SHORT_THUMB_FIX: ${{ inputs.short_thumb_fix }}
           SHORT_PREVIEW: ${{ inputs.short_preview }}
           DELETE_IDS: ${{ inputs.delete_ids }}

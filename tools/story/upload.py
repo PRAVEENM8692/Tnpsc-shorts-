@@ -57,7 +57,7 @@ def add_captions(vid):
                    client_id=P.env("YT_CLIENT_ID"), client_secret=P.env("YT_CLIENT_SECRET"), scopes=["https://www.googleapis.com/auth/youtube.force-ssl"]))
         data = json.loads(Path(f"tools/story/{NAME}.json").read_text(encoding="utf-8"))
         captions.add_tracks(yt, vid, data, TIMING_JSON, P.duration(VIDEO), OUT)
-    except Exception as e:
+    except (Exception, SystemExit) as e:   # P.env() exits on a missing secret: never let that stop the upload
         P.log(f"captions skipped: {str(e)[:300]}")
 
 
