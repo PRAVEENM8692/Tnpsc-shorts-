@@ -78,19 +78,27 @@ def srt(cs, texts=None):
 
 
 def translate(texts):
-    """Tamil cues -> English, same count, in chunks (one LLM call per 20 cues). None if it cannot be done cleanly."""
+    """Tamil cues -> English, same count, in chunks of 12 (lines are numbered so none goes missing; each chunk is tried
+    up to 3 times). None if it cannot be done cleanly."""
     out = []
-    for i in range(0, len(texts), 20):
-        chunk = texts[i:i + 20]
-        prompt = ("Translate each Tamil subtitle line below into clear, natural English for YouTube subtitles. "
-                  "Keep names, dates and numbers exact. One English line per Tamil line, same order, same count. "
-                  'Answer only JSON: {"en": ["...", ...]}\n\n' + json.dumps(chunk, ensure_ascii=False))
-        d = P.llm_json(prompt, temperature=0.2)
-        en = (d or {}).get("en") or []
-        if len(en) != len(chunk) or not all(isinstance(x, str) and x.strip() for x in en):
-            P.log(f"captions: English translation came back with {len(en)} lines for {len(chunk)}; English track skipped")
+    for i in range(0, len(texts), 12):
+        chunk = texts[i:i + 12]
+        src = {str(k): t for k, t in enumerate(chunk, 1)}
+        en = None
+        for _ in range(3):
+            prompt = ("Translate each numbered Tamil subtitle line into clear, natural English for YouTube subtitles. "
+                      "Keep names, dates and numbers exact. Translate EVERY number separately, never merge or skip lines. "
+                      'Answer only JSON with the same keys: {"1": "...", "2": "...", ...}\n\n' + json.dumps(src, ensure_ascii=False))
+            d = P.llm_json(prompt, temperature=0.2) or {}
+            d = d.get("en", d) if isinstance(d.get("en"), dict) else d
+            got = [d.get(k) for k in src]
+            if all(isinstance(x, str) and x.strip() for x in got):
+                en = [x.strip() for x in got]
+                break
+        if not en:
+            P.log(f"captions: English translation failed for lines {i + 1}-{i + len(chunk)}; English track skipped")
             return None
-        out += [x.strip() for x in en]
+        out += en
     return out
 
 
