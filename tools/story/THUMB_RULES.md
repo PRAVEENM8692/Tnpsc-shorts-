@@ -5,3 +5,4 @@
 - Never repeat the left/right split with a crack. Never ask him again: this is automatic every day.
 - Thumbnail STATEMENT (headline): controversial / shocking at first sight, short, Tamil, still true to the video; makes people click.
 - Video TITLE: starts with the easy-to-search keyword people actually type (SEO), then a hook, then "| TNPSC <subject>", with 1-3 colourful emojis (💸 💉 🚀 🇮🇳 📈 ❤️ etc.). The title is NOT the same text as the thumbnail statement; they complete each other.
+- Title language: Tamil, English or a Tamil+English mix, whichever searches best (his choice left to me). Prefer English search keywords where people search in English (Inflation, ISRO, Vaccine, Repo Rate).
