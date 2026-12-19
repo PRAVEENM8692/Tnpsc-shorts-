@@ -401,6 +401,9 @@ def main():
             clips.append(make_clip(s, dur))
             timed.append((s, total, dur))
             total += dur
+    # exact caption timing for the upload step (tools/story/captions.py): [narration, start, seconds] per spoken shot
+    (OUT / f"{NAME}_timing.json").write_text(json.dumps([[s["nar"], round(t0, 3), round(d, 3)] for s, t0, d in timed if s.get("nar")],
+                                                        ensure_ascii=False), encoding="utf-8")
     lst = WORK / "clips.txt"
     lst.write_text("".join(f"file '{c.resolve()}'\n" for c in clips))
     silent = WORK / "silent.mp4"

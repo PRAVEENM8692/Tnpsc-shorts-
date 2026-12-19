@@ -72,6 +72,7 @@ jobs:
           cp out/story/sq/*.jpg keep/sq/ 2>/dev/null || true
           cp out/story/old/*.jpg keep/old/ 2>/dev/null || true
           cp out/story/*.mp4 out/story/report.json out/story/bgm_safe.mp3 keep/ 2>/dev/null || true
+          cp out/story/*_timing.json keep/ 2>/dev/null || true
           for t in 5 40 120 200 300; do ffmpeg -loglevel error -y -ss $t -i out/story/${{ inputs.name }}.mp4 -frames:v 1 keep/frames/f_$t.jpg 2>/dev/null || true; done
           for t in 5 8.4 15 24.4 31 36.9 44 52.9 58 61.9; do ffmpeg -loglevel error -y -ss $t -i out/story/${{ inputs.name }}_sample.mp4 -frames:v 1 keep/frames/s_$t.jpg 2>/dev/null || true; done
           cd keep

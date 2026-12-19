@@ -42,6 +42,28 @@ VIDEO = OUT / f"{NAME}.mp4"
 BRANCH = "story-out" if NAME == "delhi1" else f"story-{NAME}"
 subprocess.run(["git", "fetch", "-q", "origin", BRANCH], check=True)
 VIDEO.write_bytes(subprocess.run(["git", "show", f"FETCH_HEAD:{NAME}.mp4"], check=True, capture_output=True).stdout)
+_tj = subprocess.run(["git", "show", f"FETCH_HEAD:{NAME}_timing.json"], capture_output=True)
+TIMING_JSON = _tj.stdout.decode("utf-8") if _tj.returncode == 0 else ""
+
+
+def add_captions(vid):
+    """Tamil + English caption tracks (owner 2026-12-19). Never fails the upload."""
+    try:
+        from google.oauth2.credentials import Credentials
+        from googleapiclient.discovery import build
+        sys.path.insert(0, "tools/story")
+        import captions
+        yt = build("youtube", "v3", credentials=Credentials(None, refresh_token=P.env("YT_REFRESH_TOKEN"), token_uri="https://oauth2.googleapis.com/token",
+                   client_id=P.env("YT_CLIENT_ID"), client_secret=P.env("YT_CLIENT_SECRET"), scopes=["https://www.googleapis.com/auth/youtube.force-ssl"]))
+        data = json.loads(Path(f"tools/story/{NAME}.json").read_text(encoding="utf-8"))
+        captions.add_tracks(yt, vid, data, TIMING_JSON, P.duration(VIDEO), OUT)
+    except Exception as e:
+        P.log(f"captions skipped: {str(e)[:300]}")
+
+
+if os.environ.get("CAPTIONS_ONLY_ID"):   # a video already on YouTube: only add its Tamil + English caption tracks
+    add_captions(os.environ["CAPTIONS_ONLY_ID"].strip())
+    sys.exit(0)
 
 
 def upload_shorts(vid):
@@ -811,6 +833,7 @@ elif os.environ.get("UPLOAD") == "1":
     (OUT / "uploaded.txt").write_text(f"https://youtube.com/watch?v={vid}")
     if vid:
         P.add_to_playlists(vid, [PLAYLIST])
+        add_captions(vid)
         upload_shorts(vid)
     P.log(f"DONE https://youtube.com/watch?v={vid}")
 else:

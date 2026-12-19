@@ -38,6 +38,9 @@ on:
       title_too:
         description: "1 = with thumb_only_id, also update the title and tags from the episode json"
         default: ""
+      captions_only_id:
+        description: "YouTube id of a Long video already uploaded: only add its Tamil + English caption tracks"
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -54,6 +57,7 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - name: Gemini 3 Pro thumbnail (daily videos; never fails the upload)
         continue-on-error: true
+        if: inputs.captions_only_id == ''
         run: python tools/story/gemthumb.py
         env:
           NAME: ${{ inputs.name }}
@@ -68,6 +72,7 @@ jobs:
           PUBLISH_AT: ${{ inputs.publish_at }}
           THUMB_ONLY_ID: ${{ inputs.thumb_only_id }}
           TITLE_TOO: ${{ inputs.title_too }}
+          CAPTIONS_ONLY_ID: ${{ inputs.captions_only_id }}
           SHORT_THUMB_FIX: ${{ inputs.short_thumb_fix }}
           SHORT_PREVIEW: ${{ inputs.short_preview }}
           DELETE_IDS: ${{ inputs.delete_ids }}
