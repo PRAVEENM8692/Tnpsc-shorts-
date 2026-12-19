@@ -1,0 +1,31 @@
+name: community-post
+# YouTube community posts for TNPSC Bites from tools/community/queue.json (written by Claude ahead of time).
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = only test API access; post = publish today's queued posts"
+        default: "post"
+permissions:
+  contents: write
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests google-api-python-client google-auth
+      - run: python tools/community/post.py
+        env:
+          MODE: ${{ inputs.mode }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      - name: Remember what was posted
+        if: inputs.mode == 'post'
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add tools/community/posted.json && git commit -qm "community: posted" && git push -q || true
