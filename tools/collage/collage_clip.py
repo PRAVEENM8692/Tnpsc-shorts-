@@ -42,7 +42,7 @@ def scene_js(i, at, d, f):
     if not big: a = a.replace("b:{text:\"\"", "b:{text:\" \"")
     return "S.stage(" + a + ")"
 def render(facts, workdir):
-    d = Path(workdir) / "collage"; shutil.rmtree(d, ignore_errors=True); d.mkdir(parents=True)
+    d = Path(workdir).resolve() / "collage"; shutil.rmtree(d, ignore_errors=True); d.mkdir(parents=True)
     for f in ("film.html", "engine.js", "assets.html", "assets_lib.js", "map_land.js", "templates.js", "motion.js"): shutil.copy(HERE / "engine" / f, d / f)
     shutil.copytree(HERE / "engine" / "fonts", d / "fonts"); (d / "assets").mkdir(); (d / "out").mkdir()
     (d / "my_assets.js").write_text("", encoding="utf-8"); json.dump({"name": "clips"}, open(d / "project.json", "w"))
