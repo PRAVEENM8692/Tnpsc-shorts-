@@ -120,7 +120,6 @@
   "https://timesofindia.indiatimes.com/education/news/aissms-ioit-organises-international-conference-on-sdg-driven-innovation-and-excellence-awards-2026/articleshow/135454796.cms"
  ],
  "titles": [
-  "Aptitude A: மிக்சர் அலிகுலேஷன் ஷார்ட்கட் – 45 விநாடி",
   "Aptitude C: Reasoning: எண் ஜோடிகளில் Odd One Out ஷார்ட்கட்",
   "Tamil Nadu: TNPSC: தமிழ்நாடு அரசு சமூக பாதுகாப்பு & திட்டங்கள்",
   "Aptitude A: ரயில் கடக்க நேரம் ஷார்ட்கட் – 45 செகண்ட்",
@@ -199,7 +198,8 @@
   "Syllabus lesson B: TNPSC: கில்ஜி‑துங்கல் வம்சம் முக்கிய அம்சங்கள்",
   "Aptitude A: சராசரி ஷார்ட்கட் – ஆசிரியரின் வயதை கண்டறி",
   "Aptitude C: Reasoning: Number Analogy ஷார்ட்கட் – 4:20 :: 9:?",
-  "Syllabus lesson A: TNPSC: ராஜராஜா I மற்றும் ராஜேந்திர I முக்கிய அம்சங்கள்"
+  "Syllabus lesson A: TNPSC: ராஜராஜா I மற்றும் ராஜேந்திர I முக்கிய அம்சங்கள்",
+  "Aptitude A: HCF & LCM ஷார்ட்கட் – 5:6 விகிதம், HCF 7"
  ],
  "done": {
   "20261218": [
@@ -213,7 +213,8 @@
    4
   ],
   "20261220": [
-   6
+   6,
+   3
   ]
  },
  "tries": {
@@ -686,7 +687,8 @@
   "Meikeerthi அறிமுகம்: ராஜராஜா I மீக்கீர்த்தி என்ற கவிதை முன்னுரையை கல் இலக்கியங்களில் பயன்படுத்தினார்.",
   "பிரம்மீசுவரர் கோவில்: தஞ்சாவூர் பிரம்மீசுவரர் கோவில் 1010 இல் முடிந்தது, 216 அடி உயரம் Vimana உடன்.",
   "கடல் வெற்றி 1025: 1025 இல் ராஜேந்திர I நவீன கடல் படை Srivijaya‑ஐ தோற்கடித்து Kadaramkondan பட்டம் பெற்றார்.",
-  "எந்நாயிரம் வேதக் கல்லூரி: ராஜேந்திர I வில்லுப்புரம் மாவட்டத்தில் 340 மாணவர்களுக்கு Ennayiram Vedic College தொடங்கினார்."
+  "எந்நாயிரம் வேதக் கல்லூரி: ராஜேந்திர I வில்லுப்புரம் மாவட்டத்தில் 340 மாணவர்களுக்கு Ennayiram Vedic College தொடங்கினார்.",
+  "விகிதம் 5:6, HCF=7, LCM?"
  ],
  "lessons": [
   "Harappan civilisation",
