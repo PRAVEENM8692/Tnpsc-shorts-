@@ -92,7 +92,7 @@ async def open_page(pw, d, html="film.html", scale=1, vw=1920, vh=1080):
     pg = await br.new_page(viewport={"width": vw, "height": vh}, device_scale_factor=scale)
     errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)))
-    await pg.goto("file://" + os.path.join(d, html))
+    await pg.goto("file://" + os.path.abspath(os.path.join(d, html)))   # absolute: a relative work dir gave ERR_INVALID_URL (20 Dec)
     return br, pg, errs
 async def open_film(pw, d, scale=1):
     br, pg, errs = await open_page(pw, d, scale=scale)
