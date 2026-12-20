@@ -120,7 +120,6 @@
   "https://timesofindia.indiatimes.com/education/news/aissms-ioit-organises-international-conference-on-sdg-driven-innovation-and-excellence-awards-2026/articleshow/135454796.cms"
  ],
  "titles": [
-  "Syllabus lesson A: TNPSC: ஷா ஜஹானும் ஆரங்கஜீப் வரலாறு",
   "Aptitude A: மிக்சர் அலிகுலேஷன் ஷார்ட்கட் – 45 விநாடி",
   "Aptitude C: Reasoning: எண் ஜோடிகளில் Odd One Out ஷார்ட்கட்",
   "Tamil Nadu: TNPSC: தமிழ்நாடு அரசு சமூக பாதுகாப்பு & திட்டங்கள்",
@@ -199,14 +198,10 @@
   "Aptitude C: கோடிங்‑டிகோடிங் ஷார்ட்கட்: Coimbatore வார்த்தை",
   "Syllabus lesson B: TNPSC: கில்ஜி‑துங்கல் வம்சம் முக்கிய அம்சங்கள்",
   "Aptitude A: சராசரி ஷார்ட்கட் – ஆசிரியரின் வயதை கண்டறி",
-  "Aptitude C: Reasoning: Number Analogy ஷார்ட்கட் – 4:20 :: 9:?"
+  "Aptitude C: Reasoning: Number Analogy ஷார்ட்கட் – 4:20 :: 9:?",
+  "Syllabus lesson A: TNPSC: ராஜராஜா I மற்றும் ராஜேந்திர I முக்கிய அம்சங்கள்"
  ],
  "done": {
-  "20261217": [
-   1,
-   3,
-   4
-  ],
   "20261218": [
    2,
    3,
@@ -216,6 +211,9 @@
    7,
    3,
    4
+  ],
+  "20261220": [
+   6
   ]
  },
  "tries": {
@@ -683,7 +681,12 @@
   "துங்கல் சீர்திருத்தங்கள்: முஹம்மது பின் துங்கல் 1327‑ல் டெல்லியிலிருந்து டெவகிரி (Daulatabad) நகருக்கு தலைநகரை மாற்றினார், பின்னர் மீண்டும் டெல்லிக்குத் திரும்பினார்.",
   "திமூர் தாக்கம்: திமூர் 1398‑ல் டெல்லியை கைப்பற்றி துங்கல் வம்சத்திற்கு இறுதி அடியை கொடுத்தார்.",
   "30 மாணவர்களின் சராசரி 12, ஆசிரியர் சேர்க்கும் போது சராசரி 2 அதிகரிக்கிறது. ஆசிரியரின் வயது?",
-  "4 : 20 :: 9 : ?"
+  "4 : 20 :: 9 : ?",
+  "நிலவரி ஆய்வு 1001: 1001 இல் ராஜராஜா I நிலவரி ஆய்வு செய்து “Ulagalandha Perumal” பட்டம் பெற்றார்.",
+  "Meikeerthi அறிமுகம்: ராஜராஜா I மீக்கீர்த்தி என்ற கவிதை முன்னுரையை கல் இலக்கியங்களில் பயன்படுத்தினார்.",
+  "பிரம்மீசுவரர் கோவில்: தஞ்சாவூர் பிரம்மீசுவரர் கோவில் 1010 இல் முடிந்தது, 216 அடி உயரம் Vimana உடன்.",
+  "கடல் வெற்றி 1025: 1025 இல் ராஜேந்திர I நவீன கடல் படை Srivijaya‑ஐ தோற்கடித்து Kadaramkondan பட்டம் பெற்றார்.",
+  "எந்நாயிரம் வேதக் கல்லூரி: ராஜேந்திர I வில்லுப்புரம் மாவட்டத்தில் 340 மாணவர்களுக்கு Ennayiram Vedic College தொடங்கினார்."
  ],
  "lessons": [
   "Harappan civilisation",
@@ -713,6 +716,7 @@
   "Minerals and power resources",
   "Agriculture and major crops of India",
   "Mauryan Empire and Ashoka",
-  "Khilji and Tughlaq dynasties"
+  "Khilji and Tughlaq dynasties",
+  "Chola kings: Rajaraja I and Rajendra I"
  ]
 }
