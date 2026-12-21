@@ -120,7 +120,6 @@
   "https://timesofindia.indiatimes.com/education/news/aissms-ioit-organises-international-conference-on-sdg-driven-innovation-and-excellence-awards-2026/articleshow/135454796.cms"
  ],
  "titles": [
-  "Aptitude C: Reasoning: கடிகாரம் கோணம் ஷார்ட்கட் – 5:20",
   "India government schemes: TNPSC: மத்திய அரசு கல்வி & மாணவர் கொள்கைகள்",
   "Aptitude A: மென்சுரேஷன் ஷார்ட்கட் – பாதை பகுதி",
   "Aptitude C: Reasoning: குடும்பம் எத்தனை பேர்? ஷார்ட்கட்",
@@ -199,7 +198,8 @@
   "Aptitude A: HCF & LCM ஷார்ட்கட் – 5:6 விகிதம், HCF 7",
   "Aptitude C: Reasoning: Alphabet series ஷார்ட்கட் டிரிக்",
   "Tamil Nadu: TNPSC: தமிழ்நாடு அரசு திட்டங்கள்",
-  "Aptitude A: எண் சீரிஸ் ஷார்ட்கட் – 6வது எண்?"
+  "Aptitude A: எண் சீரிஸ் ஷார்ட்கட் – 6வது எண்?",
+  "Aptitude C: Reasoning: Seating Arrangement – இடம் கண்டறிதல் ஷார்ட்கட்"
  ],
  "done": {
   "20261219": [
@@ -214,7 +214,8 @@
   ],
   "20261221": [
    1,
-   3
+   3,
+   4
   ]
  },
  "tries": {
@@ -695,7 +696,8 @@
   "புதுப்பிக்கத்தக்க ஆற்றல் அனுமதி எளிதாக்கம்: தமிழ்நாடு 5 மெகாவாட் வரை சுலபமான அனுமதிகளைப் பரிசீலிக்கிறது.",
   "மின் அதிகப்படியான மாநில இலக்கு: தமிழ்நாடு 2029 வரை மின் அதிகப்படியான மாநிலமாக மாறும் நோக்கத்தை வைத்துள்ளது.",
   "மின் பயன்பாடு வளர்ச்சி: செப்டம்பர் 2026‑ல் மின் பயன்பாடு கடந்த ஆண்டு விட 30% அதிகம்.",
-  "3, 8, 15, 24, 35, ?"
+  "3, 8, 15, 24, 35, ?",
+  "28 மாணவர்கள், அண்ணா 9‑ம் இடம் இடமிருந்து, வலது பக்கம் எது?"
  ],
  "lessons": [
   "Harappan civilisation",
