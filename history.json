@@ -120,7 +120,6 @@
   "https://timesofindia.indiatimes.com/education/news/aissms-ioit-organises-international-conference-on-sdg-driven-innovation-and-excellence-awards-2026/articleshow/135454796.cms"
  ],
  "titles": [
-  "Aptitude A: மென்சுரேஷன் ஷார்ட்கட் – பாதை பகுதி",
   "Aptitude C: Reasoning: குடும்பம் எத்தனை பேர்? ஷார்ட்கட்",
   "Syllabus lesson A: TNPSC: அடிப்படை உரிமைகள்",
   "Aptitude A: BODMAS ஷார்ட்கட்: 12 + 30 ÷ 5 of 4 × 2 - 3",
@@ -199,7 +198,8 @@
   "Tamil Nadu: TNPSC: தமிழ்நாடு அரசு திட்டங்கள்",
   "Aptitude A: எண் சீரிஸ் ஷார்ட்கட் – 6வது எண்?",
   "Aptitude C: Reasoning: Seating Arrangement – இடம் கண்டறிதல் ஷார்ட்கட்",
-  "India government schemes: TNPSC: இந்தியா EU ஆராய்ச்சி & ACITI கூட்டணி"
+  "India government schemes: TNPSC: இந்தியா EU ஆராய்ச்சி & ACITI கூட்டணி",
+  "Aptitude A: Alligation ஷார்ட்கட் – 15 & 45 ரூப்/கிலோ, இலக்கு 30"
  ],
  "done": {
   "20261220": [
@@ -213,7 +213,8 @@
    4
   ],
   "20261222": [
-   2
+   2,
+   3
   ]
  },
  "tries": {
@@ -700,7 +701,8 @@
   "EU ஆராய்ச்சி திட்டங்கள்: 2015‑2026 வரை இந்தியா 142 EU திட்டங்களில் €756 மில்லியன் மொத்த மதிப்பு கொண்டது.",
   "மேரி க்யூரி ஸ்காலர்ஷிப்: 3,000 க்கும் மேல் இந்திய ஆராய்ச்சியாளர்கள் €200 மில்லியன் மேல் பெற்றார்கள்.",
   "ACITI கூட்டணி: AI, செமிகண்டக்டர், புதுமை மற்றும் திறன் வளர்ச்சியில் கவனம்.",
-  "Leaders’ Summit: ACITI முதல் Leaders’ Summit மியாமியில் G20 பக்கத்தில் நடந்தது."
+  "Leaders’ Summit: ACITI முதல் Leaders’ Summit மியாமியில் G20 பக்கத்தில் நடந்தது.",
+  "₹15/kg மற்றும் ₹45/kg அரிசி கலந்து ₹30/kg பெற எத்தனை விகிதம்?"
  ],
  "lessons": [
   "Harappan civilisation",
