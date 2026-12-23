@@ -120,7 +120,6 @@
   "https://timesofindia.indiatimes.com/education/news/aissms-ioit-organises-international-conference-on-sdg-driven-innovation-and-excellence-awards-2026/articleshow/135454796.cms"
  ],
  "titles": [
-  "Syllabus lesson A: TNPSC: அடிப்படை உரிமைகள்",
   "Aptitude A: BODMAS ஷார்ட்கட்: 12 + 30 ÷ 5 of 4 × 2 - 3",
   "Aptitude C: Reasoning: கைதட்டல் எண்ணிக்கை ஷார்ட்கட்",
   "Tamil Nadu: TNPSC: தமிழ்நாடு அரசு சோலார் திட்டங்கள்",
@@ -199,14 +198,10 @@
   "Aptitude C: Reasoning: Seating Arrangement – இடம் கண்டறிதல் ஷார்ட்கட்",
   "India government schemes: TNPSC: இந்தியா EU ஆராய்ச்சி & ACITI கூட்டணி",
   "Aptitude A: Alligation ஷார்ட்கட் – 15 & 45 ரூப்/கிலோ, இலக்கு 30",
-  "Aptitude C: Reasoning: ஒற்றை ஜோடி கண்டறிதல் ஷார்ட்கட்"
+  "Aptitude C: Reasoning: ஒற்றை ஜோடி கண்டறிதல் ஷார்ட்கட்",
+  "Syllabus lesson A: TNPSC: பெனின்சுலார் நதிகள் முக்கிய அம்சங்கள்"
  ],
  "done": {
-  "20261220": [
-   6,
-   3,
-   4
-  ],
   "20261221": [
    1,
    3,
@@ -216,6 +211,9 @@
    2,
    3,
    4
+  ],
+  "20261223": [
+   6
   ]
  },
  "tries": {
@@ -704,7 +702,12 @@
   "ACITI கூட்டணி: AI, செமிகண்டக்டர், புதுமை மற்றும் திறன் வளர்ச்சியில் கவனம்.",
   "Leaders’ Summit: ACITI முதல் Leaders’ Summit மியாமியில் G20 பக்கத்தில் நடந்தது.",
   "₹15/kg மற்றும் ₹45/kg அரிசி கலந்து ₹30/kg பெற எத்தனை விகிதம்?",
-  "19 : 25, 3 : 5, 13 : 17, 23 : 29 இல் ஒற்றை எது?"
+  "19 : 25, 3 : 5, 13 : 17, 23 : 29 இல் ஒற்றை எது?",
+  "பெனின்சுலார் நதிகள் பண்பு: இந்த நதிகள் முதிர்ந்த, மழை சார்ந்த, வருடம் முழுவதும் ஓடாத, சாய்ந்த பள்ளத்தாக்குகளில் பாய்கின்றன.",
+  "கோவிந்தி நீளம்: கோவிந்தி 1,465 km நீளம், த்ரிம்பகேஸ்வர் (நாஷிக்), மகாராஷ்டிரா",
+  "கிருஷ்ணா கிளைகள்: கிருஷ்ணா 1,400 km, மஹாபாலேஷ்வர் அருகில் தொடங்கும், முக்கிய கிளைகள் பீமா, துங்காப்‌தரா, கோய்னா, கதாப்ரபா, மலாப்ரபா, முஸி",
+  "காவேரி மூலமும் பிரிவும்: காவேரி 800 km, தலாகாவேரி, கர்நாடகா, பிலிகுண்டுள் நுழைவு, மேல்அனிகுட்டில் கொல்லிடம்/காவேரி பிரிவு",
+  "ஆர்டிக்கிள் 262: ஆர்ட்டிகிள் 262 நாடாளுமன்றம் இடையிலான நீர் மோதல் தீர்க்கும், 1956 சட்டம்"
  ],
  "lessons": [
   "Harappan civilisation",
@@ -735,6 +738,7 @@
   "Agriculture and major crops of India",
   "Mauryan Empire and Ashoka",
   "Khilji and Tughlaq dynasties",
-  "Chola kings: Rajaraja I and Rajendra I"
+  "Chola kings: Rajaraja I and Rajendra I",
+  "Peninsular rivers of India"
  ]
 }
