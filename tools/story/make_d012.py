@@ -55,5 +55,5 @@ json.dump({"title": META["title"], "meta": META, "shots": out, "scenes": scenes,
            "thumb_gen": {"titles": [], "picks": [], "sources": [], "queries": ["Chandrayaan-3", "Vikram (lander)", "ISRO"],
                          "prompt": "Create a YouTube thumbnail, 16:9, high click-through, cinematic. Real photo of the Chandrayaan-3 lander on the Moon as hero, Earth glowing behind, bold outlined yellow Tamil headline exactly: நிலவில் தோற்ற இந்தியா எப்படி ஜெயிச்சது? Modern bold Tamil font, thick dark outline."},
            "exam_cards": ["சந்திரயான்-1: 22 அக்டோபர் 2008, PSLV; திட்ட இயக்குநர் மயில்சாமி அண்ணாதுரை.", "சந்திரயான்-2: 22 ஜூலை 2019; லேண்டர் விழுந்தது 7 செப்டம்பர் 2019.", "சந்திரயான்-3: ஏவல் 14 ஜூலை 2023; தரையிறக்கம் 23 ஆகஸ்ட் 2023.", "லேண்டர் விக்ரம், ரோவர் பிரக்யான்; சிவசக்தி புள்ளி.", "நிலவில் இறங்கிய 4வது நாடு; தென் துருவத்தில் முதல் நாடு."]},
-          open("tools/story/d011.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          open("tools/story/d012.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(S), "shots", tot, "chars")
