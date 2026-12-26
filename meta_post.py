@@ -7,6 +7,7 @@ Use:  python meta_post.py check
       python meta_post.py post VIDEO.mp4 "caption" [--kind short|long] [--no-ig] [--no-fb]
 """
 import os
+import re
 import sys
 import time
 import json
@@ -53,7 +54,7 @@ def fb_reel(path, caption):
     vid = r.json()["video_id"]
     size = os.path.getsize(path)
     with open(path, "rb") as f:
-        u = requests.post(f"{RUPLOAD}/{vid}", headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(size)},
+        u = requests.post("https://rupload.facebook.com/video-upload/v21.0/" + str(vid), headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(size)},
                           data=f, timeout=600)
     u.raise_for_status()
     fin = requests.post(f"{GRAPH}/{page}/video_reels", data={
@@ -118,8 +119,21 @@ def ig_reel(path, caption, url=None):
     return p.json().get("id")
 
 
+def clean_caption(c, limit=400):
+    """Facebook's quality check wants 10-400 characters and no links (links count as engagement bait): drop URLs, cut at a line / sentence end."""
+    c = re.sub(r"https?://\S+", "", c)
+    c = re.sub(r"[ \t]+\n", "\n", c)
+    c = re.sub(r"\n{3,}", "\n\n", c).strip()
+    if len(c) > limit:
+        cut = c[:limit]
+        k = max(cut.rfind("\n"), cut.rfind("."), cut.rfind("!"), cut.rfind("?"))
+        c = (cut[:k + 1] if k > limit * 0.5 else cut).strip()
+    return c
+
+
 def post(path, caption, kind="short", title=None, fb=True, ig=True, ig_url=None):
     """Post one finished video. kind 'short' -> FB Reel + IG Reel; 'long' -> FB video + IG Reel. Never raises."""
+    caption = clean_caption(caption)
     out = {}
     if not enabled():
         _log("not set up (META_PAGE_TOKEN / FB_PAGE_ID missing): skipped")
