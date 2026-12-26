@@ -104,7 +104,7 @@ def ig_reel(path, caption):
 
 
 def post(path, caption, kind="short", title=None, fb=True, ig=True):
-    """Post one finished video. kind 'short' -> FB Reel + IG Reel; 'long' -> FB video only. Never raises."""
+    """Post one finished video. kind 'short' -> FB Reel + IG Reel; 'long' -> FB video + IG Reel. Never raises."""
     out = {}
     if not enabled():
         _log("not set up (META_PAGE_TOKEN / FB_PAGE_ID missing): skipped")
@@ -115,7 +115,7 @@ def post(path, caption, kind="short", title=None, fb=True, ig=True):
             out["fb"] = fb_reel(path, caption) if kind == "short" else fb_video(path, title or caption.split("\n")[0], caption)
         except Exception as e:
             _log(f"facebook failed: {str(e)[:300]} {getattr(getattr(e, 'response', None), 'text', '')[:300]}")
-    if ig and kind == "short" and _env("IG_USER_ID"):
+    if ig and _env("IG_USER_ID"):   # Instagram takes Reels up to 15 minutes through the API, so Long videos go too
         try:
             out["ig"] = ig_reel(path, caption)
         except Exception as e:
