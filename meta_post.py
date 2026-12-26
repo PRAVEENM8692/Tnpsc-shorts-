@@ -77,20 +77,34 @@ def fb_video(path, title, description):
     return vid
 
 
-def ig_reel(path, caption):
-    """Instagram Reel through the resumable upload (no public URL needed)."""
+def _host_public(path):
+    """Instagram needs a public https link to the video: push it to the throw-away side branch meta-media of this public repo and use the raw link."""
+    import shutil, subprocess, tempfile, hashlib
+    repo, gtok = _env("GITHUB_REPOSITORY"), _env("GITHUB_TOKEN")
+    if not (repo and gtok):
+        raise RuntimeError("GITHUB_REPOSITORY / GITHUB_TOKEN missing: cannot host the video for Instagram")
+    name = hashlib.md5(str(path).encode()).hexdigest()[:10] + ".mp4"
+    d = tempfile.mkdtemp()
+    shutil.copy(path, os.path.join(d, name))
+    run = lambda *c: subprocess.run(c, cwd=d, check=True, capture_output=True, text=True)
+    run("git", "init", "-q", "-b", "meta-media")
+    run("git", "config", "user.name", "shorts-bot")
+    run("git", "config", "user.email", "shorts-bot@users.noreply.github.com")
+    run("git", "add", name)
+    run("git", "commit", "-q", "-m", "media for Instagram")
+    run("git", "push", "-q", "-f", f"https://x-access-token:{gtok}@github.com/{repo}.git", "meta-media")
+    return f"https://raw.githubusercontent.com/{repo}/meta-media/{name}"
+
+
+def ig_reel(path, caption, url=None):
+    """Instagram Reel from a public video link (url, or the file hosted on the meta-media branch)."""
     tok, ig = _env("META_PAGE_TOKEN"), _env("IG_USER_ID")
-    r = requests.post(f"{GRAPH}/{ig}/media", data={"media_type": "REELS", "upload_type": "resumable",
-                                                    "caption": caption[:2200], "share_to_feed": "true", "access_token": tok}, timeout=60)
+    url = url or _host_public(path)
+    r = requests.post(f"{GRAPH}/{ig}/media", data={"media_type": "REELS", "video_url": url, "caption": caption[:2200],
+                                                    "share_to_feed": "true", "access_token": tok}, timeout=60)
     r.raise_for_status()
     cid = r.json()["id"]
-    size = os.path.getsize(path)
-    data = open(path, "rb").read()
-    u = requests.post(f"https://rupload.facebook.com/ig-api-upload/v21.0/{cid}", headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(size)},
-                      data=data, timeout=900)
-    _log(f"instagram upload answer: {u.status_code} {u.text[:200]}")
-    u.raise_for_status()
-    for _ in range(60):   # wait until Instagram has processed the video
+    for _ in range(90):   # wait until Instagram has fetched and processed the video
         s = requests.get(f"{GRAPH}/{cid}", params={"fields": "status_code,status", "access_token": tok}, timeout=30).json()
         code = s.get("status_code")
         if code == "FINISHED":
@@ -104,7 +118,7 @@ def ig_reel(path, caption):
     return p.json().get("id")
 
 
-def post(path, caption, kind="short", title=None, fb=True, ig=True):
+def post(path, caption, kind="short", title=None, fb=True, ig=True, ig_url=None):
     """Post one finished video. kind 'short' -> FB Reel + IG Reel; 'long' -> FB video + IG Reel. Never raises."""
     out = {}
     if not enabled():
@@ -118,7 +132,7 @@ def post(path, caption, kind="short", title=None, fb=True, ig=True):
             _log(f"facebook failed: {str(e)[:300]} {getattr(getattr(e, 'response', None), 'text', '')[:300]}")
     if ig and _env("IG_USER_ID"):   # Instagram takes Reels up to 15 minutes through the API, so Long videos go too
         try:
-            out["ig"] = ig_reel(path, caption)
+            out["ig"] = ig_reel(path, caption, ig_url)
         except Exception as e:
             _log(f"instagram failed: {str(e)[:300]} {getattr(getattr(e, 'response', None), 'text', '')[:300]}")
     return out

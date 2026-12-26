@@ -28,6 +28,7 @@ jobs:
           COUNT: ${{ github.event.inputs.count || '2' }}
           ONLY_IG: ${{ github.event.inputs.only_ig }}
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
       - name: Remember what was posted

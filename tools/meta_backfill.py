@@ -24,7 +24,8 @@ for name in todo:
     f.write_bytes(show.stdout)
     title = json.loads(Path(f"tools/story/{name}.json").read_text(encoding="utf-8")).get("title", name)
     cap = f"{title}\n\nTNPSC Group 1, 2, 4 தேர்வுக்கு பயனுள்ளது.\n\n▶ தினமும் புதிய வீடியோக்கள் YouTube-ல: @tnpsc_bites\nhttps://www.youtube.com/@tnpsc_bites\n\n#TNPSC #TNPSCBites #TamilNadu"
-    res = meta_post.post(f, cap, "long", title=title, fb=not ONLY_IG)
+    res = meta_post.post(f, cap, "long", title=title, fb=not ONLY_IG,
+                        ig_url=f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/story-{name}/{name}.mp4")
     print(name, res)
     if res.get("fb") or res.get("ig"):
         done.add(name)
