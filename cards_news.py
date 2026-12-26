@@ -290,13 +290,25 @@ def render_cards_video(s, starts, total, workdir, today, bg_images):
     # the 8 cards are independent: build them three at a time (the runner has 4 CPU cores)
     with ThreadPoolExecutor(max_workers=3) as pool:
         clips = list(pool.map(make_clip_i, [(i, p, b, e) for i, (p, b, e) in enumerate(zip(pngs, begin, ends))]))
-    # paper-collage clips replace two of the five fact cards (facts 2 and 4); any failure keeps the plain cards
+    # paper-collage clips replace the cards (all of them by default); any failure keeps the plain cards
     if os.environ.get("COLLAGE_MODE", "1") != "0":
         try:
             sys.path.insert(0, str(Path(__file__).resolve().parent / "tools" / "collage"))
             import collage_clip
-            pick = [i for i, (n, k, _) in enumerate(segs) if n in ("f2", "f4")]
-            facts = [dict(segs[i][2], dur=max(ends[i] - begin[i], 0.8)) for i in pick]
+            # current-affairs Shorts are made fully in the paper-collage style (hook, all 5 facts, quiz outro);
+            # COLLAGE_MODE=2 gives the old mix (facts 2 and 4 only)
+            if os.environ.get("COLLAGE_MODE", "1") == "2":
+                pick = [i for i, (n, k, _) in enumerate(segs) if n in ("f2", "f4")]
+            else:
+                pick = list(range(len(segs)))
+            def _as_fact(seg):
+                n, k, dd = seg
+                if k == "hook":
+                    return {"title": dd.get("headline", ""), "big": dd.get("chip", ""), "detail": ""}
+                if k == "outro":
+                    return {"title": "இன்றைய கேள்வி: " + dd.get("question", ""), "big": "?", "detail": ""}
+                return dd
+            facts = [dict(_as_fact(segs[i]), dur=max(ends[i] - begin[i], 0.8)) for i in pick]
             outs = collage_clip.render(facts, workdir)
             for i, o in zip(pick, outs): clips[i] = o
             print(f"collage clips used for cards {pick}", flush=True)
