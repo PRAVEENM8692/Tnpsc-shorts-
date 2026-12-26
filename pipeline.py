@@ -1349,7 +1349,7 @@ def timeline(weights, spans, start=0.1):
 
 def write_ass(text, speech_seconds, path, start=0.15, date_text="", head2="CURRENT AFFAIRS",
               head3="நடப்பு நிகழ்வுகள்", spans=None, total_seconds=None, cta_y=1000, cta_tamil=True, cap_margin=430,
-              captions=True):
+              captions=True, cta=True):
     """Header (TNPSC + title + date), running Tamil captions that follow the real speech, and a
     LIKE / SUBSCRIBE call-to-action that pops up near the end."""
     font = os.environ.get("SUB_FONT") or "Noto Sans Tamil"
@@ -1394,6 +1394,9 @@ def write_ass(text, speech_seconds, path, start=0.15, date_text="", head2="CURRE
 
     # LIKE / SUBSCRIBE call-to-action for the last 6.5 seconds
     c0, c1 = max(total - 6.5, 1.0), total
+    if not cta:   # Facebook / Instagram copy: no YouTube-only LIKE / SUBSCRIBE buttons
+        Path(path).write_text(header + "\n".join(lines) + "\n", encoding="utf-8")
+        return
     pop = r"\fscx55\fscy55\t(0,350,\fscx100\fscy100)"
     pulse = r"\t(2200,2600,\fscx108\fscy108)\t(2600,3000,\fscx100\fscy100)\t(3600,4000,\fscx108\fscy108)\t(4000,4400,\fscx100\fscy100)"
     y = cta_y
@@ -1422,6 +1425,7 @@ def make_logo(src, dst, size=170):
 
 
 LOGO = Path("assets/logo.png")
+META_COPY = {}   # YouTube video file -> its clean copy (no YouTube-only buttons) for Facebook / Instagram
 
 
 MANIM_THEMES = [   # dark colour sets for the animated aptitude video; one is picked at random per video
@@ -1702,8 +1706,10 @@ def upload(video, title, description, tags, thumb=None, when=None):
             secs = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)],
                                         capture_output=True, text=True).stdout.strip() or 0)
             kind = "short" if secs <= 90 else "long"
-            cap = f"{title}\n\n{description[:1500]}\n\n▶ YouTube: https://youtube.com/@tnpsc_bites"
-            meta_post.post(video, cap, kind, title=title)
+            keep = [l for l in description[:1800].splitlines()
+                    if not any(w in l.lower() for w in ("subscribe", "சப்ஸ்கிரைப்", "சப்ஸ்க்ரைப்", "bell", "பெல்"))]
+            cap = f"{title.replace('#Shorts', '').strip()}\n\n" + "\n".join(keep).strip()[:1500] + "\n\n▶ முழு வீடியோக்கள் YouTube-ல: @tnpsc_bites"
+            meta_post.post(META_COPY.get(str(video), video), cap, kind, title=title)
     except Exception as e:
         log(f"facebook/instagram step skipped: {str(e)[:200]}")
     if thumb:
@@ -2013,6 +2019,20 @@ def make_one(slot, today, stamp, upload_it, hist):
         log(f"[slot {slot}] sound effects skipped: {e}")
     secs = build_video(imgs, voice, final, work, subs=subs, base_video=base, sfx=sfx)
     log(f"[slot {slot}] video ready ({secs:.0f}s): {final}")
+    try:   # a second copy without the YouTube-only LIKE / SUBSCRIBE buttons for the Facebook Page and Instagram
+        import meta_post
+        if meta_post.enabled():
+            subs2 = work / "captions_meta.ass"
+            write_ass(s["voiceover"], vdur, subs2, date_text="", head2=head2, head3=head3,
+                      spans=speech_spans(voice), total_seconds=vdur + 1.0,
+                      cta_y=1570 if base else 1000, cta_tamil=base is None, cap_margin=390 if base else 430,
+                      captions=base is None, cta=False)
+            mv = OUT / f"tnpsc-{tag}-meta.mp4"
+            build_video(imgs, voice, mv, work, subs=subs2, base_video=base, sfx=sfx)
+            META_COPY[str(final)] = mv
+            log(f"[slot {slot}] Facebook/Instagram copy ready: {mv}")
+    except Exception as e:
+        log(f"[slot {slot}] Facebook/Instagram copy skipped: {str(e)[:200]}")
 
     if upload_it:
         try:   # title, description (hook + key points + comment / subscribe call), tags: see seo_meta.py
