@@ -120,7 +120,6 @@
   "https://timesofindia.indiatimes.com/education/news/aissms-ioit-organises-international-conference-on-sdg-driven-innovation-and-excellence-awards-2026/articleshow/135454796.cms"
  ],
  "titles": [
-  "Aptitude C: Reasoning: Coding‑Decoding ஷார்ட்கட் – MYSORE",
   "Syllabus lesson A: TNPSC: விஜயநகரப் பேரரசின் முக்கிய அம்சங்கள்",
   "Aptitude A: சராசரி ஷார்ட்கட்: ஆசிரியர் வயது கண்டுபிடி",
   "Aptitude C: Reasoning: Number Analogy Shortcut (a:b::c:?)",
@@ -199,7 +198,8 @@
   "Aptitude A: BODMAS ஷார்ட்கட்: 30+18÷3 of 2×6-9",
   "Aptitude C: Reasoning: Handshake Count Shortcut",
   "Syllabus lesson B: TNPSC: ஒளி பிரதிபலிப்பு & விலக்கம்",
-  "Aptitude A: பால் விலை 40% உயர்வு – ஷார்ட்கட்"
+  "Aptitude A: பால் விலை 40% உயர்வு – ஷார்ட்கட்",
+  "Aptitude C: Reasoning: Ranking & Order – மொத்த மாணவர்கள் எத்தனை?"
  ],
  "done": {
   "20261224": [
@@ -214,7 +214,8 @@
   ],
   "20261226": [
    7,
-   3
+   3,
+   4
   ]
  },
  "tries": {
@@ -730,7 +731,8 @@
   "வளைவு ஆரம்‑கவனம் தொடர்பு: வளைவு ஆரம் R = 2f ஆகும், அதாவது வளைவு ஆரம் கவனத்தின் இரட்டிப்பு.",
   "கண்ணாடி சமன்பாடு: 1/f = 1/v + 1/u, மாக்னிபிகேஷன் m = ‑v/u (உல்டு படங்களுக்கு).",
   "லென்ஸ் சமன்பாடு: 1/f = 1/v ‑ 1/u, மாக்னிபிகேஷன் m = v/u (நிலையான படங்களுக்கு).",
-  "கோயம்புத்தூரில் பால் விலை 40% உயர்ந்தால், எத்தனை % வாங்கை குறைக்க வேண்டும்?"
+  "கோயம்புத்தூரில் பால் விலை 40% உயர்ந்தால், எத்தனை % வாங்கை குறைக்க வேண்டும்?",
+  "அருண் 5‑ம் இடம் மேல், 31‑ம் இடம் கீழ். மொத்த மாணவர்கள்?"
  ],
  "lessons": [
   "Harappan civilisation",
