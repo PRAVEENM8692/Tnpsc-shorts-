@@ -1,0 +1,35 @@
+name: meta-backfill
+# Posts a few of the OLD story Long videos per day to the Facebook Page and Instagram (queue in tools/meta_backfill.py).
+on:
+  schedule:
+    - cron: "30 14 * * *"     # 20:00 IST, after the day's 18:00 upload
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "how many to post in this run"
+        default: "2"
+permissions:
+  contents: write
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python tools/meta_backfill.py
+        env:
+          COUNT: ${{ github.event.inputs.count || '2' }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      - name: Remember what was posted
+        if: always()
+        run: |
+          git config user.name "shorts-bot"
+          git config user.email "shorts-bot@users.noreply.github.com"
+          git add meta_backfill_done.txt || true
+          git diff --cached --quiet || (git commit -m "Update meta backfill" && git pull --rebase -q && git push)
