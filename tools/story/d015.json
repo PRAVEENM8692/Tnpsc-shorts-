@@ -95,12 +95,6 @@
    "nar": "இந்தத் தகவல் ஏன் முக்கியம்? எந்தப் பகுதில யாருக்கு உதவி வேணும்னு திட்டம் போட இது உதவுது. நிலையான வளர்ச்சி இலக்கு ஒண்ணு, அனைத்து வடிவ வறுமையையும் ஒழிக்கிறது. அதுக்கு இந்த எம்.பி.ஐ ஒரு கருவி.",
    "scene": "A district-level map with highlighted areas and a team planning welfare schemes around a table, realistic, faces soft, no readable text.",
    "text": "ஏன் முக்கியம்"
-  },
-  {
-   "n": 13,
-   "nar": "தேர்வுக்கு நினைவுல வச்சுக்கோங்க. தேசிய எம்.பி.ஐ, நிதி ஆயோக். 3 பரிமாணம், 12 குறிகாட்டி. 2015-16ல 24.85 சதவீதம், 2019-21ல 14.96 சதவீதம், 13.5 கோடி பேர் வெளியே. கேரளா 0.55 குறைவு, பீகார் 33.76 அதிகம். தமிழ்நாடு 4.76ல இருந்து 2.20. வீடியோ பிடிச்சிருந்தா லைக் பண்ணுங்க, சேனலை சப்ஸ்கிரைப் பண்ணுங்க.",
-   "scene": "A chalkboard with a small bar chart and the number of crore people, soft warm light, calm, no readable text.",
-   "text": "தேர்வுக்கு நினைவில்"
   }
  ],
  "scenes": [
@@ -151,10 +145,6 @@
   [
    12,
    "warm, for ordinary people"
-  ],
-  [
-   13,
-   "calm, exam points"
   ]
  ],
  "anims": {},
