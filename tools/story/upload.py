@@ -75,6 +75,9 @@ def upload_shorts(vid):
             out = OUT / f"{NAME}_short{k}.mp4"
             subprocess.run([sys.executable, "tools/story/shorts_cut.py", str(VIDEO), NAME, str(a), str(b), hook, str(out)], check=True)
             sdesc = f"{topic} - {hook}\n\nமுழு வீடியோ: https://youtube.com/watch?v={vid}\n\nTNPSC Bites சேனலை SUBSCRIBE செய்யுங்கள்.\n\n#Shorts #TNPSC #தமிழ்நாட்டுவரலாறு #TNPSCBites"
+            m = out.with_name(out.stem + "_meta.mp4")
+            if m.exists():
+                P.META_COPY[str(out)] = m   # the Facebook / Instagram copy without the YouTube buttons
             sid = P.upload(out, f"{hook} | {topic} #Shorts", sdesc, ["TNPSC", "TNPSC Bites", "Tamil Nadu history", topic, "Shorts"], when=os.environ.get("PUBLISH_AT") or None)
             (OUT / "uploaded.txt").write_text(((OUT / "uploaded.txt").read_text() if (OUT / "uploaded.txt").exists() else "") + f"\nshort{k}: https://youtube.com/shorts/{sid}")
         except Exception as e:   # a failed Short never undoes the Long video

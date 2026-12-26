@@ -92,6 +92,7 @@ add(1, f"between(t,0,{length:.3f})", n); n += 1                                 
 for k in range(a, b + 1):
     s0, s1 = starts[k - 1] - t0, ends[k - 1] - t0
     add(1 + (k - a) + 1, f"between(t,{s0:.3f},{s1:.3f})", n); n += 1
+fc_clean, last_clean = fc, last   # the picture so far, without the closing card and the YouTube buttons (for Facebook / Instagram)
 add(len(names), f"gte(t,{OUTRO_AT - 0.1:.3f})", n)                              # the closing card while the last line is spoken
 # owner 2026-11-23: animated LIKE / SUBSCRIBE at the bottom - one by one in the middle, together again at the end (above the footer strip)
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -111,4 +112,13 @@ fc += (f";[0:a]apad=whole_dur={length:.3f}[a0];[{AUDIO_IDX}:a]adelay={int(OUTRO_
 subprocess.run(["ffmpeg", "-y", *inputs, "-filter_complex", fc, "-map", f"[{last}]", "-map", "[aout]",
                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
                 "-t", f"{length:.3f}", "-movflags", "+faststart", str(out)], check=True, capture_output=True)
+if os.environ.get("META_PAGE_TOKEN"):   # a copy for the Facebook Page / Instagram: no LIKE / SUBSCRIBE buttons, no "see the related link" closing card
+    try:
+        out_meta = Path(str(out)).with_name(Path(str(out)).stem + "_meta.mp4")
+        subprocess.run(["ffmpeg", "-y", *inputs, "-filter_complex", fc_clean, "-map", f"[{last_clean}]", "-map", "0:a",
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
+                        "-t", f"{OUTRO_AT:.3f}", "-movflags", "+faststart", str(out_meta)], check=True, capture_output=True)
+        print("facebook/instagram copy ready:", out_meta)
+    except Exception as e:
+        print("facebook/instagram copy skipped:", str(e)[:200])
 print("short ready:", out, f"{out.stat().st_size // 1024} KB")
