@@ -10,7 +10,8 @@ ORDER = ["con1", "con2", "con3", "con4", "con5", "nm1", "nm2", "nm3", "delhi2", 
 N = int(os.environ.get("COUNT") or 2)
 done_f = Path("meta_backfill_done.txt")
 done = set(done_f.read_text().split()) if done_f.exists() else set()
-todo = [n for n in ORDER if n not in done][:N]
+ONLY_IG = os.environ.get("ONLY_IG", "").strip()   # repost one name to Instagram only (after a failed Instagram step)
+todo = [ONLY_IG] if ONLY_IG else [n for n in ORDER if n not in done][:N]
 print("to post:", todo)
 for name in todo:
     r = subprocess.run(["git", "fetch", "--depth", "1", "origin", f"story-{name}"], capture_output=True, text=True)
@@ -23,7 +24,7 @@ for name in todo:
     f.write_bytes(show.stdout)
     title = json.loads(Path(f"tools/story/{name}.json").read_text(encoding="utf-8")).get("title", name)
     cap = f"{title}\n\nTNPSC Group 1, 2, 4 தேர்வுக்கு பயனுள்ளது.\n\n▶ தினமும் புதிய வீடியோக்கள் YouTube-ல: @tnpsc_bites\nhttps://www.youtube.com/@tnpsc_bites\n\n#TNPSC #TNPSCBites #TamilNadu"
-    res = meta_post.post(f, cap, "long", title=title)
+    res = meta_post.post(f, cap, "long", title=title, fb=not ONLY_IG)
     print(name, res)
     if res.get("fb") or res.get("ig"):
         done.add(name)

@@ -86,7 +86,7 @@ def ig_reel(path, caption):
     cid = r.json()["id"]
     size = os.path.getsize(path)
     with open(path, "rb") as f:
-        u = requests.post(f"{RUPLOAD}/{cid}", headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(size)},
+        u = requests.post(f"https://rupload.facebook.com/ig-api-upload/v21.0/{cid}", headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(size)},
                           data=f, timeout=600)
     u.raise_for_status()
     for _ in range(60):   # wait until Instagram has processed the video

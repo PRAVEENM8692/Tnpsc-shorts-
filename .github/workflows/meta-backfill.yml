@@ -8,6 +8,9 @@ on:
       count:
         description: "how many to post in this run"
         default: "2"
+      only_ig:
+        description: "name to post to Instagram only (empty = normal queue)"
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -23,6 +26,7 @@ jobs:
       - run: python tools/meta_backfill.py
         env:
           COUNT: ${{ github.event.inputs.count || '2' }}
+          ONLY_IG: ${{ github.event.inputs.only_ig }}
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
