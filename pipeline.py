@@ -1696,6 +1696,16 @@ def upload(video, title, description, tags, thumb=None, when=None):
         raise
     log(f"uploaded: https://youtube.com/watch?v={resp['id']} (privacy: {body['status']['privacyStatus']}"
         + (f", goes public at {when}" if when else "") + ")")
+    try:   # also post on the TNPSC BITES Facebook Page / Instagram; never affects the YouTube upload
+        import meta_post
+        if meta_post.enabled():
+            secs = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)],
+                                        capture_output=True, text=True).stdout.strip() or 0)
+            kind = "short" if secs <= 90 else "long"
+            cap = f"{title}\n\n{description[:1500]}\n\n▶ YouTube: https://youtube.com/@tnpsc_bites"
+            meta_post.post(video, cap, kind, title=title)
+    except Exception as e:
+        log(f"facebook/instagram step skipped: {str(e)[:200]}")
     if thumb:
         try:
             import seo_meta

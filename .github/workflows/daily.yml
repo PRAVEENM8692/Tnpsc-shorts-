@@ -86,6 +86,9 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
           SLOT: ${{ steps.plan.outputs.slot }}
           YT_PRIVACY: ${{ vars.YT_PRIVACY }}
           MANIM_SLOTS: ${{ vars.MANIM_SLOTS }}
