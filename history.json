@@ -120,7 +120,6 @@
   "https://timesofindia.indiatimes.com/education/news/aissms-ioit-organises-international-conference-on-sdg-driven-innovation-and-excellence-awards-2026/articleshow/135454796.cms"
  ],
  "titles": [
-  "Aptitude A: சராசரி ஷார்ட்கட்: ஆசிரியர் வயது கண்டுபிடி",
   "Aptitude C: Reasoning: Number Analogy Shortcut (a:b::c:?)",
   "Tamil Nadu: TNPSC: தமிழ்நாடு அரசு வீட்டு-சமூக நல திட்டங்கள்",
   "Aptitude A: HCF & LCM ஷார்ட்கட் – 2:5 ரேஷியோ",
@@ -199,7 +198,8 @@
   "Syllabus lesson B: TNPSC: ஒளி பிரதிபலிப்பு & விலக்கம்",
   "Aptitude A: பால் விலை 40% உயர்வு – ஷார்ட்கட்",
   "Aptitude C: Reasoning: Ranking & Order – மொத்த மாணவர்கள் எத்தனை?",
-  "Syllabus lesson A: TNPSC: பணவீக்கம் வகைகள்"
+  "Syllabus lesson A: TNPSC: பணவீக்கம் வகைகள்",
+  "Aptitude A: நேரம் & வேலை ஷார்ட்கட் – திருவண்ணாமலை & மதுரை"
  ],
  "done": {
   "20261225": [
@@ -213,7 +213,8 @@
    4
   ],
   "20261227": [
-   6
+   6,
+   3
   ]
  },
  "tries": {
@@ -735,7 +736,8 @@
   "Creeping inflation: Creeping inflation வருடம் 3% க்கும் குறைவாக மெதுவாக உயரும், பொருளாதார வளர்ச்சிக்கு பாதுகாப்பானதும் அவசியமானதும்; இது கேள்வியாக வரலாம்",
   "Walking inflation: Walking inflation 3% முதல் 9% வரை இருக்கும்; இது மிதமான விலை உயர்வு; எளிதாக நினைவில் கொள்ளலாம்",
   "Running inflation: Running inflation 10%‑20% வரையில் வேகமான விலை உயர்வு; உடனடி நடவடிக்கை தேவை, அதிக கவனம்",
-  "Galloping inflation: Galloping அல்லது hyperinflation 20%‑க்கு மேல், கட்டுப்படுத்த முடியாத விலை உயர்வு, அதிக எச்சரிக்கை"
+  "Galloping inflation: Galloping அல்லது hyperinflation 20%‑க்கு மேல், கட்டுப்படுத்த முடியாத விலை உயர்வு, அதிக எச்சரிக்கை",
+  "திருவண்ணாமலை 6 நாட்களில், மதுரை 9 நாட்களில் வேலை முடிக்கலாம். ஒருங்கிணைந்த நாட்கள்?"
  ],
  "lessons": [
   "Harappan civilisation",
