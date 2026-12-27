@@ -120,7 +120,6 @@
   "https://timesofindia.indiatimes.com/education/news/aissms-ioit-organises-international-conference-on-sdg-driven-innovation-and-excellence-awards-2026/articleshow/135454796.cms"
  ],
  "titles": [
-  "Syllabus lesson A: TNPSC: விஜயநகரப் பேரரசின் முக்கிய அம்சங்கள்",
   "Aptitude A: சராசரி ஷார்ட்கட்: ஆசிரியர் வயது கண்டுபிடி",
   "Aptitude C: Reasoning: Number Analogy Shortcut (a:b::c:?)",
   "Tamil Nadu: TNPSC: தமிழ்நாடு அரசு வீட்டு-சமூக நல திட்டங்கள்",
@@ -199,14 +198,10 @@
   "Aptitude C: Reasoning: Handshake Count Shortcut",
   "Syllabus lesson B: TNPSC: ஒளி பிரதிபலிப்பு & விலக்கம்",
   "Aptitude A: பால் விலை 40% உயர்வு – ஷார்ட்கட்",
-  "Aptitude C: Reasoning: Ranking & Order – மொத்த மாணவர்கள் எத்தனை?"
+  "Aptitude C: Reasoning: Ranking & Order – மொத்த மாணவர்கள் எத்தனை?",
+  "Syllabus lesson A: TNPSC: பணவீக்கம் வகைகள்"
  ],
  "done": {
-  "20261224": [
-   1,
-   3,
-   4
-  ],
   "20261225": [
    2,
    3,
@@ -216,6 +211,9 @@
    7,
    3,
    4
+  ],
+  "20261227": [
+   6
   ]
  },
  "tries": {
@@ -732,7 +730,12 @@
   "கண்ணாடி சமன்பாடு: 1/f = 1/v + 1/u, மாக்னிபிகேஷன் m = ‑v/u (உல்டு படங்களுக்கு).",
   "லென்ஸ் சமன்பாடு: 1/f = 1/v ‑ 1/u, மாக்னிபிகேஷன் m = v/u (நிலையான படங்களுக்கு).",
   "கோயம்புத்தூரில் பால் விலை 40% உயர்ந்தால், எத்தனை % வாங்கை குறைக்க வேண்டும்?",
-  "அருண் 5‑ம் இடம் மேல், 31‑ம் இடம் கீழ். மொத்த மாணவர்கள்?"
+  "அருண் 5‑ம் இடம் மேல், 31‑ம் இடம் கீழ். மொத்த மாணவர்கள்?",
+  "பணவீக்கம் வரையறை: பணவீக்கம் என்பது அதிக பணம் குறைந்த பொருட்களைத் தேடும் நிலை, வாங்கும் சக்தி குறையும், தேர்வில் இது முக்கியம்",
+  "Creeping inflation: Creeping inflation வருடம் 3% க்கும் குறைவாக மெதுவாக உயரும், பொருளாதார வளர்ச்சிக்கு பாதுகாப்பானதும் அவசியமானதும்; இது கேள்வியாக வரலாம்",
+  "Walking inflation: Walking inflation 3% முதல் 9% வரை இருக்கும்; இது மிதமான விலை உயர்வு; எளிதாக நினைவில் கொள்ளலாம்",
+  "Running inflation: Running inflation 10%‑20% வரையில் வேகமான விலை உயர்வு; உடனடி நடவடிக்கை தேவை, அதிக கவனம்",
+  "Galloping inflation: Galloping அல்லது hyperinflation 20%‑க்கு மேல், கட்டுப்படுத்த முடியாத விலை உயர்வு, அதிக எச்சரிக்கை"
  ],
  "lessons": [
   "Harappan civilisation",
@@ -765,6 +768,7 @@
   "Khilji and Tughlaq dynasties",
   "Chola kings: Rajaraja I and Rajendra I",
   "Peninsular rivers of India",
-  "Light: reflection and refraction"
+  "Light: reflection and refraction",
+  "Inflation and its types"
  ]
 }
