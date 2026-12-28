@@ -120,7 +120,6 @@
   "https://timesofindia.indiatimes.com/education/news/aissms-ioit-organises-international-conference-on-sdg-driven-innovation-and-excellence-awards-2026/articleshow/135454796.cms"
  ],
  "titles": [
-  "Aptitude C: Reasoning: Alphabet Series – 5th left of 12th from right",
   "India government schemes: TNPSC: மத்திய அரசு திட்டங்கள் – மாணவர்களுக்கு முக்கியம்",
   "Aptitude A: எண் தொடரில் ஷார்ட்கட் – n×(n+4) முறையுடன்",
   "Aptitude C: Reasoning: Seating Arrangement – இடது/வலது நிலை ஷார்ட்கட்",
@@ -199,7 +198,8 @@
   "Aptitude A: நேரம் & வேலை ஷார்ட்கட் – திருவண்ணாமலை & மதுரை",
   "Aptitude C: Reasoning: திசை உணர்வு – தூரம் ஷார்ட்கட்",
   "Tamil Nadu: TNPSC: தமிழ்நாடு அரசு வீட்டு & நலத் திட்டங்கள்",
-  "Aptitude A: Simple Interest ஷார்ட்கட் – 4 மடங்கு எப்போது?"
+  "Aptitude A: Simple Interest ஷார்ட்கட் – 4 மடங்கு எப்போது?",
+  "Aptitude C: Reasoning: Coding‑Decoding Shortcut – CHENNAI"
  ],
  "done": {
   "20261226": [
@@ -214,7 +214,8 @@
   ],
   "20261228": [
    1,
-   3
+   3,
+   4
   ]
  },
  "tries": {
@@ -744,7 +745,8 @@
   "சலுகை பெறும் குடும்பங்கள்: மொத்தம் 1.52 லட்சம் குடும்பங்கள் இந்த திட்டத்தின் பயனில் உள்ளனர்.",
   "PNG வலையமைப்பு: குஜராத்தின் காந்தினகர் தெஹ்சில் 58 கிராமங்கள் PNG (பைப்ட் நெச்சுரல் கேஸ்) நெட்வொர்க்குடன் இணைக்கப்பட்டன.",
   "கிருஷ்ணா நீர் கோரிக்கை: தமிழ்நாடு 12 TMC ft முழு ஒதுக்கீடு கோரியது, 2026‑27ல் 2.25 TMC ft மட்டுமே பெற்றது.",
-  "₹1000 5 ஆண்டில் இரட்டிப்பு, 4 மடங்கு எப்போது?"
+  "₹1000 5 ஆண்டில் இரட்டிப்பு, 4 மடங்கு எப்போது?",
+  "CHENNAI என்ற சொல்லின் குறியீடு என்ன?"
  ],
  "lessons": [
   "Harappan civilisation",
