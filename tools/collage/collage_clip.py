@@ -61,7 +61,24 @@ def scene_js(i, at, d, f, lay="classic", board="yel", enter="left", prim="scroll
     bsz = 1.0 if len(big) <= 5 else .78 if len(big) <= 8 else .62 if len(big) <= 12 else .5   # long words must stay on one line
     bigtxt = lambda y, size=120, **kw: dict({"text": big or " ", "pos": [X, y], "size": int(size * bsz), "fit": 540, "style": "red"}, **kw)
     n = _num(big)
-    if lay == "numfirst":
+    if lay.startswith("mix"):
+        import random
+        R_ = random.Random(lay)   # lay = "mix<seed>": every card gets its own recipe
+        order = ["t", "h", "b", "d"]; R_.shuffle(order)
+        hw = R_.choice([240, 270, 300, 330, 360]); heights = {"t": 150, "h": hw * .95, "b": 150 if len(big) <= 8 else 120, "d": 110}
+        if not det: order.remove("d")
+        gap = max(30, (960 - sum(heights[k] for k in order)) / max(1, len(order) - 1)); y = 70; ys = {}
+        for k in order: ys[k] = int(y + heights[k] / 2); y += heights[k] + gap
+        A["t"] = T(ys["t"], R_.choice([52, 56, 60, 64]), at=q(R_.choice([.1, .15, .3])))
+        A["h"] = {"spr": R_.choice([prim, prim, person]) if i % 3 == 0 else prim, "pos": [X + R_.choice([-60, -30, 0, 0, 30, 60]), ys["h"]], "w": hw, "r": R_.choice([-6, -3, 0, 3, 6]), "at": q(R_.choice([.1, .2, .35]))}
+        if "d" in ys: A["d"] = Dt(ys["d"])
+        if n and R_.random() < .6:
+            A["b"] = {"num": {"from": 0, "prefix": n[0], "suffix": (" " + n[2]) if n[2] else ""}, "pos": [X, ys["b"]], "size": int(120 * bsz), "fw": 540, "at": q(.3)}; B.append({"at": q(.35), "count": {"who": "b", "to": n[1], "dur": min(1.4, d * .35)}})
+        else: A["b"] = bigtxt(ys["b"], 115, at=q(R_.choice([.3, .45, .6])))
+        fx = [{"burst": {"from": "h", "spr": sec, "n": R_.choice([6, 8, 10]), "r": 240, "w": 90}}, {"rain": {"spr": sec, "n": 9, "dur": max(1.6, d * .7), "w": 85}}, {"stamp": {"who": "h", "kind": R_.choice(["ok", "ok", "no"])}},
+              {"mark": {"who": "h", "kind": R_.choice(["circle", "tick"])}}, {"grow": {"who": "h", "to": 1.15}}, {"mark": {"who": "t", "kind": "underline"}}, {"shake": "b"}, {"bounce": "h"}]
+        for e in R_.sample(fx, 3): B.append(dict(e, at=q(R_.choice([.3, .45, .6, .75]))))
+    elif lay == "numfirst":
         if n: A["b"] = {"num": {"from": 0, "prefix": n[0], "suffix": (" " + n[2]) if n[2] else ""}, "pos": [X, 270], "size": int(130 * (1 if len(big) <= 7 else .75)), "fw": 560, "at": round(at + .15, 2)}; B.append({"at": q(.15), "count": {"who": "b", "to": n[1], "dur": min(1.4, d * .35)}})
         else: A["b"] = bigtxt(270, 130, at=round(at + .15, 2))
         A["h"] = {"spr": prim, "pos": [X, 600], "w": 310, "at": q(.2)}; A["t"] = T(800, 50, at=q(.35)); A["d"] = Dt(990)
@@ -101,6 +118,9 @@ def render(facts, workdir):
     seed = os.environ.get("COLLAGE_SEED") or "".join((f.get("title") or "") for f in facts)
     rng = random.Random(seed + str(__import__("time").time() // 86400))
     lays = []
+    if os.environ.get("COLLAGE_HAND", "0") != "1":   # unlimited: each card is composed from random parts; a few are the hand-made layouts
+        hand = LAYOUTS[:]; rng.shuffle(hand)
+        lays = [("mix%d" % rng.randrange(10**9)) if rng.random() < .75 else hand.pop() for _ in facts]
     while len(lays) < len(facts):   # every layout once before any repeats, never the same twice in a row
         perm = LAYOUTS[:]; rng.shuffle(perm)
         if lays and perm[0] == lays[-1]: perm.append(perm.pop(0))
