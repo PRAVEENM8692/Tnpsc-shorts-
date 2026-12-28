@@ -38,7 +38,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 os.environ.setdefault("GEMINI_VOICE", "Charon")
 import pipeline as P
 outro_wav = tmp / "outro.wav"
-P.make_voice(OUTRO_TEXT, str(outro_wav))
+if os.environ.get("META_ONLY"):   # only the clean Facebook / Instagram copy is wanted: no closing voice line needed (silent stand-in)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", "0.2", str(outro_wav)], check=True)
+else:
+    P.make_voice(OUTRO_TEXT, str(outro_wav))
 odur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(outro_wav)],
                             capture_output=True, text=True).stdout)
 OUTRO_AT = length + 0.25           # the line starts right after the cut ends; the last picture is held while it is spoken
