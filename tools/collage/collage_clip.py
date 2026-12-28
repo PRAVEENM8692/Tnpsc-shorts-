@@ -20,35 +20,100 @@ SPR = [  # keyword -> library sprite (Tamil / English), first match wins
     (r"election|vote|தேர்தல்|வாக்கு", "stamp_ok"), (r"computer|digital|டிஜிட்டல்|ai|tech", "chip"), (r"map|border|எல்லை|state|மாநில|district|மாவட்ட", "oldmap"),
 ]
 BOARDS = ["yel", "mint", "cream", "blue", "kraft"]
-def sprite_for(text):
-    t = text.lower()
-    for pat, spr in SPR:
-        if re.search(pat, t): return spr
-    return "bulb"
+ENTERS = ["left", "up", "right", "down", "zoom"]
+# when no keyword matches, pick from a neutral pool (never one fixed picture); the light bulb only for real "idea" topics
+POOL = ["scroll", "book", "oldmap", "magnifier", "calendar", "trophy", "pillar", "globe", "flag", "gear", "target", "shield", "clock",
+        "books", "hourglass", "key", "cart", "camera", "mic", "tower", "house", "factory", "school", "bus"]
+PEOPLE = ["man_point", "woman_think", "man_teacher", "man_student", "man_reporter", "woman_happy", "man_think", "man_scientist", "woman_teacher"]
+SPR2 = SPR + [(r"idea|யோசனை|innovation|புதுமை|invent|கண்டுபிடிப்பு", "bulb"), (r"police|காவல்|crime|குற்ற", "stamp_no"), (r"phone|mobile|app|செயலி|upi|யுபிஐ", "phone"),
+              (r"sport|cricket|கிரிக்கெட்|olympic|ஒலிம்பிக்|football|போட்டி|match|game", "trophy"), (r"nobel|science|அறிவியல்|research|ஆய்வு", "atom"),
+              (r"president|prime minister|பிரதமர்|ஜனாதிபதி|minister|அமைச்சர்|governor|ஆளுநர்", "crown"), (r"summit|conference|மாநாடு|meeting|கூட்டம்", "mic"),
+              (r"book|நூல்|author|எழுத்தாளர்", "books"), (r"day|நாள்|anniversary|ஆண்டு|year", "calendar"), (r"scheme|திட்டம்|yojana|policy|கொள்கை", "scroll"),
+              (r"road|சாலை|highway|bridge|பாலம்", "bus"), (r"fire|தீ|accident|விபத்து|disaster|பேரிடர்|cyclone|புயல்|flood|வெள்ளம்", "warning")]
+def sprites_for(text, key=0, avoid=()):
+    """(hero, second): keyword matches first, then a neutral pool picked by the text so cards differ; avoids the last pictures."""
+    t = text.lower(); hit = []
+    for pat, spr in SPR2:
+        if re.search(pat, t) and spr not in hit: hit.append(spr)
+    pool = [x for x in POOL if x not in avoid and x not in hit]
+    h = sum(ord(c) for c in text) + key * 7
+    while len(hit) < 2: hit.append(pool[(h + len(hit) * 5) % len(pool)])
+    hero = hit[0] if hit[0] not in avoid else next((x for x in hit if x not in avoid), hit[0])
+    second = next(x for x in hit if x != hero)
+    return hero, second
+def sprite_for(text): return sprites_for(text)[0]
 def js(x): return json.dumps(x, ensure_ascii=False)
-def scene_js(i, at, d, f):
+def _num(big):
+    """('₹', 120, ' கோடி') when the big text starts with a plain integer worth rolling up, else None."""
+    m = re.match(r"^\s*([^\d\s]{0,2})\s*(\d{1,7})\s*(\D{0,12})$", big or "")
+    if not m or (not m.group(1) and not m.group(3) and 1900 <= int(m.group(2)) <= 2100): return None
+    return m.group(1), int(m.group(2)), m.group(3).strip()
+LAYOUTS = ["classic", "numfirst", "burst", "arrow", "rain", "say", "stack", "mark"]
+def scene_js(i, at, d, f, lay="classic", board="yel", enter="left", prim="scroll", sec="book", person="man_point"):
     title = (f.get("title") or "").strip()[:60]; big = (f.get("big") or "").strip()[:22]; det = (f.get("detail") or "").strip()[:90]
-    spr = sprite_for(" ".join([title, big, det])); board = BOARDS[i % len(BOARDS)]; X = 960
-    fill = ["scroll", "book", "shield", "pillar", "bulb", "trophy", "calendar", "magnifier"]
-    fl = {f"x{k}": f"{{spr:'{fill[(k + i * 2) % len(fill)]}',pos:[{px},{py}],w:100,at:{at + .1 * k + .05:.2f},float:[0,8,2.5]}}" for k, (px, py) in enumerate([(745, 140), (1175, 140), (735, 880), (1185, 880)])}
-    actors = ",\n    ".join(f"{k}:{v}" for k, v in fl.items())
-    a = f"""{{at:{at:.2f}, board:{js(board)}, enter:{js(['left','up','right','down','zoom'][i % 5])}, dress:false,
-  actors:{{ {actors},
-    t:{{text:{js(title)},pos:[{X},250],size:60,fit:true,at:{at + .15:.2f}}},
-    h:{{spr:{js(spr)},pos:[{X},520],w:290,at:{at + .45:.2f}}},
-    b:{{text:{js(big)},pos:[{X},850],size:120,fit:true,style:'red',at:{at + d * .35:.2f}}},
-    d:{{text:{js(det)},pos:[{X},980],size:44,fit:true,at:{at + d * .6:.2f}}} }},
-  beats:[{{at:{at + d * .2:.2f},bounce:'h'}},{{at:{at + d * .4:.2f},shake:'b'}},{{at:{at + d * .55:.2f},mark:{{who:'t',kind:'underline'}}}},{{at:{at + d * .75:.2f},bounce:'h'}}] }}"""
-    if not big: a = a.replace("b:{text:\"\"", "b:{text:\" \"")
-    return "S.stage(" + a + ")"
+    X = 960; q = lambda fr: round(at + d * fr, 2)
+    fillers = [x for x in POOL if x not in (prim, sec)]
+    A, B = {}, []
+    for k, (px, py) in enumerate([(745, 140), (1175, 140), (735, 940), (1185, 940)]):
+        A[f"x{k}"] = {"spr": fillers[(k * 3 + i * 5) % len(fillers)], "pos": [px, py], "w": 90, "at": round(at + .1 * k + .05, 2), "float": [0, 8, 2.5]}
+    T = lambda y, size=60, fit=560, **kw: dict({"text": title, "pos": [X, y], "size": size, "fit": fit}, **kw)
+    Dt = lambda y: {"text": det, "pos": [X, y], "size": 42, "fit": 560, "at": q(.6)}
+    bsz = 1.0 if len(big) <= 5 else .78 if len(big) <= 8 else .62 if len(big) <= 12 else .5   # long words must stay on one line
+    bigtxt = lambda y, size=120, **kw: dict({"text": big or " ", "pos": [X, y], "size": int(size * bsz), "fit": 540, "style": "red"}, **kw)
+    n = _num(big)
+    if lay == "numfirst":
+        if n: A["b"] = {"num": {"from": 0, "prefix": n[0], "suffix": (" " + n[2]) if n[2] else ""}, "pos": [X, 270], "size": int(130 * (1 if len(big) <= 7 else .75)), "fw": 560, "at": round(at + .15, 2)}; B.append({"at": q(.15), "count": {"who": "b", "to": n[1], "dur": min(1.4, d * .35)}})
+        else: A["b"] = bigtxt(270, 130, at=round(at + .15, 2))
+        A["h"] = {"spr": prim, "pos": [X, 600], "w": 310, "at": q(.2)}; A["t"] = T(800, 50, at=q(.35)); A["d"] = Dt(990)
+        B += [{"at": q(.55), "stamp": {"who": "h", "kind": "ok"}}, {"at": q(.8), "bounce": "h"}]
+    elif lay == "burst":
+        A["t"] = T(240, at=round(at + .15, 2)); A["h"] = {"spr": prim, "pos": [X, 540], "w": 300, "at": q(.12)}; A["b"] = bigtxt(830, 110, at=q(.55)); A["d"] = Dt(975)
+        B += [{"at": q(.3), "burst": {"from": "h", "spr": sec, "n": 9, "r": 250, "w": 95}}, {"at": q(.6), "shake": "b"}, {"at": q(.8), "bounce": "h"}]
+    elif lay == "arrow":
+        A["t"] = T(150, 54, at=round(at + .12, 2)); A["h"] = {"spr": prim, "pos": [X, 400], "w": 250, "at": q(.12)}; A["s"] = {"spr": sec, "pos": [X, 760], "w": 230, "at": q(.35)}
+        A["d"] = Dt(985); B += [{"at": q(.4), "arrow": {"from": "h", "to": "s", "label": big[:14] or "", "curve": 70}}, {"at": q(.7), "bounce": "s"}]
+    elif lay == "rain":
+        A["t"] = T(250, at=round(at + .15, 2)); A["h"] = {"spr": prim, "pos": [X, 560], "w": 320, "at": q(.1)}; A["b"] = bigtxt(850, 115, at=q(.4)); A["d"] = Dt(985)
+        B += [{"at": q(.12), "rain": {"spr": sec, "n": 10, "dur": max(1.6, d * .75), "w": 90}}, {"at": q(.5), "grow": {"who": "h", "to": 1.12}}, {"at": q(.7), "shake": "b"}]
+    elif lay == "say":
+        A["t"] = T(160, 54, at=round(at + .12, 2)); A["h"] = {"spr": person, "pos": [X, 640], "w": 340, "at": q(.12)}; A["d"] = Dt(985)
+        B += [{"at": q(.35), "say": {"who": "h", "text": (big or title)[:24], "side": "up", "size": 62, "fit": 520, "style": "yel", "hold": True}}, {"at": q(.7), "bounce": "h"}]
+        A["o"] = {"spr": prim, "pos": [1130, 380], "w": 170, "at": q(.5), "in": "pop"}
+    elif lay == "stack":
+        A["t"] = T(150, 54, at=round(at + .12, 2)); A["h"] = {"spr": prim, "pos": [X, 400], "w": 250, "at": q(.12)}
+        flat = sec if sec in ("book", "books", "scroll", "coin", "coins", "note100", "calendar", "tag", "trophy", "gift") else ("book", "scroll", "calendar", "note100")[i % 4]
+        A["k"] = {"stack": {"spr": flat, "n": 5, "w": 180, "at": q(.3)}, "pos": [X, 780]}; A["b"] = bigtxt(930, 100, at=q(.6)); A["d"] = Dt(1015)
+        B += [{"at": q(.7), "bounce": "h"}]
+    elif lay == "mark":
+        A["b"] = bigtxt(220, 125, at=round(at + .15, 2)); A["h"] = {"spr": prim, "pos": [X, 560], "w": 300, "at": q(.15)}; A["t"] = T(790, 52, at=q(.4)); A["d"] = Dt(990)
+        B += [{"at": q(.5), "mark": {"who": "h", "kind": "circle"}}, {"at": q(.65), "mark": {"who": "t", "kind": "underline"}}, {"at": q(.8), "shake": "b"}]
+    else:  # classic
+        A["t"] = T(250, at=round(at + .15, 2)); A["h"] = {"spr": prim, "pos": [X, 520], "w": 290, "at": round(at + .45, 2)}; A["b"] = bigtxt(830, at=q(.35)); A["d"] = Dt(985)
+        B += [{"at": q(.2), "bounce": "h"}, {"at": q(.4), "shake": "b"}, {"at": q(.55), "mark": {"who": "t", "kind": "underline"}}, {"at": q(.75), "bounce": "h"}]
+    if not big and "b" in A and "text" in A["b"]: A["b"]["text"] = " "
+    return "S.stage(" + js({"at": round(at, 2), "board": board, "enter": enter, "dress": False, "actors": A, "beats": B}) + ")"
 def render(facts, workdir):
     d = Path(workdir).resolve() / "collage"; shutil.rmtree(d, ignore_errors=True); d.mkdir(parents=True)
     for f in ("film.html", "engine.js", "assets.html", "assets_lib.js", "map_land.js", "templates.js", "motion.js"): shutil.copy(HERE / "engine" / f, d / f)
     shutil.copytree(HERE / "engine" / "fonts", d / "fonts"); (d / "assets").mkdir(); (d / "out").mkdir()
     (d / "my_assets.js").write_text("", encoding="utf-8"); json.dump({"name": "clips"}, open(d / "project.json", "w"))
-    at, spans, scenes = 0.0, [], []
+    import random
+    seed = os.environ.get("COLLAGE_SEED") or "".join((f.get("title") or "") for f in facts)
+    rng = random.Random(seed + str(__import__("time").time() // 86400))
+    lays = []
+    while len(lays) < len(facts):   # every layout once before any repeats, never the same twice in a row
+        perm = LAYOUTS[:]; rng.shuffle(perm)
+        if lays and perm[0] == lays[-1]: perm.append(perm.pop(0))
+        lays += perm
+    boards = [b for b in BOARDS]; rng.shuffle(boards); enters = ENTERS[:]; rng.shuffle(enters)
+    people = PEOPLE[:]; rng.shuffle(people)
+    at, spans, scenes, used = 0.0, [], [], []
     for i, f in enumerate(facts):
-        dur = float(f["dur"]); scenes.append(scene_js(i, at, dur, f)); spans.append((at, at + dur)); at += dur
+        dur = float(f["dur"]); txt = " ".join([f.get("title") or "", f.get("big") or "", f.get("detail") or ""])
+        prim, sec = sprites_for(txt, i, avoid=used[-4:]); used += [prim, sec]
+        scenes.append(scene_js(i, at, dur, f, lays[i], boards[i % len(boards)], enters[i % len(enters)], prim, sec, people[i % len(people)]))
+        print(f"collage card {i}: layout={lays[i]} hero={prim} second={sec}", flush=True)
+        spans.append((at, at + dur)); at += dur
     total = at
     (d / "timings.js").write_text("window.TIMINGS=" + js({"dur": total, "lines": []}) + ";", encoding="utf-8")
     (d / "scenes.js").write_text("FILM({look:'collage', dress:['scroll','book','shield','pillar'], finalHit:%.2f,\n scenes:[\n %s\n ]});\n" % (total - .5, ",\n ".join(scenes)), encoding="utf-8")
