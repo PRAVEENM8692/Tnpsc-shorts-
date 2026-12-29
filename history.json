@@ -120,7 +120,6 @@
   "https://timesofindia.indiatimes.com/education/news/aissms-ioit-organises-international-conference-on-sdg-driven-innovation-and-excellence-awards-2026/articleshow/135454796.cms"
  ],
  "titles": [
-  "Aptitude C: Reasoning: Seating Arrangement – இடது/வலது நிலை ஷார்ட்கட்",
   "Syllabus lesson A: TNPSC: பாக்தி & சுஃபி இயக்கங்கள் முக்கியம்",
   "Aptitude A: மிக்சர் ஷார்ட்கட் – Alligation ரேஷியோ",
   "Aptitude C: Reasoning: எண் ஜோடி – எது வேறுபாடு?",
@@ -199,7 +198,8 @@
   "Aptitude A: Simple Interest ஷார்ட்கட் – 4 மடங்கு எப்போது?",
   "Aptitude C: Reasoning: Coding‑Decoding Shortcut – CHENNAI",
   "India government schemes: TNPSC: மத்திய திட்டங்கள் மாணவர்களுக்கு",
-  "Aptitude A: சராசரி ஷார்ட்கட் – ஆசிரியர் எடை கண்டுபிடி"
+  "Aptitude A: சராசரி ஷார்ட்கட் – ஆசிரியர் எடை கண்டுபிடி",
+  "Aptitude C: Reasoning: Number Analogy ஷார்ட்கட் – 14 : 98 :: 6 : ?"
  ],
  "done": {
   "20261227": [
@@ -214,7 +214,8 @@
   ],
   "20261229": [
    2,
-   3
+   3,
+   4
   ]
  },
  "tries": {
@@ -751,7 +752,8 @@
   "நகர வறுமை குறைவு: 2011‑இல் 39.7% இருந்த நகர வறுமை 2023‑இல் 8.6% ஆக குறைந்தது, extreme poverty 1.4% மட்டுமே.",
   "PM SVANidhi கடன்: PM Street Vendor's Atma Nirbhar Nidhi பீமில்லா கடன் வழங்கி தெரு விற்பனையாளர்களின் வாழ்க்கைத் தொழில் வளர்ச்சியை ஆதரிக்கிறது.",
   "SHANTI Act – நியூக்ளியர் ப்ரைவேட் பங்கேற்பு: SHANTI Act 2025‑இல் 49% வரை தனியார் பங்குபற்றலை அனுமதித்து 2047‑இல் அணு திறனை 100 GW ஆக அதிகரிக்கிறது.",
-  "19 மாணவர்களின் சராசரி 25kg, ஆசிரியர் சேரும் போது 1kg அதிகரிப்பு. ஆசிரியரின் எடை?"
+  "19 மாணவர்களின் சராசரி 25kg, ஆசிரியர் சேரும் போது 1kg அதிகரிப்பு. ஆசிரியரின் எடை?",
+  "14 : 98 :: 6 : ?"
  ],
  "lessons": [
   "Harappan civilisation",
