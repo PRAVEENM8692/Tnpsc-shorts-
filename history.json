@@ -120,7 +120,6 @@
   "https://timesofindia.indiatimes.com/education/news/aissms-ioit-organises-international-conference-on-sdg-driven-innovation-and-excellence-awards-2026/articleshow/135454796.cms"
  ],
  "titles": [
-  "India government schemes: TNPSC: மத்திய அரசு திட்டங்கள் – மாணவர்களுக்கு முக்கியம்",
   "Aptitude A: எண் தொடரில் ஷார்ட்கட் – n×(n+4) முறையுடன்",
   "Aptitude C: Reasoning: Seating Arrangement – இடது/வலது நிலை ஷார்ட்கட்",
   "Syllabus lesson A: TNPSC: பாக்தி & சுஃபி இயக்கங்கள் முக்கியம்",
@@ -199,14 +198,10 @@
   "Aptitude C: Reasoning: திசை உணர்வு – தூரம் ஷார்ட்கட்",
   "Tamil Nadu: TNPSC: தமிழ்நாடு அரசு வீட்டு & நலத் திட்டங்கள்",
   "Aptitude A: Simple Interest ஷார்ட்கட் – 4 மடங்கு எப்போது?",
-  "Aptitude C: Reasoning: Coding‑Decoding Shortcut – CHENNAI"
+  "Aptitude C: Reasoning: Coding‑Decoding Shortcut – CHENNAI",
+  "India government schemes: TNPSC: மத்திய திட்டங்கள் மாணவர்களுக்கு"
  ],
  "done": {
-  "20261226": [
-   7,
-   3,
-   4
-  ],
   "20261227": [
    6,
    3,
@@ -216,6 +211,9 @@
    1,
    3,
    4
+  ],
+  "20261229": [
+   2
   ]
  },
  "tries": {
@@ -746,7 +744,12 @@
   "PNG வலையமைப்பு: குஜராத்தின் காந்தினகர் தெஹ்சில் 58 கிராமங்கள் PNG (பைப்ட் நெச்சுரல் கேஸ்) நெட்வொர்க்குடன் இணைக்கப்பட்டன.",
   "கிருஷ்ணா நீர் கோரிக்கை: தமிழ்நாடு 12 TMC ft முழு ஒதுக்கீடு கோரியது, 2026‑27ல் 2.25 TMC ft மட்டுமே பெற்றது.",
   "₹1000 5 ஆண்டில் இரட்டிப்பு, 4 மடங்கு எப்போது?",
-  "CHENNAI என்ற சொல்லின் குறியீடு என்ன?"
+  "CHENNAI என்ற சொல்லின் குறியீடு என்ன?",
+  "அங்கன்வாடி மையங்கள் மேம்பாடு: மத்திய அரசு 2 லட்சம் அங்கன்வாடி மையங்களை மேம்படுத்த ஒப்புதல் வழங்கியது, 140,456 மையங்கள் ஏற்கனவே மேம்பட்டுள்ளன.",
+  "கோயில் விகாஸ் யோஜனை (CVY): MSME அமைச்சகம் 2026‑27 முதல் 2030‑31 வரை 459.03 கோடி ரூபாய் ஒதுக்கி Coir exports‑ஐ 6,614.40 கோடி ரூபாய் வரை உயர்த்தும்.",
+  "நகர வறுமை குறைவு: 2011‑இல் 39.7% இருந்த நகர வறுமை 2023‑இல் 8.6% ஆக குறைந்தது, extreme poverty 1.4% மட்டுமே.",
+  "PM SVANidhi கடன்: PM Street Vendor's Atma Nirbhar Nidhi பீமில்லா கடன் வழங்கி தெரு விற்பனையாளர்களின் வாழ்க்கைத் தொழில் வளர்ச்சியை ஆதரிக்கிறது.",
+  "SHANTI Act – நியூக்ளியர் ப்ரைவேட் பங்கேற்பு: SHANTI Act 2025‑இல் 49% வரை தனியார் பங்குபற்றலை அனுமதித்து 2047‑இல் அணு திறனை 100 GW ஆக அதிகரிக்கிறது."
  ],
  "lessons": [
   "Harappan civilisation",
