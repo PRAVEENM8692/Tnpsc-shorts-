@@ -726,7 +726,7 @@ spoken TAMIL. Topic: {topic}.
 Teach ONE solved aptitude question using a SHORTCUT TRICK that saves time compared with the long method.
 Use small, easy numbers, and make the question DIFFERENT each day (random story, names of Tamil Nadu places, new numbers; variation code {random.randint(1000, 9999)}). Structure of the voiceover: a punchy hook, the question stated slowly followed by a request to write the answer in the comments before the solution, the shortcut
 in 3-4 very short steps with the numbers, the final answer, a one-line memory tip, then a similar practice
-question for the viewer, tomorrow's topic ({NEXT_APT or 'another new shortcut'}) and a line asking them to follow for daily TNPSC aptitude tricks.
+question for the viewer, tomorrow's topic ({NEXT_APT or 'another new shortcut'}; say it in Tamil words, translate it, no English words) and a line asking them to follow for daily TNPSC aptitude tricks.
 The voiceover must be 90-115 Tamil words, written exactly as spoken (no emojis, no bullets, no markdown).
 The maths MUST be correct.
 
@@ -822,7 +822,7 @@ say_question (reads the question slowly, then asks viewers to pause and write th
 say_step1, say_step2, say_step3 (the three steps of the shortcut, with the numbers),
 say_answer (says the final answer),
 say_tip (a one-line memory tip),
-say_outro (the practice question for the viewer, then "நாளைக்கு {NEXT_APT or 'இன்னொரு புதிய ஷார்ட்கட்'} பத்தி பார்க்கலாம்" as tomorrow's topic in Tamil, then a line asking them to follow for daily TNPSC aptitude tricks).
+say_outro (the practice question for the viewer, then "நாளைக்கு {NEXT_APT or 'இன்னொரு புதிய ஷார்ட்கட்'} பத்தி பார்க்கலாம்" as tomorrow's topic in Tamil (TRANSLATE the topic name into Tamil words; never copy its English words into the spoken line, because a line that is mostly English is rejected), then a line asking them to follow for daily TNPSC aptitude tricks).
 All the spoken parts together must be 90-115 Tamil words.
 
 Language rules for the spoken parts (they are read by a Tamil text-to-speech voice): write in Tamil script; everyday English words that Tamil speakers normally use (bank, online, mobile, budget, school) are written in Tamil letters; a name, scheme name, abbreviation or technical term with no good Tamil form stays in English letters exactly as in the news (never invent a Tamil translation for it, the program makes the voice say it correctly); write numbers as digits (the program turns them into spoken Tamil words), no brackets, quotes or hyphens; keep
