@@ -70,6 +70,7 @@ CSS = """body{margin:0;width:1080px;height:1920px;background:transparent;font-fa
 pages = [("hook", "")]   # owner 2026-11-18: no title text on the Short (it showed up as the auto thumbnail); the hook is only the YouTube title
 for k in range(a, b + 1):
     pages.append((f"c{k}", f'<div class="c">{shots[k - 1]["nar"]}</div>'))
+pages.append(("yt", '<div style="position:absolute;left:60px;right:60px;top:1560px;text-align:center;font-size:50px;font-weight:900;color:#fff;background:rgba(216,24,24,.92);border:5px solid #fff;border-radius:28px;padding:16px 12px;line-height:1.35">▶ முழு வீடியோ YouTube-ல<br>"TNPSC Bites" சேனலில் பாருங்கள்</div>'))   # Facebook / Instagram only: plain text, no YouTube logo or link (their rules)
 pages.append(("foot", '<div class="card"><div class="brand">TNPSC Bites</div><div class="play">▶</div><div class="rule"></div></div>'))   # closing card (opaque); the words and buttons are drawn on it by cta.end_card_ass
 from playwright.sync_api import sync_playwright
 with sync_playwright() as pw:
@@ -122,7 +123,8 @@ subprocess.run(["ffmpeg", "-y", *inputs, "-filter_complex", fc, "-map", f"[{last
 if os.environ.get("META_PAGE_TOKEN"):   # a copy for the Facebook Page / Instagram: no LIKE / SUBSCRIBE buttons, no "see the related link" closing card
     try:
         out_meta = Path(str(out)).with_name(Path(str(out)).stem + "_meta.mp4")
-        subprocess.run(["ffmpeg", "-y", *inputs, "-filter_complex", fc_clean, "-map", f"[{last_clean}]", "-map", "0:a",
+        fc_clean += f";[{last_clean}][{AUDIO_IDX + 1}:v]overlay=0:0:enable='gte(t,{max(0.0, OUTRO_AT - 5):.3f})'[vy]"   # the last 5 s: "full video on YouTube" banner
+        subprocess.run(["ffmpeg", "-y", *inputs, "-i", str(tmp / "yt.png"), "-filter_complex", fc_clean, "-map", "[vy]", "-map", "0:a",
                         "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
                         "-t", f"{OUTRO_AT:.3f}", "-movflags", "+faststart", str(out_meta)], check=True, capture_output=True)
         print("facebook/instagram copy ready:", out_meta)

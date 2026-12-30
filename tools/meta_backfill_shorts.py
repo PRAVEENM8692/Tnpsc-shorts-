@@ -40,7 +40,7 @@ for name, k, (a, b, hook, topic) in todo[:N]:
         clean = out.with_name(out.stem + "_meta.mp4")
         if not clean.exists():
             print(key, "clean copy was not made, skipped for now"); continue
-        cap = (f"{hook}\n{topic}\n\nTNPSC Group 1, 2, 4 தேர்வுக்கு பயனுள்ளது.\n\n▶ முழு வீடியோக்கள் YouTube-ல: @tnpsc_bites")
+        cap = (f"{hook}\n{topic}\n\nTNPSC Group 1, 2, 4 தேர்வுக்கு பயனுள்ளது.\n\n▶ முழு வீடியோ YouTube-ல \"TNPSC Bites\" சேனலில் (@tnpsc_bites). Bio-ல லிங்க் இருக்கு.")
         if not first: time.sleep(GAP)
         first = False
         res = meta_post.post(clean, cap, "short")
