@@ -6,14 +6,16 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import meta_post
 
-ORDER = ["con1", "con2", "con3", "con4", "con5", "nm1", "nm2", "nm3", "delhi2", "delhi3", "delhi4"]
+# newest daily Long videos first (their Shorts are cut only for Facebook / Instagram, never uploaded to YouTube), then the older series
+NEW = sorted((p.stem for p in Path("tools/story").glob("d[0-9][0-9][0-9].json") if json.loads(p.read_text(encoding="utf-8")).get("meta_shorts")), reverse=True)
+ORDER = NEW + ["con1", "con2", "con3", "con4", "con5", "nm1", "nm2", "nm3", "delhi2", "delhi3", "delhi4"]
 N = int(os.environ.get("COUNT") or 3)
 GAP = int(os.environ.get("GAP_SECONDS") or 900)   # a pause between two posts so the Page is not flooded
 done_f = Path("meta_backfill_shorts_done.txt")
 done = set(done_f.read_text().split()) if done_f.exists() else set()
 todo = []
 for name in ORDER:
-    shorts = json.loads(Path(f"tools/story/{name}.json").read_text(encoding="utf-8")).get("shorts", [])
+    _j = json.loads(Path(f"tools/story/{name}.json").read_text(encoding="utf-8")); shorts = _j.get("meta_shorts") or _j.get("shorts", [])   # meta_shorts: cut only for Facebook / Instagram, never uploaded to YouTube
     todo += [(name, k, sh) for k, sh in enumerate(shorts, 1) if f"{name}:{k}" not in done]
 print("left in the queue:", len(todo), "- posting", min(N, len(todo)))
 first = True
