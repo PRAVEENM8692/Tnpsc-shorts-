@@ -1,8 +1,7 @@
 name: meta-backfill
 # Posts a few of the OLD story Long videos per day to the Facebook Page and Instagram (queue in tools/meta_backfill.py).
 on:
-  schedule:
-    - cron: "30 14 * * *"     # 20:00 IST, after the day's 18:00 upload
+  # no schedule any more: owner 2026-12-30, Long videos are no longer posted to Facebook / Instagram (reels only: meta-backfill-shorts)
   workflow_dispatch:
     inputs:
       count:

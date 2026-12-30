@@ -1,8 +1,12 @@
 name: meta-backfill-shorts
 # Posts a few OLD Shorts (cut from the story Long videos, clean copies) to the Facebook Page and Instagram every day (queue in tools/meta_backfill_shorts.py).
+concurrency:
+  group: meta-backfill-shorts
+  cancel-in-progress: false
 on:
   schedule:
     - cron: "30 7 * * *"      # 13:00 IST
+    - cron: "30 14 * * *"     # 20:00 IST, after the day's 18:00 Long upload: its two reels go out the same evening (newest first)
   workflow_dispatch:
     inputs:
       count:
@@ -24,7 +28,7 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python tools/meta_backfill_shorts.py
         env:
-          COUNT: ${{ github.event.inputs.count || '3' }}
+          COUNT: ${{ github.event.inputs.count || '4' }}
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}

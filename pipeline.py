@@ -1706,6 +1706,9 @@ def upload(video, title, description, tags, thumb=None, when=None):
             secs = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)],
                                         capture_output=True, text=True).stdout.strip() or 0)
             kind = "short" if secs <= 90 else "long"
+            if kind == "long":   # owner 2026-12-30: no Long videos on Facebook / Instagram (no views); only Reels, cut by tools/meta_backfill_shorts.py
+                log("long video: not posted to Facebook / Instagram (reels only)")
+                raise RuntimeError("long videos are not posted to Facebook / Instagram")
             keep = [l for l in description[:1800].splitlines()
                     if not any(w in l.lower() for w in ("subscribe", "சப்ஸ்கிரைப்", "சப்ஸ்க்ரைப்", "bell", "பெல்"))]
             cap = f"{title.replace('#Shorts', '').strip()}\n\n" + "\n".join(keep).strip()[:1500] + "\n\n▶ முழு வீடியோக்கள் YouTube-ல: @tnpsc_bites"

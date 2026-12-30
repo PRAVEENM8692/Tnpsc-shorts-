@@ -26,11 +26,15 @@ dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=d
                            capture_output=True, text=True).stdout)
 starts = [0.0] + cuts            # start of shot k (1-based) = starts[k-1]
 ends = cuts + [dur]
+b = min(b, len(shots))
+if os.environ.get("META_MAXLEN"):   # Facebook / Instagram Reel: as many shots as fit under this many seconds (owner 2026-12-30: reels only, 1.5 min)
+    while b > a and ends[b - 1] - starts[a - 1] > float(os.environ["META_MAXLEN"]):
+        b -= 1
 t0, t1 = starts[a - 1], ends[b - 1]
 length = t1 - t0
 print(f"shots {a}-{b}: {t0:.2f}s to {t1:.2f}s ({length:.1f}s)")
 OUTRO_TEXT = "முழுமையான வீடியோவுக்கு ரிலேட்டட் லிங்கைப் பார்க்கவும்"   # owner 2026-11-24: spoken closing line, Shorts only (never in the long video)
-if length > 55:
+if length > 55 and not os.environ.get("META_MAXLEN"):
     sys.exit("longer than 55 s (plus the closing voice line must stay under 60 s): pick fewer shots")
 part = re.search(r"(\d+)$", name).group(1)
 tmp = Path(tempfile.mkdtemp())
@@ -46,7 +50,7 @@ odur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=
                             capture_output=True, text=True).stdout)
 OUTRO_AT = length + 0.25           # the line starts right after the cut ends; the last picture is held while it is spoken
 length = length + 0.25 + odur + 0.35
-if length > 60:
+if length > 60 and not os.environ.get("META_MAXLEN"):
     sys.exit(f"Short with the closing voice line would be {length:.1f}s (>60): pick fewer shots")
 
 def box(css, html):
