@@ -291,7 +291,7 @@ def render_cards_video(s, starts, total, workdir, today, bg_images):
     with ThreadPoolExecutor(max_workers=3) as pool:
         clips = list(pool.map(make_clip_i, [(i, p, b, e) for i, (p, b, e) in enumerate(zip(pngs, begin, ends))]))
     # paper-collage clips replace the cards (all of them by default); any failure keeps the plain cards
-    if os.environ.get("COLLAGE_MODE", "1") != "0":
+    if os.environ.get("COLLAGE_MODE", "0") == "1":
         try:
             sys.path.insert(0, str(Path(__file__).resolve().parent / "tools" / "collage"))
             import collage_clip
