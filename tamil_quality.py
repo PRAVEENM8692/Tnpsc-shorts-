@@ -168,9 +168,29 @@ _EN_OK = {w.lower() for w in (
     "Principles Collegium Commission Committee Union State Council Policy Scheme Mission Yojana Vs Quiz").split()}
 
 
+_TOKEN = re.compile(r"[A-Za-z]+|[\u0B80-\u0BFF]+|&")
+_NAME_GLUE = {"for", "and", "of", "the", "&"}
+
+
 def tamil_ratio(text):
-    tam = len(_TAMIL_LETTER.findall(text))
-    lat = sum(len(w) for w in _LATIN_WORD.findall(text) if w.lower() not in _EN_OK)
+    """Share of Tamil WORDS in the text (0..1). It counts words, not letters: one long English scheme name must
+    not make a Tamil sentence look English. A run of capitalised English words (a name such as
+    "Viksit Bharat Guarantee for Rozgar and Ajeevika Mission") counts as one word for every four words in it."""
+    tam, lat, run = 0, 0, 0
+    for w in _TOKEN.findall(str(text)):
+        if _TAMIL_LETTER.search(w):
+            tam += 1
+        elif w[0].isupper():
+            if len(w) > 1 and w.lower() not in _EN_OK:
+                run += 1
+            continue
+        elif run and w in _NAME_GLUE:
+            continue
+        elif len(w) > 1 and w != "&" and w.lower() not in _EN_OK:
+            lat += 1
+        lat += (run + 3) // 4
+        run = 0
+    lat += (run + 3) // 4
     return tam / (tam + lat) if (tam + lat) else 0.0
 
 
@@ -237,7 +257,7 @@ def hard_problems(s, kind):
         t = f["text"]
         if _FOREIGN.search(t):
             bad.append(f"{key}: foreign letters")
-        if f["spoken"] and tamil_ratio(t) < 0.5:
+        if f["spoken"] and tamil_ratio(t) < 0.4:
             bad.append(f"{key}: not Tamil enough")
     return bad
 
@@ -586,6 +606,13 @@ def _selftest():
     assert sanitize("வணக்கம் 你好 நண்பர்களே नमस्ते") == "வணக்கம் நண்பர்களே"
     assert sanitize("சரி சரி சரி சரி போங்க") == "சரி சரி போங்க"
     assert tamil_ratio("ஜிஎஸ்டி வரி GST") > 0.6
+    # long English scheme / term names inside a Tamil sentence must pass; English sentences must still fail
+    assert tamil_ratio("அடுத்தது Viksit Bharat Guarantee for Rozgar and Ajeevika Mission திட்டம் பத்தி பாருங்க") >= 0.4
+    assert tamil_ratio("National River Conservation Programme, Emergency Care Centres பத்தி அரசு சொல்லியிருக்கு") >= 0.4
+    assert tamil_ratio("அடுத்த வீடியோல Reasoning Seating arrangement position from left பாப்போம், மறக்காம follow பண்ணுங்க") >= 0.4
+    assert tamil_ratio("The government has announced a new scheme for rural workers") < 0.4
+    assert tamil_ratio("The Government Has Announced A New Scheme For Rural Workers Today") < 0.4
+    assert tamil_ratio("India launched the mission yesterday நண்பர்களே") < 0.4
     assert spell_acronyms("SDG இலக்கு, NCERT புத்தகம், train") == "எஸ்டிஜி இலக்கு, என்சிஇஆர்டி புத்தகம், train"
     g = translation_rules("Chennai and Trichy and RBI repo rate")
     assert "சென்னை" in g and "திருச்சிராப்பள்ளி" in g and "ரிசர்வ் வங்கி" in g and "ரெப்போ" in g
