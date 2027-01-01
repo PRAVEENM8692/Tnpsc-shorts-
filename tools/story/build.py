@@ -347,6 +347,7 @@ def main():
         P.PART_STYLE[f"g{i}"] = feel   # pipeline.py adds this to the base style for that part
     voice = OUT / "voice.mp3"
     os.environ.setdefault("VOICES", "Charon")
+    os.environ["NO_VOICE_FALLBACK"] = "1"   # never fall back to the free edge-tts voice for Long videos (d014/d015 silently did on 25-12)
     # owner's choice (2026-11-17): story videos use only Iapetus or Sadaltager, picked at random per video (one voice for the whole video);
     # set GEMINI_VOICE to force one of them for a video
     os.environ["GEMINI_VOICE"] = os.environ.get("GEMINI_VOICE") or "Charon"   # owner 2026-11-19: Charon only for Long story videos

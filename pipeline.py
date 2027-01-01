@@ -1186,6 +1186,8 @@ def make_voice_parts(parts, path, workdir, gap=0.3):
     Returns {part name: start second}. If an engine fails, ALL parts are redone with the next engine in the chain
     (Gemini -> edge-tts), so one video always has one voice."""
     chain = _engine_chain(tts_engine())
+    if os.environ.get("NO_VOICE_FALLBACK") == "1":   # Long story videos: Gemini Charon only (owner 2026-11-19); fail loudly instead of a silent edge-tts voice
+        chain = chain[:1]
     pick_voice()   # a new random voice for every video
     for i, engine in enumerate(chain):
         try:
