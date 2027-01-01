@@ -120,7 +120,6 @@
   "https://timesofindia.indiatimes.com/education/news/aissms-ioit-organises-international-conference-on-sdg-driven-innovation-and-excellence-awards-2026/articleshow/135454796.cms"
  ],
  "titles": [
-  "Aptitude A: மென்சுரேஷன் ஷார்ட்கட்: சதுரம் → வட்டம்",
   "Aptitude C: Reasoning: இரத்த உறவுகள் – குடும்ப ஷார்ட்கட்",
   "Syllabus lesson B: TNPSC: தமிழ்நாடு விடுதலை போராளிகள்",
   "Aptitude A: BODMAS ஷார்ட்கட் – 45 விநாடியில் தீர்வு!",
@@ -199,7 +198,8 @@
   "Tamil Nadu: TNPSC: தமிழ்நாடு அரசு விவசாயம் மற்றும் கிராம திட்டங்கள்",
   "Aptitude A: எளிய எண் சீர் ஷார்ட்கட் – வரிசை தீர்வு",
   "Aptitude C: Reasoning: Seating Arrangement – இடம் கண்டுபிடி ஷார்ட்கட்",
-  "India government schemes: TNPSC: மத்திய வேலை‑திறன் திட்டங்கள்"
+  "India government schemes: TNPSC: மத்திய வேலை‑திறன் திட்டங்கள்",
+  "Aptitude A: Time & Work ஷார்ட்கட் – எளிய 6 நாட்கள்"
  ],
  "done": {
   "20261230": [
@@ -213,7 +213,8 @@
    4
   ],
   "20270101": [
-   2
+   2,
+   3
   ]
  },
  "tries": {
@@ -770,7 +771,8 @@
   "BIT 4.0 காத்திருப்பு: BIT 4.0 இல் arbitration க்கு mandatory waiting period குறைக்கப்பட்டது, முதலீட்டாளர் பாதுகாப்பு 10 வருடம் ஆகும்.",
   "CISF Airport Apps: CISF பெங்களூரில் Airport Sector website, e‑Sanchay, e‑Samiksha ஆகிய டிஜிட்டல் apps ஐ தொடங்கியது.",
   "Dekho Apna Desh 2.0: இந்தியா Dekho Apna Desh 2.0 ஐ 2026 இல் தொடங்கி, டெல்லி 27‑ம் World Travel & Tourism Council Summit ஐ 2027 இல் நடத்தும்.",
-  "WTC Global Summit: டெல்லி 15‑17 செப்டம்பர் 2027 இல் 27‑ம் World Travel & Tourism Council Summit ஐ நடத்தும்."
+  "WTC Global Summit: டெல்லி 15‑17 செப்டம்பர் 2027 இல் 27‑ம் World Travel & Tourism Council Summit ஐ நடத்தும்.",
+  "A 10 நாட்களில், B 15 நாட்களில் வேலை முடிக்கிறான். இருவரும் சேர்ந்து எத்தனை நாட்கள்?"
  ],
  "lessons": [
   "Harappan civilisation",
