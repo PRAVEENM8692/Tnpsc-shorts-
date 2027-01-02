@@ -120,7 +120,6 @@
   "https://timesofindia.indiatimes.com/education/news/aissms-ioit-organises-international-conference-on-sdg-driven-innovation-and-excellence-awards-2026/articleshow/135454796.cms"
  ],
  "titles": [
-  "Aptitude C: Reasoning: கைதட்டல் & போட்டி எண்ணிக்கை ஷார்ட்கட்",
   "Syllabus lesson A: TNPSC: தமிழ்நாடு கனிமம் & சக்தி வளங்கள்",
   "Aptitude A: சர்க்கரை விலை 25% உயர்ந்தால் எவ்வளவு குறைக்கலாம்?",
   "Aptitude C: Reasoning: Ranking & Order – மொத்த மாணவர்கள் எத்தனை?",
@@ -199,7 +198,8 @@
   "Aptitude A: Time & Work ஷார்ட்கட் – எளிய 6 நாட்கள்",
   "Aptitude C: Reasoning: Direction Sense – தூரம் கணக்கிட ஷார்ட்கட்",
   "Syllabus lesson B: TNPSC: தமிழ்நாடு உள்ளாட்சி அமைப்பு முக்கிய புள்ளிகள்",
-  "Aptitude A: எளிய வட்டி ஷார்ட்கட் – 4 மடங்கு முதல் 5 மடங்கு"
+  "Aptitude A: எளிய வட்டி ஷார்ட்கட் – 4 மடங்கு முதல் 5 மடங்கு",
+  "Aptitude C: Reasoning: Coding‑decoding – ஷார்ட்கட் டிரிக்"
  ],
  "done": {
   "20261231": [
@@ -214,7 +214,8 @@
   ],
   "20270102": [
    7,
-   3
+   3,
+   4
   ]
  },
  "tries": {
@@ -779,7 +780,8 @@
   "நகர பஞ்சாயத்து அறிமுகம்: Tamil Nadu முதல் மாநிலமாக Article 243Q(1)(a) கீழ் Town Panchayat ஐ அறிமுகப்படுத்தியது.",
   "பெண்கள் ஒதுக்கீடு 50% உயர்வு: 2016 Amendment மூலம் பெண்கள் 33.3% இருந்து 50% வரை ஒதுக்கீடு அதிகரிக்கப்பட்டது.",
   "கிராமசபை கூட்டங்கள்: Gram Sabha வருடம் ஆறு முறை: 26‑ஜன, 22‑மார், 1‑மே, 15‑ஆக, 2‑அக், 1‑நவ.",
-  "₹5000 6 ஆண்டில் 4 மடங்கு, 5 மடங்கு எத்தனை ஆண்டுகள்?"
+  "₹5000 6 ஆண்டில் 4 மடங்கு, 5 மடங்கு எத்தனை ஆண்டுகள்?",
+  "Erode = 47 என்றால், Namakkal இன் கோடு என்ன?"
  ],
  "lessons": [
   "Harappan civilisation",
